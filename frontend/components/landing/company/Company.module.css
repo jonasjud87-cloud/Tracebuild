@@ -37,32 +37,40 @@
 }
 :global(.tbl) .fact {
   overflow: hidden;
-  background: var(--navy);
+  background: #1a1919;
   color: #fff;
-  border: 1px solid var(--bronze);
-  border-radius: 20px;
-  box-shadow: 0 18px 40px rgba(21, 20, 20, 0.22);
+  border: 1px solid rgba(21, 20, 20, 0.5);
+  border-radius: 28px;
+  box-shadow: 0 22px 48px rgba(21, 20, 20, 0.28);
 }
 :global(.tbl) .factMedia {
   position: relative;
-  height: 170px;
+  height: 250px;
+}
+:global(.tbl) .factMedia::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70px;
+  background: linear-gradient(180deg, rgba(26, 25, 25, 0), #1a1919);
 }
 :global(.tbl) .factImg {
   object-fit: cover;
 }
 :global(.tbl) .factBody {
-  padding: 22px 26px 26px;
+  padding: 8px 32px 34px;
 }
 :global(.tbl) .factKey {
-  font-size: var(--fs-label);
-  font-weight: 600;
-  color: var(--sand);
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
 }
 :global(.tbl) .factValue {
-  margin: 8px 0 0;
-  font-size: 20px;
+  margin: 10px 0 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.2;
   font-weight: var(--fw-title);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 :global(.tbl) .pillDark {
   display: inline-block;
@@ -212,7 +220,7 @@
 }
 :global(.tbl) .valueMedia {
   position: relative;
-  height: 150px;
+  height: 170px;
   border-bottom: 1px solid var(--glass-line);
 }
 :global(.tbl) .valueImg {

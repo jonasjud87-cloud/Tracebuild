@@ -2,9 +2,9 @@ import Image from "next/image";
 import styles from "./Company.module.css";
 
 const FACTS = [
-  { k: "Sitz", v: "Mels SG, Schweiz", img: "/landing/company/sitz.svg" },
-  { k: "Gründer", v: "Zwei, mit einer gemeinsamen Vision", img: "/landing/company/gruender.svg" },
-  { k: "Erste Lösung", v: "TRACEBUILD Architect", img: "/landing/company/loesung.svg" },
+  { k: "Sitz", v: "Mels SG, Schweiz", img: "/landing/company/sitz.jpg" },
+  { k: "Gründer", v: "Zwei, mit einer gemeinsamen Vision", img: "/landing/company/gruender.jpg" },
+  { k: "Erste Lösung", v: "TRACEBUILD Architect", img: "/landing/company/loesung.jpg" },
 ] as const;
 
 export default function About() {
@@ -39,7 +39,7 @@ export default function About() {
           {FACTS.map((f) => (
             <div key={f.k} className={styles.fact} data-card="">
               <div className={styles.factMedia}>
-                <Image src={f.img} alt="" fill unoptimized sizes="(max-width: 700px) 100vw, 400px" className={styles.factImg} />
+                <Image src={f.img} alt="" fill sizes="(max-width: 700px) 100vw, 420px" className={styles.factImg} />
               </div>
               <div className={styles.factBody}>
                 <dt className={styles.factKey}>{f.k}</dt>

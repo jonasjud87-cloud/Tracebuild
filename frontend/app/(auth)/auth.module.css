@@ -474,6 +474,14 @@
       linear-gradient(180deg, rgba(21, 20, 20, 0.72) 0%, rgba(21, 20, 20, 0) 30%),
       linear-gradient(90deg, rgba(21, 20, 20, 0.5) 0%, rgba(21, 20, 20, 0) 65%);
   }
+  .photoPortal {
+    background-image: url(/landing/company/portal-login.jpg);
+    background-position: 35% 50%;
+    opacity: 1;
+  }
+  .photoShadePortal {
+    background: linear-gradient(180deg, rgba(21, 20, 20, 0.6) 0%, rgba(21, 20, 20, 0) 22%);
+  }
   .stage {
     padding: 48px;
   }

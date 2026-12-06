@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import LoginForm from "../../LoginForm";
+import LoginForm from "@/app/(auth)/LoginForm";
 
 export const metadata: Metadata = {
   title: "Unternehmens-Login - TRACEBUILD",
