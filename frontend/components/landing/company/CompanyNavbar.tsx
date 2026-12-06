@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import AnchorLink from "@/components/landing/v3/AnchorLink";
 import styles from "@/components/landing/v3/Navbar.module.css";
 
@@ -16,7 +15,7 @@ export default function CompanyNavbar() {
     <header className={styles.header}>
       <AnchorLink href="#top" className={styles.brand}>
         <Image src="/landing/logo-tb.svg" alt="" width={24} height={37} priority className={styles.mark} />
-        <span>TraceBuild</span>
+        <span>TRACEBUILD</span>
       </AnchorLink>
       <nav className={styles.nav} aria-label="Hauptnavigation">
         {LINKS.map((l) => (
@@ -24,9 +23,6 @@ export default function CompanyNavbar() {
             {l.label}
           </AnchorLink>
         ))}
-        <Link href="/architekt" className={styles.login}>
-          Architect →
-        </Link>
       </nav>
       <div id="tb-progress" className={styles.progress} aria-hidden="true" />
     </header>

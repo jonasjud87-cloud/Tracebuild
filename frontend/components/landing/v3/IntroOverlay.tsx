@@ -133,7 +133,7 @@ export default function IntroOverlay() {
       <div className={`${styles.stack}${logoOut ? ` ${styles.stackOut}` : ""}`}>
         <Image
           src="/landing/logo-tb.svg"
-          alt="TraceBuild"
+          alt="TRACEBUILD"
           width={612}
           height={934}
           priority

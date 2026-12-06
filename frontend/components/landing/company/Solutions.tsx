@@ -4,9 +4,9 @@ import styles from "./Company.module.css";
 
 export default function Solutions() {
   return (
-    <section id="loesungen" data-screen-label="03 Lösungen" data-theme="light" className={styles.solutions}>
+    <section id="loesungen" data-screen-label="03 Lösungen" data-theme="dark" className={styles.solutions}>
       <div className={styles.inner}>
-        <span className={styles.pillLight}>Lösungen</span>
+        <span className={styles.pillDark}>Lösungen</span>
         <h2 className={styles.title}>Unsere Software-Lösungen</h2>
         <div className={styles.grid}>
           <article className={styles.featured} data-card="" data-theme="dark">
@@ -14,7 +14,7 @@ export default function Solutions() {
               <span className={styles.badge}>Verfügbar</span>
               <h3 className={styles.productName}>
                 <Image src="/landing/logo-tb.svg" alt="" width={28} height={43} className={styles.productMark} />
-                TraceBuild Architect
+                TRACEBUILD Architect
               </h3>
               <p className={styles.productText}>
                 Pläne als PDF hochladen, gegen geltende Normen prüfen lassen und Abweichungen in einer klaren
@@ -38,11 +38,6 @@ export default function Solutions() {
                 className={styles.featuredImage}
               />
             </div>
-          </article>
-          <article className={styles.soon} data-card="">
-            <span className={`${styles.badge} ${styles.badgeSoon}`}>In Entwicklung</span>
-            <h3 className={styles.soonTitle}>Weitere Lösungen</h3>
-            <p className={styles.soonText}>Weitere KI-Anwendungen für Fachbereiche sind in Planung.</p>
           </article>
         </div>
       </div>

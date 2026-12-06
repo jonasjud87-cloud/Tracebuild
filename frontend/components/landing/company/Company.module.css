@@ -1,7 +1,46 @@
 :global(.tbl) .about {
-  background: var(--navy);
+  background: var(--cream);
+  color: var(--ink);
   padding: 80px clamp(20px, 6vw, 96px);
-  text-align: center;
+}
+:global(.tbl) .aboutGrid {
+  display: grid;
+  gap: 24px 64px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+}
+:global(.tbl) .about .title {
+  margin: 28px 0 0;
+}
+:global(.tbl) .aboutText {
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
+  font-size: var(--fs-sub);
+  color: var(--body);
+}
+:global(.tbl) .facts {
+  margin: 56px 0 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+:global(.tbl) .fact {
+  padding: 24px 28px;
+  background: #fff;
+  border: 1px solid rgba(21, 20, 20, 0.1);
+  border-radius: 20px;
+}
+:global(.tbl) .factKey {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--bronze-ink);
+}
+:global(.tbl) .factValue {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: var(--fw-title);
+  letter-spacing: -0.01em;
 }
 :global(.tbl) .pillDark {
   display: inline-block;
@@ -35,8 +74,7 @@
   color: var(--sand);
 }
 :global(.tbl) .solutions {
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--navy);
   padding: 80px clamp(20px, 6vw, 96px);
 }
 :global(.tbl) .inner {
@@ -44,7 +82,6 @@
   margin: 0 auto;
 }
 :global(.tbl) .solutions .title {
-  margin-top: 28px;
   margin-left: 0;
 }
 :global(.tbl) .grid {
@@ -59,9 +96,9 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 0;
   overflow: hidden;
-  background: var(--navy);
+  background: var(--slate);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-line);
   border-radius: 24px;
 }
 :global(.tbl) .featuredBody {
@@ -79,10 +116,6 @@
   padding: 5px 16px;
   font-size: 13px;
   font-weight: 600;
-}
-:global(.tbl) .badgeSoon {
-  align-self: flex-start;
-  color: var(--bronze-ink);
 }
 :global(.tbl) .productName {
   display: flex;
@@ -135,26 +168,9 @@
   object-fit: cover;
   object-position: left center;
 }
-:global(.tbl) .soon {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  min-height: 190px;
-  padding: 28px 32px;
-  border: 1.5px dashed rgba(21, 20, 20, 0.3);
-  border-radius: 20px;
-}
-:global(.tbl) .soonTitle {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-title);
-  letter-spacing: -0.02em;
-}
-:global(.tbl) .soonText {
-  color: var(--body);
-}
 :global(.tbl) .values {
   background: var(--navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 80px clamp(20px, 6vw, 96px);
 }
 :global(.tbl) .values .title {
