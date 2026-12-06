@@ -205,10 +205,21 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 }
 :global(.tbl) .value {
-  padding: 28px 28px 32px;
+  overflow: hidden;
   background: var(--slate);
   border: 1px solid var(--glass-line);
   border-radius: 20px;
+}
+:global(.tbl) .valueMedia {
+  position: relative;
+  height: 150px;
+  border-bottom: 1px solid var(--glass-line);
+}
+:global(.tbl) .valueImg {
+  object-fit: cover;
+}
+:global(.tbl) .valueBody {
+  padding: 24px 28px 30px;
 }
 :global(.tbl) .valueNum {
   font-size: var(--fs-label);

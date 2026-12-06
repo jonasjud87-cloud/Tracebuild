@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import styles from "./ScrollText.module.css";
 
@@ -31,8 +30,6 @@ export default function ScrollText() {
   let index = 0;
   return (
     <section className={styles.band} aria-label="Vision. Technologie. Fortschritt.">
-      <Image src="/landing/vision-bg.png" alt="" fill sizes="100vw" className={styles.bg} />
-      <div className={styles.shade} aria-hidden="true" />
       <h2 ref={ref} className={styles.text}>
         {WORDS.map((word, wi) => (
           <span key={word} className={styles.word} aria-hidden="true">

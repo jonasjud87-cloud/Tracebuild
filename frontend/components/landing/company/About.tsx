@@ -2,9 +2,9 @@ import Image from "next/image";
 import styles from "./Company.module.css";
 
 const FACTS = [
-  { k: "Sitz", v: "Mels SG, Schweiz", img: "/landing/banner-haus-1.jpg" },
-  { k: "Gründer", v: "Zwei, mit einer gemeinsamen Vision", img: "/landing/banner-haus-3.jpg" },
-  { k: "Erste Lösung", v: "TRACEBUILD Architect", img: "/landing/project-plan.jpg" },
+  { k: "Sitz", v: "Mels SG, Schweiz", img: "/landing/company/sitz.svg" },
+  { k: "Gründer", v: "Zwei, mit einer gemeinsamen Vision", img: "/landing/company/gruender.svg" },
+  { k: "Erste Lösung", v: "TRACEBUILD Architect", img: "/landing/company/loesung.svg" },
 ] as const;
 
 export default function About() {
@@ -27,9 +27,10 @@ export default function About() {
         </div>
         <div className={styles.aboutImage}>
           <Image
-            src="/landing/banner-haus-2.jpg"
-            alt="Modernes Haus mit Glasfassade am Abend"
+            src="/landing/company/unternehmen.svg"
+            alt=""
             fill
+            unoptimized
             sizes="(max-width: 1280px) 100vw, 1280px"
             className={styles.aboutImg}
           />
@@ -38,7 +39,7 @@ export default function About() {
           {FACTS.map((f) => (
             <div key={f.k} className={styles.fact} data-card="">
               <div className={styles.factMedia}>
-                <Image src={f.img} alt="" fill sizes="(max-width: 700px) 100vw, 400px" className={styles.factImg} />
+                <Image src={f.img} alt="" fill unoptimized sizes="(max-width: 700px) 100vw, 400px" className={styles.factImg} />
               </div>
               <div className={styles.factBody}>
                 <dt className={styles.factKey}>{f.k}</dt>

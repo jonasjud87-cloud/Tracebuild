@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ADMIN_EMAILS } from "@/lib/auth";
+import { canUsePortal } from "@/lib/portal-access";
 import { jakarta as font } from "@/lib/fonts";
 import PortalLogout from "@/components/portal/PortalLogout";
 import styles from "./portal.module.css";
@@ -17,7 +18,7 @@ export default async function PortalPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/portal/login");
-  if (!ADMIN_EMAILS.has(user.email ?? "")) redirect("/");
+  if (!canUsePortal(user, ADMIN_EMAILS)) redirect("/");
 
   return (
     <main className={`${styles.page} ${font.className}`}>

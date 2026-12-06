@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { canUsePortal } from "@/lib/portal-access";
 
 const ADMIN_EMAILS = new Set([
   "tracebuild.info@gmail.com",
@@ -125,7 +126,8 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(url);
     }
 
-    if (barePath === "/portal/login" && user && isAdmin) {
+    const isPortalUser = canUsePortal(user, ADMIN_EMAILS);
+    if (barePath === "/portal/login" && isPortalUser) {
       const url = request.nextUrl.clone();
       url.pathname = "/portal";
       return NextResponse.redirect(url);
@@ -136,7 +138,7 @@ export async function middleware(request: NextRequest) {
         url.pathname = "/portal/login";
         return NextResponse.redirect(url);
       }
-      if (!isAdmin) {
+      if (!isPortalUser) {
         url.pathname = "/";
         return NextResponse.redirect(url);
       }
