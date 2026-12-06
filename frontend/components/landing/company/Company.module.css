@@ -1,0 +1,189 @@
+:global(.tbl) .about {
+  background: var(--navy);
+  padding: 80px clamp(20px, 6vw, 96px);
+  text-align: center;
+}
+:global(.tbl) .pillDark {
+  display: inline-block;
+  border: 1px solid var(--bronze);
+  color: var(--sand);
+  border-radius: 999px;
+  padding: 8px 28px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+:global(.tbl) .pillLight {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 26px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+:global(.tbl) .title {
+  margin: 22px auto 0;
+  max-width: 1000px;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  font-weight: var(--fw-title);
+  letter-spacing: -0.02em;
+}
+:global(.tbl) .lead {
+  margin: 18px auto 0;
+  max-width: 780px;
+  font-size: var(--fs-sub);
+  color: var(--sand);
+}
+:global(.tbl) .solutions {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 80px clamp(20px, 6vw, 96px);
+}
+:global(.tbl) .inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+:global(.tbl) .solutions .title {
+  margin-top: 28px;
+  margin-left: 0;
+}
+:global(.tbl) .grid {
+  margin-top: 48px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+:global(.tbl) .featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0;
+  overflow: hidden;
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+}
+:global(.tbl) .featuredBody {
+  padding: clamp(28px, 4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+:global(.tbl) .badge {
+  display: inline-block;
+  border: 1px solid var(--bronze);
+  color: var(--sand);
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+:global(.tbl) .badgeSoon {
+  align-self: flex-start;
+  color: var(--bronze-ink);
+}
+:global(.tbl) .productName {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-title);
+  letter-spacing: -0.02em;
+}
+:global(.tbl) .productMark {
+  height: 44px;
+  width: auto;
+}
+:global(.tbl) .productText {
+  max-width: 460px;
+  color: rgba(255, 255, 255, 0.85);
+}
+:global(.tbl) .points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--sand);
+  font-weight: 600;
+  font-size: var(--fs-label);
+}
+:global(.tbl) .points li::before {
+  content: "– ";
+}
+:global(.tbl) .open,
+:global(.tbl) .open:hover {
+  margin-top: 8px;
+  background: linear-gradient(135deg, #cbbfae, #b5a893);
+  color: var(--navy);
+  padding: 16px 34px;
+  border-radius: 14px;
+  font-weight: var(--fw-btn);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+:global(.tbl) .open:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+:global(.tbl) .featuredMedia {
+  position: relative;
+  min-height: 260px;
+}
+:global(.tbl) .featuredImage {
+  object-fit: cover;
+  object-position: left center;
+}
+:global(.tbl) .soon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 190px;
+  padding: 28px 32px;
+  border: 1.5px dashed rgba(21, 20, 20, 0.3);
+  border-radius: 20px;
+}
+:global(.tbl) .soonTitle {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-title);
+  letter-spacing: -0.02em;
+}
+:global(.tbl) .soonText {
+  color: var(--body);
+}
+:global(.tbl) .values {
+  background: var(--navy);
+  padding: 80px clamp(20px, 6vw, 96px);
+}
+:global(.tbl) .values .title {
+  margin-left: 0;
+}
+:global(.tbl) .valueGrid {
+  margin-top: 48px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+:global(.tbl) .value {
+  padding: 28px 28px 32px;
+  background: var(--slate);
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+}
+:global(.tbl) .valueNum {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--bronze);
+}
+:global(.tbl) .valueTitle {
+  margin-top: 14px;
+  font-size: 24px;
+  font-weight: var(--fw-title);
+  letter-spacing: -0.02em;
+}
+:global(.tbl) .valueText {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.8);
+}

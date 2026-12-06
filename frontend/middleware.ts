@@ -13,8 +13,12 @@ const MOBILE_UA_REGEX = /Android.*Mobile|iPhone|iPod|BlackBerry|IEMobile|Opera M
 
 // Pages that stay reachable without a session. Exact match (+ optional trailing
 // slash) so a future "/impressum-intern" style route can't ride the prefix.
-const PUBLIC_PATHS = new Set(["/", "/impressum", "/datenschutz", "/anleitung"]);
+const PUBLIC_PATHS = new Set(["/", "/architekt", "/impressum", "/datenschutz", "/anleitung"]);
 const isPublicPath = (p: string) => PUBLIC_PATHS.has(p.replace(/\/$/, "") || "/");
+const ARCHITECT_HOST = "architect.tracebuild.ch";
+const MAIN_HOSTS = new Set(["tracebuild.ch", "www.tracebuild.ch"]);
+const MAIN_SITE_PATHS = new Set(["/", "/impressum", "/datenschutz", "/opengraph-image"]);
+const trimSlash = (p: string) => p.replace(/\/$/, "") || "/";
 const isAuthPath = (p: string) =>
   p === "/login" ||
   p === "/register" ||
@@ -38,10 +42,35 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
+  // tracebuild.ch zeigt nur die Firmenseite. Alles andere gehört zu Architect und läuft auf der
+  // Subdomain. Lokal und auf Vorschau-Hosts greift die Trennung nicht, dort gilt /architekt.
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  const barePath = trimSlash(pathname);
+  const toArchitect = (path: string) => {
+    const url = request.nextUrl.clone();
+    url.protocol = "https:";
+    url.hostname = ARCHITECT_HOST;
+    url.port = "";
+    url.pathname = path;
+    return NextResponse.redirect(url, 307);
+  };
+  let rewriteTo: URL | null = null;
+  if (MAIN_HOSTS.has(host) && !pathname.startsWith("/api/") && !MAIN_SITE_PATHS.has(barePath)) {
+    return toArchitect(barePath === "/architekt" ? "/" : pathname);
+  }
+  if (host === ARCHITECT_HOST) {
+    if (barePath === "/architekt") return toArchitect("/");
+    if (barePath === "/") {
+      rewriteTo = request.nextUrl.clone();
+      rewriteTo.pathname = "/architekt";
+    }
+  }
+  const proceed = () => (rewriteTo ? NextResponse.rewrite(rewriteTo) : NextResponse.next());
+
   // Fail CLOSED: if auth can't be evaluated, only public + auth routes are
   // served; everything else is sent to /login instead of through un-gated.
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    if (isPublicPath(pathname) || isAuthPath(pathname)) return NextResponse.next();
+    if (isPublicPath(pathname) || isAuthPath(pathname)) return proceed();
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
@@ -82,7 +111,7 @@ export async function middleware(request: NextRequest) {
     // jemand angemeldet ist.
     const isCallbackRoute = pathname.startsWith("/auth/callback");
     const isAuthRoute    = isAuthPath(pathname);
-    const isLandingRoute = pathname === "/";
+    const isLandingRoute = rewriteTo !== null || barePath === "/architekt";
     const isPublicRoute  = isPublicPath(pathname);
     const isAdmin        = ADMIN_EMAILS.has(user?.email ?? "");
 
@@ -111,11 +140,16 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(url);
     }
 
+    if (rewriteTo) {
+      const rewritten = NextResponse.rewrite(rewriteTo, { request });
+      supabaseResponse.cookies.getAll().forEach((c) => rewritten.cookies.set(c));
+      return rewritten;
+    }
     return supabaseResponse;
   } catch {
     // Fail CLOSED on any auth-evaluation error: serve public + auth routes,
     // bounce everything else to /login rather than leaving it un-gated.
-    if (isPublicPath(pathname) || isAuthPath(pathname)) return NextResponse.next();
+    if (isPublicPath(pathname) || isAuthPath(pathname)) return proceed();
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
