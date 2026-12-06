@@ -12,7 +12,7 @@ const CARDS = [
   },
   {
     img: "/landing/quality-decision.png",
-    t: "TraceBuild prüft. Sie entscheiden.",
+    t: "TRACEBUILD prüft. Sie entscheiden.",
     d: "Kein Eingriff in den Plan · Freigabe durch Ihr Team",
   },
   {

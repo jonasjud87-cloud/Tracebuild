@@ -12,19 +12,16 @@ export default function Footer({ offsite = false }: { offsite?: boolean }) {
         <div className={styles.cta}>
           <Image
             src="/landing/logo-tb-beige.svg"
-            alt="TraceBuild"
+            alt="TRACEBUILD"
             width={113}
             height={172}
             className={styles.logo}
           />
           <h2 className={styles.title}>Bereit für die erste Prüfung?</h2>
-          <p className={styles.lead}>Zeigen Sie uns ein Projekt – wir zeigen Ihnen, was TraceBuild findet.</p>
+          <p className={styles.lead}>Zeigen Sie uns ein Projekt – wir zeigen Ihnen, was TRACEBUILD findet.</p>
           <div className={styles.actions}>
-            <a href={`mailto:${MAIL}?subject=TraceBuild%20-%20Loslegen`} className={styles.primary}>
+            <a href={`mailto:${MAIL}?subject=TRACEBUILD%20-%20Loslegen`} className={styles.primary}>
               Loslegen →
-            </a>
-            <a href={`mailto:${MAIL}`} className={styles.secondary}>
-              Mit uns sprechen
             </a>
           </div>
         </div>
@@ -32,7 +29,7 @@ export default function Footer({ offsite = false }: { offsite?: boolean }) {
           <div>
             <div className={styles.brand}>
               <Image src="/landing/logo-tb-beige.svg" alt="" width={28} height={43} className={styles.mark} />
-              TraceBuild
+              TRACEBUILD
             </div>
             <p className={styles.about}>
               KI-Prüfung von Plänen gegen geltende Normen – als übersichtliche Auswertung, nicht als Eingriff.
@@ -53,9 +50,9 @@ export default function Footer({ offsite = false }: { offsite?: boolean }) {
           <div>
             <h3 className={styles.heading}>Unternehmen</h3>
             <div className={`${styles.links} ${styles.linksStart}`}>
-              <AnchorLink href="#team" offsite={offsite} className={styles.link}>
-                Team
-              </AnchorLink>
+              <a href="https://www.tracebuild.ch" className={styles.link}>
+                Über TRACEBUILD
+              </a>
               <a href={`mailto:${MAIL}`} className={styles.link}>
                 Kontakt
               </a>
@@ -72,7 +69,7 @@ export default function Footer({ offsite = false }: { offsite?: boolean }) {
           </div>
         </div>
         <div className={styles.legal}>
-          © 2026 TraceBuild · Mels SG ·{" "}
+          © 2026 TRACEBUILD · Mels SG ·{" "}
           <Link href="/impressum" className={styles.legalLink}>
             Impressum
           </Link>{" "}

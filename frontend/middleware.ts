@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { canUsePortal } from "@/lib/portal-access";
 
 const ADMIN_EMAILS = new Set([
   "tracebuild.info@gmail.com",
@@ -13,11 +14,13 @@ const MOBILE_UA_REGEX = /Android.*Mobile|iPhone|iPod|BlackBerry|IEMobile|Opera M
 
 // Pages that stay reachable without a session. Exact match (+ optional trailing
 // slash) so a future "/impressum-intern" style route can't ride the prefix.
-const PUBLIC_PATHS = new Set(["/", "/architekt", "/impressum", "/datenschutz", "/anleitung"]);
+const PUBLIC_PATHS = new Set(["/", "/architekt", "/impressum", "/datenschutz", "/anleitung", "/portal/login"]);
 const isPublicPath = (p: string) => PUBLIC_PATHS.has(p.replace(/\/$/, "") || "/");
 const ARCHITECT_HOST = "architect.tracebuild.ch";
 const MAIN_HOSTS = new Set(["tracebuild.ch", "www.tracebuild.ch"]);
-const MAIN_SITE_PATHS = new Set(["/", "/impressum", "/datenschutz", "/opengraph-image"]);
+const MAIN_SITE_PATHS = new Set(["/", "/impressum", "/datenschutz", "/opengraph-image", "/portal", "/portal/login"]);
+const MAIN_ORIGIN = "https://www.tracebuild.ch";
+const isPortalPath = (p: string) => p === "/portal" || p.startsWith("/portal/");
 const trimSlash = (p: string) => p.replace(/\/$/, "") || "/";
 const isAuthPath = (p: string) =>
   p === "/login" ||
@@ -55,11 +58,12 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 307);
   };
   let rewriteTo: URL | null = null;
-  if (MAIN_HOSTS.has(host) && !pathname.startsWith("/api/") && !MAIN_SITE_PATHS.has(barePath)) {
+  if (MAIN_HOSTS.has(host) && !pathname.startsWith("/api/") && !MAIN_SITE_PATHS.has(barePath) && !isPortalPath(barePath)) {
     return toArchitect(barePath === "/architekt" ? "/" : pathname);
   }
   if (host === ARCHITECT_HOST) {
     if (barePath === "/architekt") return toArchitect("/");
+    if (isPortalPath(barePath)) return NextResponse.redirect(`${MAIN_ORIGIN}${barePath}`, 307);
     if (barePath === "/") {
       rewriteTo = request.nextUrl.clone();
       rewriteTo.pathname = "/architekt";
@@ -120,6 +124,24 @@ export async function middleware(request: NextRequest) {
       const url = request.nextUrl.clone();
       url.pathname = "/";
       return NextResponse.redirect(url);
+    }
+
+    const isPortalUser = canUsePortal(user, ADMIN_EMAILS);
+    if (barePath === "/portal/login" && isPortalUser) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/portal";
+      return NextResponse.redirect(url);
+    }
+    if (isPortalPath(barePath) && barePath !== "/portal/login") {
+      const url = request.nextUrl.clone();
+      if (!user) {
+        url.pathname = "/portal/login";
+        return NextResponse.redirect(url);
+      }
+      if (!isPortalUser) {
+        url.pathname = "/";
+        return NextResponse.redirect(url);
+      }
     }
 
     if (!user && !isAuthRoute && !isPublicRoute) {

@@ -16,7 +16,7 @@ export default function CompanyNavbar() {
     <header className={styles.header}>
       <AnchorLink href="#top" className={styles.brand}>
         <Image src="/landing/logo-tb.svg" alt="" width={24} height={37} priority className={styles.mark} />
-        <span>TraceBuild</span>
+        <span>TRACEBUILD</span>
       </AnchorLink>
       <nav className={styles.nav} aria-label="Hauptnavigation">
         {LINKS.map((l) => (
@@ -24,8 +24,8 @@ export default function CompanyNavbar() {
             {l.label}
           </AnchorLink>
         ))}
-        <Link href="/architekt" className={styles.login}>
-          Architect →
+        <Link href="/portal/login" className={styles.login}>
+          Login
         </Link>
       </nav>
       <div id="tb-progress" className={styles.progress} aria-hidden="true" />

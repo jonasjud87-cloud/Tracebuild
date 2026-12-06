@@ -13,15 +13,15 @@ import Solutions from "@/components/landing/company/Solutions";
 import Values from "@/components/landing/company/Values";
 import CompanyFooter from "@/components/landing/company/CompanyFooter";
 
-const TITLE = "TraceBuild - KI-Softwarelösungen für Fachbereiche";
+const TITLE = "TRACEBUILD - Softwarelösungen für Fachbereiche";
 const DESCRIPTION =
-  "TraceBuild entwickelt KI-Software, die im Arbeitsalltag einen Unterschied macht. Erste Lösung: TraceBuild Architect, die KI-Planprüfung gegen geltende Normen.";
+  "TRACEBUILD entwickelt Softwarelösungen für Fachbereiche, in denen Genauigkeit und Nachvollziehbarkeit zählen. Erste Lösung: TRACEBUILD Architect, die Planprüfung gegen geltende Normen.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "https://www.tracebuild.ch" },
-  openGraph: { type: "website", locale: "de_CH", siteName: "TraceBuild", title: TITLE, description: DESCRIPTION, url: "https://www.tracebuild.ch" },
+  openGraph: { type: "website", locale: "de_CH", siteName: "TRACEBUILD", title: TITLE, description: DESCRIPTION, url: "https://www.tracebuild.ch" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

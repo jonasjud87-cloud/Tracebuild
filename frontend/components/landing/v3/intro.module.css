@@ -214,6 +214,16 @@
   color: #fff;
 }
 
+:global(.tbl) .product {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: none;
+  color: #cbbfae;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :global(.tbl) .glow,
   :global(.tbl) .sweep {

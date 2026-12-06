@@ -5,16 +5,16 @@ import styles from "@/components/landing/v3/Hero.module.css";
 export default function CompanyHero() {
   return (
     <section id="top" data-screen-label="01 Hero" className={styles.section}>
-      <Image data-par="0.18" src="/landing/hero.png" alt="" fill priority sizes="100vw" className={styles.image} />
+      <Image data-par="0.18" src="/landing/vision-bg.png" alt="" fill priority sizes="100vw" className={styles.image} style={{ objectPosition: "50% 50%" }} />
       <div id="hero-shade" className={styles.shade} />
       <div className={styles.content}>
         <h1 className={styles.title}>
-          KI-Software, die im <span className={styles.accent}>Arbeitsalltag</span>
+          <span style={{ fontWeight: 400 }}>We build</span>
           <br />
-          einen Unterschied macht.
+          <span className={styles.accent}>what’s next.</span>
         </h1>
         <p className={styles.lead}>
-          TraceBuild entwickelt KI-Softwarelösungen für Fachbereiche, in denen Genauigkeit, Nachvollziehbarkeit und
+          TRACEBUILD entwickelt Softwarelösungen für Fachbereiche, in denen Genauigkeit, Nachvollziehbarkeit und
           Verantwortung zählen.
         </p>
         <div className={styles.actions}>

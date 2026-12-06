@@ -1,7 +1,66 @@
 :global(.tbl) .about {
-  background: var(--navy);
+  background: var(--cream);
+  color: var(--ink);
   padding: 80px clamp(20px, 6vw, 96px);
-  text-align: center;
+}
+:global(.tbl) .aboutGrid {
+  display: grid;
+  gap: 24px 64px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+}
+:global(.tbl) .about .title {
+  margin: 28px 0 0;
+}
+:global(.tbl) .aboutText {
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
+  font-size: var(--fs-sub);
+  color: var(--body);
+}
+:global(.tbl) .facts {
+  margin: 48px 0 0;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+:global(.tbl) .fact {
+  overflow: hidden;
+  background: #1a1919;
+  color: #fff;
+  border: 1px solid rgba(21, 20, 20, 0.5);
+  border-radius: 28px;
+  box-shadow: 0 22px 48px rgba(21, 20, 20, 0.28);
+}
+:global(.tbl) .factMedia {
+  position: relative;
+  height: 250px;
+}
+:global(.tbl) .factMedia::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70px;
+  background: linear-gradient(180deg, rgba(26, 25, 25, 0), #1a1919);
+}
+:global(.tbl) .factImg {
+  object-fit: cover;
+}
+:global(.tbl) .factBody {
+  padding: 8px 32px 34px;
+}
+:global(.tbl) .factKey {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+:global(.tbl) .factValue {
+  margin: 10px 0 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.2;
+  font-weight: var(--fw-title);
+  letter-spacing: -0.015em;
 }
 :global(.tbl) .pillDark {
   display: inline-block;
@@ -35,8 +94,7 @@
   color: var(--sand);
 }
 :global(.tbl) .solutions {
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--navy);
   padding: 80px clamp(20px, 6vw, 96px);
 }
 :global(.tbl) .inner {
@@ -44,7 +102,6 @@
   margin: 0 auto;
 }
 :global(.tbl) .solutions .title {
-  margin-top: 28px;
   margin-left: 0;
 }
 :global(.tbl) .grid {
@@ -59,9 +116,9 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 0;
   overflow: hidden;
-  background: var(--navy);
+  background: var(--slate);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-line);
   border-radius: 24px;
 }
 :global(.tbl) .featuredBody {
@@ -79,10 +136,6 @@
   padding: 5px 16px;
   font-size: 13px;
   font-weight: 600;
-}
-:global(.tbl) .badgeSoon {
-  align-self: flex-start;
-  color: var(--bronze-ink);
 }
 :global(.tbl) .productName {
   display: flex;
@@ -135,26 +188,9 @@
   object-fit: cover;
   object-position: left center;
 }
-:global(.tbl) .soon {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  min-height: 190px;
-  padding: 28px 32px;
-  border: 1.5px dashed rgba(21, 20, 20, 0.3);
-  border-radius: 20px;
-}
-:global(.tbl) .soonTitle {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-title);
-  letter-spacing: -0.02em;
-}
-:global(.tbl) .soonText {
-  color: var(--body);
-}
 :global(.tbl) .values {
   background: var(--navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 80px clamp(20px, 6vw, 96px);
 }
 :global(.tbl) .values .title {
@@ -167,10 +203,21 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 }
 :global(.tbl) .value {
-  padding: 28px 28px 32px;
+  overflow: hidden;
   background: var(--slate);
   border: 1px solid var(--glass-line);
   border-radius: 20px;
+}
+:global(.tbl) .valueMedia {
+  position: relative;
+  height: 170px;
+  border-bottom: 1px solid var(--glass-line);
+}
+:global(.tbl) .valueImg {
+  object-fit: cover;
+}
+:global(.tbl) .valueBody {
+  padding: 24px 28px 30px;
 }
 :global(.tbl) .valueNum {
   font-size: var(--fs-label);

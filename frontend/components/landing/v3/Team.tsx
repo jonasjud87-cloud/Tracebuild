@@ -5,14 +5,14 @@ const TEAM = [
   {
     name: "Jonas Jud",
     photo: "/landing/team-jonas-jud.jpg",
-    text: "TraceBuild ist das Ergebnis vieler kleiner Schritte, gemeinsamer Entscheidungen und einer Idee, an die wir von Anfang an geglaubt haben.",
+    text: "TRACEBUILD ist das Ergebnis vieler kleiner Schritte, gemeinsamer Entscheidungen und einer Idee, an die wir von Anfang an geglaubt haben.",
     mail: "jonas.jud@tracebuild.ch",
     reverse: false,
   },
   {
     name: "Livio Thoma",
     photo: "/landing/team-livio-thoma.jpg",
-    text: "Wir haben TraceBuild von Grund auf selbst aufgebaut – mit dem Anspruch, eine Lösung zu entwickeln, die im echten Arbeitsalltag einen Unterschied macht.",
+    text: "Wir haben TRACEBUILD von Grund auf selbst aufgebaut – mit dem Anspruch, eine Lösung zu entwickeln, die im echten Arbeitsalltag einen Unterschied macht.",
     mail: "livio.thoma@tracebuild.ch",
     reverse: true,
   },
@@ -24,11 +24,9 @@ export default function Team() {
       <div className={styles.inner}>
         <span className={styles.pill}>TEAM</span>
         <h2 className={styles.title}>
-          Zwei Gründer. Eine Vision.
-          <br />
-          TraceBuild.
+          Zwei Gründer. Eine Vision. TRACEBUILD.
         </h2>
-        <p className={styles.lead}>TraceBuild ist von uns beiden – von der ersten Idee bis zur fertigen Anwendung.</p>
+        <p className={styles.lead}>TRACEBUILD ist von uns beiden – von der ersten Idee bis zur fertigen Anwendung.</p>
         <div className={styles.list}>
           {TEAM.map((p) => (
             <div key={p.mail} data-card="" className={p.reverse ? `${styles.person} ${styles.reverse}` : styles.person}>
@@ -49,7 +47,7 @@ export default function Team() {
           ))}
         </div>
         <p className={styles.general}>
-          TraceBuild:{" "}
+          TRACEBUILD:{" "}
           <a href="mailto:info@tracebuild.ch" className={styles.generalMail}>
             info@tracebuild.ch
           </a>

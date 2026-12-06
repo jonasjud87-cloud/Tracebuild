@@ -8,7 +8,6 @@ const LINKS = [
   { href: "#ansatz", label: "Ansatz" },
   { href: "#produkt", label: "Produkt" },
   { href: "#qualitaet", label: "Qualität" },
-  { href: "#team", label: "Team" },
 ] as const;
 
 export default function Navbar({ offsite = false }: { offsite?: boolean }) {
@@ -23,7 +22,7 @@ export default function Navbar({ offsite = false }: { offsite?: boolean }) {
           priority
           className={styles.mark}
         />
-        <span>TraceBuild</span>
+        <span>TRACEBUILD</span>
       </AnchorLink>
       <nav className={styles.nav} aria-label="Hauptnavigation">
         {LINKS.map((l) => (

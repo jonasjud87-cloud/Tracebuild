@@ -13,7 +13,7 @@ const PHASE_B_MS = 1900;
 const PHASE_D_MS = 2500;
 const REDUCED_HOLD_MS = 1500;
 
-export default function IntroOverlay() {
+export default function IntroOverlay({ product }: { product?: string } = {}) {
   const [prefersReduced, setPrefersReduced] = useState(false);
   const { lenis } = useLenis();
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -24,6 +24,11 @@ export default function IntroOverlay() {
 
   useIsoEffect(() => {
     rootRef.current?.classList.add(styles.js);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("intro")) {
+      url.searchParams.delete("intro");
+      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    }
     if (window.location.hash) {
       finished.current = true;
       setInDom(false);
@@ -133,7 +138,7 @@ export default function IntroOverlay() {
       <div className={`${styles.stack}${logoOut ? ` ${styles.stackOut}` : ""}`}>
         <Image
           src="/landing/logo-tb.svg"
-          alt="TraceBuild"
+          alt="TRACEBUILD"
           width={612}
           height={934}
           priority
@@ -142,6 +147,7 @@ export default function IntroOverlay() {
         />
         <p className={styles.word}>
           Trace<b>Build</b>
+          {product && <span className={styles.product}>{product}</span>}
         </p>
       </div>
     </motion.div>
