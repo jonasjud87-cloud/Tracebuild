@@ -19,22 +19,44 @@
   font-size: var(--fs-sub);
   color: var(--body);
 }
+:global(.tbl) .aboutImage {
+  position: relative;
+  margin-top: 48px;
+  height: clamp(220px, 34vw, 440px);
+  overflow: hidden;
+  border-radius: 24px;
+}
+:global(.tbl) .aboutImg {
+  object-fit: cover;
+}
 :global(.tbl) .facts {
-  margin: 56px 0 0;
+  margin: 20px 0 0;
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
 :global(.tbl) .fact {
-  padding: 24px 28px;
-  background: #fff;
-  border: 1px solid rgba(21, 20, 20, 0.1);
+  overflow: hidden;
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--bronze);
   border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(21, 20, 20, 0.22);
+}
+:global(.tbl) .factMedia {
+  position: relative;
+  height: 170px;
+}
+:global(.tbl) .factImg {
+  object-fit: cover;
+}
+:global(.tbl) .factBody {
+  padding: 22px 26px 26px;
 }
 :global(.tbl) .factKey {
   font-size: var(--fs-label);
   font-weight: 600;
-  color: var(--bronze-ink);
+  color: var(--sand);
 }
 :global(.tbl) .factValue {
   margin: 8px 0 0;

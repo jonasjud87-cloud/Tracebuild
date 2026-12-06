@@ -52,7 +52,7 @@ export default function CompanyFooter() {
               <Link href="/datenschutz" className={styles.link}>
                 Datenschutz
               </Link>
-              <Link href="/login" className={styles.link}>
+              <Link href="/portal/login" className={styles.link}>
                 Anmelden
               </Link>
             </div>

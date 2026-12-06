@@ -9,9 +9,9 @@ export default function CompanyHero() {
       <div id="hero-shade" className={styles.shade} />
       <div className={styles.content}>
         <h1 className={styles.title}>
-          Software, die im Alltag
+          <span style={{ fontWeight: 400 }}>We build</span>
           <br />
-          den <span className={styles.accent}>Unterschied</span> macht.
+          <span className={styles.accent}>what’s next.</span>
         </h1>
         <p className={styles.lead}>
           TRACEBUILD entwickelt Softwarelösungen für Fachbereiche, in denen Genauigkeit, Nachvollziehbarkeit und

@@ -37,9 +37,11 @@
 :global(.tbl) .person {
   display: flex;
   padding: 28px 32px;
-  background: #fff;
-  border: 1px solid rgba(21, 20, 20, 0.1);
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--bronze);
   border-radius: 24px;
+  box-shadow: 0 18px 44px rgba(21, 20, 20, 0.22);
   flex-wrap: wrap;
   gap: 32px 56px;
   align-items: center;
@@ -73,11 +75,11 @@
 }
 :global(.tbl) .role {
   font-size: var(--fs-label);
-  color: var(--body);
+  color: var(--sand);
 }
 :global(.tbl) .text {
   margin-top: 12px;
-  color: var(--body);
+  color: rgba(255, 255, 255, 0.85);
 }
 :global(.tbl) .contact {
   margin-top: 14px;
@@ -87,13 +89,13 @@
   align-items: center;
 }
 :global(.tbl) .mail {
-  color: var(--ink);
+  color: var(--sand);
   text-decoration: underline;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 :global(.tbl) .mail:hover {
-  color: var(--bronze-ink);
+  color: #fff;
 }
 :global(.tbl) .general {
   margin-top: 56px;

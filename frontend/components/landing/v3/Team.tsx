@@ -24,9 +24,7 @@ export default function Team() {
       <div className={styles.inner}>
         <span className={styles.pill}>TEAM</span>
         <h2 className={styles.title}>
-          Zwei Gründer. Eine Vision.
-          <br />
-          TRACEBUILD.
+          Zwei Gründer. Eine Vision. TRACEBUILD.
         </h2>
         <p className={styles.lead}>TRACEBUILD ist von uns beiden – von der ersten Idee bis zur fertigen Anwendung.</p>
         <div className={styles.list}>

@@ -1,9 +1,27 @@
 :global(.tbl) .band {
+  position: relative;
+  overflow: hidden;
   background: #151414;
-  padding: clamp(56px, 9vw, 120px) clamp(20px, 6vw, 96px);
+  min-height: clamp(460px, 78vh, 800px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(96px, 14vw, 200px) clamp(20px, 6vw, 96px);
   text-align: center;
 }
+:global(.tbl) .bg {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+:global(.tbl) .shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #151414 0%, rgba(21, 20, 20, 0) 18%, rgba(21, 20, 20, 0) 82%, #151414 100%),
+    rgba(21, 20, 20, 0.5);
+}
 :global(.tbl) .text {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

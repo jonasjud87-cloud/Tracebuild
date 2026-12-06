@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import AnchorLink from "@/components/landing/v3/AnchorLink";
 import styles from "@/components/landing/v3/Navbar.module.css";
 
@@ -23,6 +24,9 @@ export default function CompanyNavbar() {
             {l.label}
           </AnchorLink>
         ))}
+        <Link href="/portal/login" className={styles.login}>
+          Login
+        </Link>
       </nav>
       <div id="tb-progress" className={styles.progress} aria-hidden="true" />
     </header>

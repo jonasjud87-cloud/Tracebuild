@@ -1,9 +1,10 @@
+import Image from "next/image";
 import styles from "./Company.module.css";
 
 const FACTS = [
-  { k: "Sitz", v: "Mels SG, Schweiz" },
-  { k: "Gründer", v: "Zwei, mit einer gemeinsamen Vision" },
-  { k: "Erste Lösung", v: "TRACEBUILD Architect" },
+  { k: "Sitz", v: "Mels SG, Schweiz", img: "/landing/banner-haus-1.jpg" },
+  { k: "Gründer", v: "Zwei, mit einer gemeinsamen Vision", img: "/landing/banner-haus-3.jpg" },
+  { k: "Erste Lösung", v: "TRACEBUILD Architect", img: "/landing/project-plan.jpg" },
 ] as const;
 
 export default function About() {
@@ -24,11 +25,25 @@ export default function About() {
             </p>
           </div>
         </div>
+        <div className={styles.aboutImage}>
+          <Image
+            src="/landing/banner-haus-2.jpg"
+            alt="Modernes Haus mit Glasfassade am Abend"
+            fill
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className={styles.aboutImg}
+          />
+        </div>
         <dl className={styles.facts}>
           {FACTS.map((f) => (
             <div key={f.k} className={styles.fact} data-card="">
-              <dt className={styles.factKey}>{f.k}</dt>
-              <dd className={styles.factValue}>{f.v}</dd>
+              <div className={styles.factMedia}>
+                <Image src={f.img} alt="" fill sizes="(max-width: 700px) 100vw, 400px" className={styles.factImg} />
+              </div>
+              <div className={styles.factBody}>
+                <dt className={styles.factKey}>{f.k}</dt>
+                <dd className={styles.factValue}>{f.v}</dd>
+              </div>
             </div>
           ))}
         </dl>
