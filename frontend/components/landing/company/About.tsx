@@ -25,16 +25,6 @@ export default function About() {
             </p>
           </div>
         </div>
-        <div className={styles.aboutImage}>
-          <Image
-            src="/landing/company/unternehmen.svg"
-            alt=""
-            fill
-            unoptimized
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className={styles.aboutImg}
-          />
-        </div>
         <dl className={styles.facts}>
           {FACTS.map((f) => (
             <div key={f.k} className={styles.fact} data-card="">

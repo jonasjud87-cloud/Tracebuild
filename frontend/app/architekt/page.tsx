@@ -3,6 +3,7 @@ import "@/components/landing/v3/landing.css";
 import AuthHashRedirect from "@/components/auth/AuthHashRedirect";
 import SmoothScrollProvider from "@/components/landing/v3/SmoothScrollProvider";
 import LandingShell from "@/components/landing/v3/LandingShell";
+import IntroOverlay from "@/components/landing/v3/IntroOverlay";
 import Navbar from "@/components/landing/v3/Navbar";
 import Hero from "@/components/landing/v3/Hero";
 import Problem from "@/components/landing/v3/Problem";
@@ -23,11 +24,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-export default function ArchitektPage() {
+export default function ArchitektPage({ searchParams }: { searchParams: { intro?: string } }) {
   return (
     <SmoothScrollProvider>
       <AuthHashRedirect />
       <LandingShell>
+        {searchParams.intro !== undefined && <IntroOverlay product="Architect" />}
         <a href="#tb-main" className="tbl-skip">
           Zum Inhalt springen
         </a>

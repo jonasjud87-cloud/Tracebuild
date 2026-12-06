@@ -32,7 +32,7 @@ export default function CompanyFooter() {
           <div>
             <h3 className={styles.heading}>Lösungen</h3>
             <div className={styles.links}>
-              <Link href="/architekt" className={styles.link}>
+              <Link href="/architekt?intro=1" className={styles.link}>
                 TRACEBUILD Architect
               </Link>
             </div>

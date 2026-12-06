@@ -25,7 +25,7 @@ export default function Solutions() {
                 <li>Normen-Datenbank für Ihr Unternehmen</li>
                 <li>Verschlüsselt · DSG-konform</li>
               </ul>
-              <Link href="/architekt" className={styles.open}>
+              <Link href="/architekt?intro=1" className={styles.open}>
                 Architect öffnen →
               </Link>
             </div>
