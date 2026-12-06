@@ -77,7 +77,7 @@ Nur Namen, keine Werte. Vorlage: `frontend/.env.local.example`. Alles ohne `NEXT
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Öffentlicher Supabase-Schlüssel |
 | `SUPABASE_SERVICE_KEY` | Service-Role, nur Server (Einladungen, Admin, Analyse) |
 | `ANTHROPIC_API_KEY` | Modellaufrufe (Analyse, Chat, Kenndaten) |
-| `NEXT_PUBLIC_SITE_URL` | Basis-URL für Links in Einladungs- und Passwort-Mails; muss zur Supabase Site URL passen |
+| `NEXT_PUBLIC_SITE_URL` | Basis-URL für Links in Einladungs- und Passwort-Mails; muss zur Supabase Site URL passen; in Produktion `https://architect.tracebuild.ch` (die Firmenseite liegt auf `www.tracebuild.ch`, die App auf der Subdomain) |
 | `CRON_SECRET` | Schutz des Vercel-Crons `/api/v1/internal/norm-watch` |
 
 **Optional**

@@ -11,7 +11,7 @@ export default function AnchorLink({ href, offsite, onClick, children, ...rest }
 
   if (offsite) {
     return (
-      <Link href={`/${href}`} onClick={onClick} {...rest}>
+      <Link href={`/architekt${href}`} onClick={onClick} {...rest}>
         {children}
       </Link>
     );

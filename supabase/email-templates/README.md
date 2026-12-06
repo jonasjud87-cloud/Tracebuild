@@ -27,10 +27,10 @@ eingespielt sind, ist hier nicht vermerkt: im Dashboard prüfen und bei Bedarf d
 
 Supabase-Dashboard → **Authentication → URL Configuration**:
 
-- **Site URL:** `https://www.tracebuild.ch` — daraus entstehen `{{ .SiteURL }}` (Logo) und die Links in den Mails
-- **Redirect URLs:** `https://www.tracebuild.ch/**` (zusätzlich `http://localhost:3000/**` für lokale Tests)
+- **Site URL:** `https://architect.tracebuild.ch` — daraus entstehen `{{ .SiteURL }}` (Logo) und die Links in den Mails
+- **Redirect URLs:** `https://architect.tracebuild.ch/**` (und `https://www.tracebuild.ch/**` als Übergang) (zusätzlich `http://localhost:3000/**` für lokale Tests)
 
-In Vercel muss `NEXT_PUBLIC_SITE_URL=https://www.tracebuild.ch` gesetzt sein; daraus baut
+In Vercel muss `NEXT_PUBLIC_SITE_URL=https://architect.tracebuild.ch` gesetzt sein; daraus baut
 `lib/site-url.ts` das `redirectTo` der Einladung.
 
 ## Absender
