@@ -58,7 +58,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 307);
   };
   let rewriteTo: URL | null = null;
-  if (MAIN_HOSTS.has(host) && !pathname.startsWith("/api/") && !MAIN_SITE_PATHS.has(barePath)) {
+  if (MAIN_HOSTS.has(host) && !pathname.startsWith("/api/") && !MAIN_SITE_PATHS.has(barePath) && !isPortalPath(barePath)) {
     return toArchitect(barePath === "/architekt" ? "/" : pathname);
   }
   if (host === ARCHITECT_HOST) {

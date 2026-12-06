@@ -1,5 +1,5 @@
 import { jakarta as font } from "@/lib/fonts";
-import styles from "../(auth)/auth.module.css";
+import styles from "../../(auth)/auth.module.css";
 
 export default function PortalAuthLayout({ children }: { children: React.ReactNode }) {
   return (
