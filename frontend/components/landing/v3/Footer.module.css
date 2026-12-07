@@ -39,7 +39,7 @@
 }
 :global(.tbl) .primary,
 :global(.tbl) .primary:hover {
-  background: linear-gradient(135deg, #cbbfae, #b5a893);
+  background: linear-gradient(135deg, var(--sand), var(--sand-deep));
   color: var(--navy);
   padding: 16px 34px;
   border-radius: 14px;
@@ -61,7 +61,7 @@
   font-weight: var(--fw-btn);
 }
 :global(.tbl) .secondary:hover {
-  background: rgba(156, 143, 123, 0.2);
+  background: color-mix(in srgb, var(--bronze) 20%, transparent);
 }
 :global(.tbl) .columns {
   margin-top: 72px;
@@ -105,7 +105,7 @@
   color: rgba(255, 255, 255, 0.85);
 }
 :global(.tbl) .link:hover {
-  color: #cbbfae;
+  color: var(--sand);
 }
 :global(.tbl) .legal {
   margin-top: 40px;
@@ -118,5 +118,5 @@
   color: rgba(255, 255, 255, 0.85);
 }
 :global(.tbl) .legalLink:hover {
-  color: #cbbfae;
+  color: var(--sand);
 }

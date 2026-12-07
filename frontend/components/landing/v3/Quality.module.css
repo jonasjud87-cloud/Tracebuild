@@ -52,7 +52,7 @@
   color: var(--sand);
 }
 :global(.tbl) .prev:hover {
-  background: rgba(156, 143, 123, 0.25);
+  background: color-mix(in srgb, var(--bronze) 25%, transparent);
 }
 :global(.tbl) .next {
   border: 0;

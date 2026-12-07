@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "TraceBuild - Zeichnungen prüfen, Normen einhalten";
+export const alt = "TRACEBUILD - Softwarelösungen für Fachbereiche";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -38,7 +38,7 @@ export default function OpengraphImage() {
             T
           </div>
           <div style={{ color: "#ffffff", fontSize: 30, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase" }}>
-            TraceBuild
+            TRACEBUILD
           </div>
         </div>
 
@@ -53,10 +53,10 @@ export default function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            Zeichnungen prüfen, Normen einhalten.
+            Softwarelösungen für Fachbereiche.
           </div>
           <div style={{ color: "rgba(255,255,255,0.72)", fontSize: 30, lineHeight: 1.4, maxWidth: 820 }}>
-            PDF hochladen, KI-Prüfung gegen geltende Normen, eine klare Übersicht der Befunde.
+            Erste Lösung: TRACEBUILD Architect – Normenauskunft und Planprüfung.
           </div>
         </div>
 

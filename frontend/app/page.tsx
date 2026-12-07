@@ -15,7 +15,32 @@ import CompanyFooter from "@/components/landing/company/CompanyFooter";
 
 const TITLE = "TRACEBUILD - Softwarelösungen für Fachbereiche";
 const DESCRIPTION =
-  "TRACEBUILD entwickelt Softwarelösungen für Fachbereiche, in denen Genauigkeit und Nachvollziehbarkeit zählen. Erste Lösung: TRACEBUILD Architect, die Planprüfung gegen geltende Normen.";
+  "TRACEBUILD entwickelt Softwarelösungen für Fachbereiche mit hohen Ansprüchen an Genauigkeit und Nachvollziehbarkeit. Erste Lösung: TRACEBUILD Architect.";
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.tracebuild.ch/#website",
+      name: "TRACEBUILD",
+      alternateName: ["TraceBuild", "Tracebuild"],
+      url: "https://www.tracebuild.ch",
+      inLanguage: "de-CH",
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.tracebuild.ch/#organization",
+      name: "TRACEBUILD",
+      alternateName: ["TraceBuild", "Tracebuild"],
+      url: "https://www.tracebuild.ch",
+      logo: "https://www.tracebuild.ch/landing/logo-tb-beige.svg",
+      description: DESCRIPTION,
+      email: "info@tracebuild.ch",
+      address: { "@type": "PostalAddress", addressLocality: "Mels", addressRegion: "SG", addressCountry: "CH" },
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -28,6 +53,7 @@ export const metadata: Metadata = {
 export default function CompanyPage() {
   return (
     <SmoothScrollProvider>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
       <AuthHashRedirect />
       <LandingShell>
         <IntroOverlay />

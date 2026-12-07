@@ -4,23 +4,31 @@
   padding: 80px clamp(20px, 6vw, 96px);
 }
 :global(.tbl) .aboutGrid {
-  display: grid;
-  gap: 24px 64px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  align-items: start;
+  margin-top: 24px;
+  max-width: 880px;
 }
 :global(.tbl) .about .title {
   margin: 28px 0 0;
+  max-width: none;
 }
 :global(.tbl) .aboutText {
   margin-top: 28px;
   display: grid;
-  gap: 16px;
-  font-size: var(--fs-sub);
+  gap: 20px;
   color: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+:global(.tbl) .aboutText p:first-child {
+  color: var(--ink);
+  font-size: clamp(20px, 1.9vw, 24px);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 :global(.tbl) .facts {
-  margin: 48px 0 0;
+  margin: 56px 0 0;
   display: grid;
   gap: 20px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -104,89 +112,207 @@
 :global(.tbl) .solutions .title {
   margin-left: 0;
 }
-:global(.tbl) .grid {
-  margin-top: 48px;
+:global(.tbl) .acc {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
 }
-:global(.tbl) .featured {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 0;
+:global(.tbl) .accItem {
   overflow: hidden;
-  background: var(--slate);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--glass-line);
-  border-radius: 24px;
+  border-radius: 22px;
+  box-shadow: inset 4px 0 0 var(--accent);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
-:global(.tbl) .featuredBody {
-  padding: clamp(28px, 4vw, 52px);
+:global(.tbl) .accItem[data-open="true"] {
+  background: var(--slate);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+:global(.tbl) .accTitle {
+  margin: 0;
+  font-size: inherit;
+}
+:global(.tbl) .accHead {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 18px;
+  padding: 24px clamp(20px, 3vw, 36px);
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-:global(.tbl) .badge {
-  display: inline-block;
-  border: 1px solid var(--bronze);
-  color: var(--sand);
-  border-radius: 999px;
+:global(.tbl) .accHead:hover .accName {
+  color: var(--accent);
+}
+:global(.tbl) .accNum {
+  flex: none;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+:global(.tbl) .accLogo {
+  flex: none;
+  height: 30px;
+  width: auto;
+}
+:global(.tbl) .accName {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: var(--fw-title);
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+:global(.tbl) .accTag {
+  flex: 1;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: var(--fs-label);
+}
+:global(.tbl) .accStatus {
+  flex: none;
+  margin-left: auto;
   padding: 5px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
   font-size: 13px;
   font-weight: 600;
 }
-:global(.tbl) .productName {
+:global(.tbl) .accTag + .accStatus {
+  margin-left: 0;
+}
+:global(.tbl) .accIcon {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  transition: background-color 0.25s ease;
+}
+:global(.tbl) .accIcon::before,
+:global(.tbl) .accIcon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  margin: -1px 0 0 -7px;
+  background: var(--accent);
+  border-radius: 1px;
+  transition: transform 0.3s ease, background-color 0.25s ease;
+}
+:global(.tbl) .accIcon::after {
+  transform: rotate(90deg);
+}
+:global(.tbl) .accItem[data-open="true"] .accIcon {
+  background: var(--accent);
+}
+:global(.tbl) .accItem[data-open="true"] .accIcon::before,
+:global(.tbl) .accItem[data-open="true"] .accIcon::after {
+  background: var(--navy);
+}
+:global(.tbl) .accItem[data-open="true"] .accIcon::after {
+  transform: rotate(0deg);
+}
+:global(.tbl) .accPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+:global(.tbl) .accItem[data-open="true"] .accPanel {
+  grid-template-rows: 1fr;
+}
+:global(.tbl) .accPanelInner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear 0.4s;
+}
+:global(.tbl) .accItem[data-open="true"] .accPanelInner {
+  visibility: visible;
+  transition-delay: 0s;
+}
+:global(.tbl) .accContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  border-top: 1px solid var(--glass-line);
+}
+:global(.tbl) .accBody {
+  padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3vw, 36px) clamp(28px, 3.6vw, 48px);
   display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-title);
-  letter-spacing: -0.02em;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
 }
-:global(.tbl) .productMark {
-  height: 44px;
-  width: auto;
-}
-:global(.tbl) .productText {
-  max-width: 460px;
+:global(.tbl) .accText {
+  max-width: 520px;
   color: rgba(255, 255, 255, 0.85);
 }
-:global(.tbl) .points {
+:global(.tbl) .accPoints {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 8px;
-  color: var(--sand);
-  font-weight: 600;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.78);
   font-size: var(--fs-label);
 }
-:global(.tbl) .points li::before {
+:global(.tbl) .accPoints li::before {
   content: "– ";
+  color: var(--accent);
 }
-:global(.tbl) .open,
-:global(.tbl) .open:hover {
-  margin-top: 8px;
-  background: linear-gradient(135deg, #cbbfae, #b5a893);
+:global(.tbl) .accPointLabel {
+  color: var(--accent);
+  font-weight: 700;
+}
+:global(.tbl) .accCta,
+:global(.tbl) .accCta:hover {
+  margin-top: 6px;
+  background: var(--accent);
   color: var(--navy);
   padding: 16px 34px;
   border-radius: 14px;
   font-weight: var(--fw-btn);
   transition: transform 0.2s ease, filter 0.2s ease;
 }
-:global(.tbl) .open:hover {
+:global(.tbl) .accCta:hover {
   filter: brightness(1.08);
   transform: translateY(-2px);
 }
-:global(.tbl) .featuredMedia {
+:global(.tbl) .accMedia {
   position: relative;
-  min-height: 260px;
+  min-height: 280px;
 }
-:global(.tbl) .featuredImage {
+:global(.tbl) .accImg {
   object-fit: cover;
   object-position: left center;
+}
+@media (max-width: 820px) {
+  :global(.tbl) .accTag {
+    display: none;
+  }
+  :global(.tbl) .accStatus {
+    margin-left: auto;
+  }
+  :global(.tbl) .accHead {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(.tbl) .accPanel,
+  :global(.tbl) .accPanelInner {
+    transition: none;
+  }
 }
 :global(.tbl) .values {
   background: var(--navy);

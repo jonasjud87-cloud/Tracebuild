@@ -116,7 +116,7 @@
   left: -16vmax;
   top: -20vmax;
   opacity: 0.16;
-  background: radial-gradient(circle, #cbbfae 0%, transparent 70%);
+  background: radial-gradient(circle, var(--sand) 0%, transparent 70%);
   animation: glowA 18s ease-in-out -4s infinite;
 }
 
@@ -126,7 +126,7 @@
   right: -18vmax;
   top: 8vmax;
   opacity: 0.13;
-  background: radial-gradient(circle, #9c8f7b 0%, transparent 70%);
+  background: radial-gradient(circle, var(--bronze) 0%, transparent 70%);
   animation: glowB 21s ease-in-out -11s infinite;
 }
 
@@ -136,7 +136,7 @@
   left: 18vmax;
   bottom: -24vmax;
   opacity: 0.12;
-  background: radial-gradient(circle, #cbbfae 0%, transparent 70%);
+  background: radial-gradient(circle, var(--sand) 0%, transparent 70%);
   animation: glowC 24s ease-in-out -7s infinite;
 }
 
@@ -154,8 +154,8 @@
   background: linear-gradient(
     100deg,
     transparent 0%,
-    #9c8f7b 45%,
-    #cbbfae 55%,
+    var(--bronze) 45%,
+    var(--sand) 55%,
     transparent 100%
   );
   animation: sweep 13s ease-in-out 2.5s infinite;
@@ -221,7 +221,7 @@
   font-weight: 500;
   letter-spacing: 0.3em;
   text-transform: none;
-  color: #cbbfae;
+  color: var(--sand);
 }
 
 @media (prefers-reduced-motion: reduce) {

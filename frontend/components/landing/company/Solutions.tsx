@@ -1,6 +1,27 @@
-import Image from "next/image";
-import Link from "next/link";
+import SolutionAccordion, { type Solution } from "./SolutionAccordion";
 import styles from "./Company.module.css";
+
+const SOLUTIONS: Solution[] = [
+  {
+    id: "architect",
+    name: "TRACEBUILD Architect",
+    tag: "Normenauskunft und Planprüfung",
+    status: "Verfügbar",
+    accent: "#d9a273",
+    description:
+      "Von der ersten Abklärung bis zum fertigen Plan: TRACEBUILD Architect zeigt, welche Richtlinien auf Ihrer Parzelle gelten, beantwortet Fragen dazu im KI-Chat und prüft danach Ihre Pläne gegen die Normen. Die Freigabe liegt bei Ihnen.",
+    points: [
+      { label: "Vorab:", text: "Normenblatt mit den geltenden Richtlinien pro Parzelle" },
+      { label: "Im Gespräch:", text: "KI-Chat für Fragen zu Vorschriften" },
+      { label: "Danach:", text: "Planprüfung gegen Normen und Vorschriften" },
+      { label: "Sicher:", text: "verschlüsselt und DSG-konform" },
+    ],
+    href: "/architekt?intro=1",
+    cta: "Architect öffnen →",
+    image: "/landing/problem-plan.png",
+    imageAlt: "Bauplan mit rot markierter Abweichung",
+  },
+];
 
 export default function Solutions() {
   return (
@@ -8,38 +29,7 @@ export default function Solutions() {
       <div className={styles.inner}>
         <span className={styles.pillDark}>Lösungen</span>
         <h2 className={styles.title}>Unsere Software-Lösungen</h2>
-        <div className={styles.grid}>
-          <article className={styles.featured} data-card="" data-theme="dark">
-            <div className={styles.featuredBody}>
-              <span className={styles.badge}>Verfügbar</span>
-              <h3 className={styles.productName}>
-                <Image src="/landing/logo-tb.svg" alt="" width={28} height={43} className={styles.productMark} />
-                TRACEBUILD Architect
-              </h3>
-              <p className={styles.productText}>
-                Pläne als PDF hochladen, gegen geltende Normen prüfen lassen und Abweichungen in einer klaren
-                Übersicht sehen. Ihre Zeichnung bleibt unverändert, die Freigabe liegt bei Ihnen.
-              </p>
-              <ul className={styles.points}>
-                <li>KI-Planprüfung gegen Normen und Vorschriften</li>
-                <li>Normen-Datenbank für Ihr Unternehmen</li>
-                <li>Verschlüsselt · DSG-konform</li>
-              </ul>
-              <Link href="/architekt?intro=1" className={styles.open}>
-                Architect öffnen →
-              </Link>
-            </div>
-            <div className={styles.featuredMedia}>
-              <Image
-                src="/landing/problem-plan.png"
-                alt="Bauplan mit rot markierter Abweichung"
-                fill
-                sizes="(max-width: 700px) 100vw, 640px"
-                className={styles.featuredImage}
-              />
-            </div>
-          </article>
-        </div>
+        <SolutionAccordion items={SOLUTIONS} />
       </div>
     </section>
   );

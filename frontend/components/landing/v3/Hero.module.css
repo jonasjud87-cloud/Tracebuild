@@ -34,7 +34,7 @@
   text-shadow: 0 2px 28px rgba(21, 20, 20, 0.35);
 }
 :global(.tbl) .accent {
-  color: #cbbfae;
+  color: var(--sand);
 }
 :global(.tbl) .lead {
   margin-top: 28px;
@@ -52,7 +52,7 @@
 }
 :global(.tbl) .primary,
 :global(.tbl) .primary:hover {
-  background: linear-gradient(135deg, #cbbfae, #b5a893);
+  background: linear-gradient(135deg, var(--sand), var(--sand-deep));
   color: var(--navy);
   padding: 16px 34px;
   border-radius: 14px;

@@ -17,6 +17,7 @@ const DESCRIPTION =
   "Pläne als PDF hochladen, KI-Prüfung gegen geltende Normen, eine klare Übersicht der Befunde. TRACEBUILD Architect prüft - ändern und freigeben bleibt bei Ihrem Team.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://architect.tracebuild.ch"),
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "https://architect.tracebuild.ch" },
@@ -28,7 +29,7 @@ export default function ArchitektPage({ searchParams }: { searchParams: { intro?
   return (
     <SmoothScrollProvider>
       <AuthHashRedirect />
-      <LandingShell>
+      <LandingShell theme="architect">
         {searchParams.intro !== undefined && <IntroOverlay product="Architect" />}
         <a href="#tb-main" className="tbl-skip">
           Zum Inhalt springen
