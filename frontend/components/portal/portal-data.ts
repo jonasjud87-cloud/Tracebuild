@@ -1,15 +1,26 @@
 import type { PortalIconName } from "@/lib/portal-nav";
 
-export type HubModule = { slug: string; label: string; sub: string; icon: PortalIconName; x: number; y: number };
+export type HubSide = "left" | "right" | "top";
+export type HubModule = {
+  slug: string;
+  label: string;
+  sub: string;
+  icon: PortalIconName;
+  side: HubSide;
+  order: number;
+  room: { x: number; y: number };
+};
+
+export const HUB_IMAGE = { width: 1774, height: 887 };
 
 export const HUB_MODULES: HubModule[] = [
-  { slug: "team", label: "Team & Organisation", sub: "Menschen, Rollen, Struktur", icon: "users", x: 50, y: 12 },
-  { slug: "kommunikation", label: "Kommunikation", sub: "Mail, Austausch, Updates", icon: "mail", x: 30, y: 46 },
-  { slug: "agents", label: "Agents", sub: "KI-Agents verwalten & steuern", icon: "sparkle", x: 72, y: 31 },
-  { slug: "projekte", label: "Projekte", sub: "Planung, Umsetzung, Kontrolle", icon: "layers", x: 16, y: 66 },
-  { slug: "finanzen", label: "Finanzen", sub: "Umsatz, Kosten, Planung", icon: "chart", x: 85, y: 55 },
-  { slug: "produkte", label: "Produkte", sub: "TRACEBUILD Architect & mehr", icon: "box", x: 27, y: 86 },
-  { slug: "entwicklung", label: "Unternehmensentwicklung", sub: "Ziele, Strategie, Wachstum", icon: "trend", x: 74, y: 81 },
+  { slug: "team", label: "Team & Organisation", sub: "Menschen, Rollen, Struktur", icon: "users", side: "top", order: 0, room: { x: 930, y: 392 } },
+  { slug: "kommunikation", label: "Kommunikation", sub: "Mail, Austausch, Updates", icon: "mail", side: "left", order: 0, room: { x: 505, y: 295 } },
+  { slug: "projekte", label: "Projekte", sub: "Planung, Umsetzung, Kontrolle", icon: "layers", side: "left", order: 1, room: { x: 470, y: 458 } },
+  { slug: "produkte", label: "Produkte", sub: "Tracebuild Architect & mehr", icon: "box", side: "left", order: 2, room: { x: 470, y: 596 } },
+  { slug: "agents", label: "Agents", sub: "KI-Agents verwalten & steuern", icon: "sparkle", side: "right", order: 0, room: { x: 1255, y: 300 } },
+  { slug: "finanzen", label: "Finanzen", sub: "Umsatz, Kosten, Planung", icon: "chart", side: "right", order: 1, room: { x: 1265, y: 462 } },
+  { slug: "entwicklung", label: "Unternehmensentwicklung", sub: "Ziele, Strategie, Wachstum", icon: "trend", side: "right", order: 2, room: { x: 1265, y: 598 } },
 ];
 
 export type Kpi = { label: string; value: number; prefix?: string; delta: string; tone: "up" | "flat"; icon: PortalIconName };
@@ -18,7 +29,7 @@ export const KPIS: Kpi[] = [
   { label: "Produkte", value: 3, delta: "+1", tone: "up", icon: "box" },
   { label: "Team", value: 6, delta: "+2", tone: "up", icon: "users" },
   { label: "Projekte", value: 8, delta: "0", tone: "flat", icon: "layers" },
-  { label: "Umsatz (YTD)", value: 4200, prefix: "CHF ", delta: "+32%", tone: "up", icon: "chart" },
+  { label: "Umsatz YTD", value: 4200, prefix: "CHF ", delta: "+32%", tone: "up", icon: "chart" },
 ];
 
 export type Mail = { id: string; from: string; subject: string; time: string; unread: boolean };

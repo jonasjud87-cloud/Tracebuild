@@ -110,7 +110,7 @@ export default function FileCard({ entry, onDelete, onAuthoritative, projects = 
         </span>
         <div className={s.chips}>
           {entry.global && (
-            <span className={`${s.chip} ${s.chipGlobal}`} title="Von TraceBuild für alle Organisationen hinterlegt">
+            <span className={`${s.chip} ${s.chipGlobal}`} title="Von Tracebuild für alle Organisationen hinterlegt">
               Global
             </span>
           )}

@@ -60,6 +60,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
   const [bell, setBell] = useState(false);
   const [palette, setPalette] = useState(false);
   const [today, setToday] = useState("");
+  const [snap, setSnap] = useState<"" | "collapse" | "expand">("");
   const [tip, setTip] = useState<{ label: string; x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -75,9 +76,16 @@ export default function PortalShell({ name, email, roleLabel, initials, children
       try {
         window.localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
       } catch {}
+      setSnap(next ? "collapse" : "expand");
       return next;
     });
   }, []);
+
+  useEffect(() => {
+    if (!snap) return;
+    const t = window.setTimeout(() => setSnap(""), 600);
+    return () => window.clearTimeout(t);
+  }, [snap]);
 
   useEffect(() => {
     setOpen(false);
@@ -332,7 +340,9 @@ export default function PortalShell({ name, email, roleLabel, initials, children
           <span className={styles.dateChip}>{today || " "}</span>
         </div>
 
-        <main className={styles.main}>{children}</main>
+        <main className={styles.main} data-snap={snap || undefined}>
+          {children}
+        </main>
 
         <CommandPalette open={palette} onClose={() => setPalette(false)} />
       </div>

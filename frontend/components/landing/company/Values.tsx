@@ -13,7 +13,7 @@ export default function Values() {
     <section id="werte" data-screen-label="05 Werte" className={styles.values}>
       <div className={styles.inner}>
         <span className={styles.pillDark}>Unsere Werte</span>
-        <h2 className={styles.title}>Wofür TRACEBUILD steht.</h2>
+        <h2 className={styles.title}>Wofür Tracebuild steht.</h2>
         <div className={styles.valueGrid}>
           {VALUES.map((v) => (
             <div key={v.n} className={styles.value} data-card="">

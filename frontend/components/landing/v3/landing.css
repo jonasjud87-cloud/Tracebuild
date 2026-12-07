@@ -32,10 +32,10 @@
 }
 
 .tbl.tbl--arch {
-  --sand: #d9a273;
-  --sand-deep: #c08955;
-  --bronze: #a8764a;
-  --bronze-ink: #7a5a3a;
+  --sand: #8ab4e8;
+  --sand-deep: #779bc8;
+  --bronze: #617ea2;
+  --bronze-ink: #4a6a96;
 }
 
 :where(.tbl, .tbl *, .tbl *::before, .tbl *::after) {

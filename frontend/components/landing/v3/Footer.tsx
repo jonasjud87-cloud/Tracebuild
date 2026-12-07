@@ -18,9 +18,9 @@ export default function Footer({ offsite = false }: { offsite?: boolean }) {
             className={styles.logo}
           />
           <h2 className={styles.title}>Bereit für die erste Prüfung?</h2>
-          <p className={styles.lead}>Zeigen Sie uns ein Projekt – wir zeigen Ihnen, was TRACEBUILD findet.</p>
+          <p className={styles.lead}>Zeigen Sie uns ein Projekt – wir zeigen Ihnen, was Tracebuild findet.</p>
           <div className={styles.actions}>
-            <a href={`mailto:${MAIL}?subject=TRACEBUILD%20-%20Loslegen`} className={styles.primary}>
+            <a href={`mailto:${MAIL}?subject=Tracebuild%20-%20Loslegen`} className={styles.primary}>
               Loslegen →
             </a>
           </div>
@@ -51,7 +51,7 @@ export default function Footer({ offsite = false }: { offsite?: boolean }) {
             <h3 className={styles.heading}>Unternehmen</h3>
             <div className={`${styles.links} ${styles.linksStart}`}>
               <a href="https://www.tracebuild.ch" className={styles.link}>
-                Über TRACEBUILD
+                Über Tracebuild
               </a>
               <a href={`mailto:${MAIL}`} className={styles.link}>
                 Kontakt
@@ -69,7 +69,7 @@ export default function Footer({ offsite = false }: { offsite?: boolean }) {
           </div>
         </div>
         <div className={styles.legal}>
-          © 2026 TRACEBUILD · Mels SG ·{" "}
+          © 2026 Tracebuild · Mels SG ·{" "}
           <Link href="/impressum" className={styles.legalLink}>
             Impressum
           </Link>{" "}

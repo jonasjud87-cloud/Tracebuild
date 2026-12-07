@@ -11,7 +11,7 @@ export interface StandardsTabDef {
 export const STANDARDS_TABS: StandardsTabDef[] = [
   { id: "company", label: "Unternehmensnormen", hint: "Eigene Richtlinien und Standards Ihres Unternehmens" },
   { id: "own", label: "Eigene Fassungen", hint: "Von Ihnen hochgeladene Gesetze und Reglemente" },
-  { id: "legal", label: "Gesetzliche Grundlagen", hint: "Von TraceBuild gepflegte Normen" },
+  { id: "legal", label: "Gesetzliche Grundlagen", hint: "Von Tracebuild gepflegte Normen" },
 ];
 
 export const DEFAULT_STANDARDS_TAB: StandardsTab = "company";

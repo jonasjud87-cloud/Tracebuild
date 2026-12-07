@@ -10,7 +10,7 @@ export const ROLE_LABELS: Record<string, string> = {
 
 export const ROLE_DESCRIPTIONS: Record<string, string> = {
   super_admin:
-    "TraceBuild-Administrator mit Zugriff auf alle Organisationen.",
+    "Tracebuild-Administrator mit Zugriff auf alle Organisationen.",
   org_admin:
     "Pläne prüfen und Normen hochladen; zusätzlich Projekteinstellungen bearbeiten, Personen einladen, Rollen ändern, Projektmitglieder zuweisen und Projekte löschen.",
   project_manager:

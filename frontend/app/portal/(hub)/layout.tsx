@@ -7,7 +7,7 @@ import { jakarta as font } from "@/lib/fonts";
 import PortalShell from "@/components/portal/PortalShell";
 
 export const metadata: Metadata = {
-  title: "Unternehmens-Hub - TRACEBUILD",
+  title: "Unternehmens-Hub - Tracebuild",
   robots: { index: false, follow: false },
 };
 

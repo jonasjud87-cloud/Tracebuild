@@ -12,8 +12,8 @@ type Entry = { label: string; hint: string; href: string; icon: PortalIconName }
 const ENTRIES: Entry[] = [
   { label: "Übersicht", hint: "Startseite des Hubs", href: "/portal", icon: "home" },
   ...PORTAL_SECTIONS.map((s) => ({ label: s.label, hint: s.hint, href: `/portal/${s.slug}`, icon: s.icon })),
-  { label: "Architect Dashboard", hint: "Admin-Bereich von TRACEBUILD Architect", href: "/admin", icon: "layers" },
-  { label: "Zur Website", hint: "Firmenseite von TRACEBUILD", href: "/", icon: "globe" },
+  { label: "Architect Dashboard", hint: "Admin-Bereich von Tracebuild Architect", href: "/admin", icon: "layers" },
+  { label: "Zur Website", hint: "Firmenseite von Tracebuild", href: "/", icon: "globe" },
 ];
 
 export default function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {

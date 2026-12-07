@@ -39,9 +39,9 @@ function NavItem({ href, active, icon, label, onNavigate }: { href: string; acti
 
 function Brand({ onNavigate, className, priority }: { onNavigate: () => void; className?: string; priority?: boolean }) {
   return (
-    <Link href="/dashboard" className={`${s.brand} ${className ?? ""}`} onClick={onNavigate} aria-label="TraceBuild Übersicht">
+    <Link href="/dashboard" className={`${s.brand} ${className ?? ""}`} onClick={onNavigate} aria-label="Tracebuild Übersicht">
       <Image src="/landing/logo-tb.svg" alt="" width={28} height={43} className={s.brandMark} priority={priority} />
-      <span className={s.wordmark} aria-hidden="true">TraceBuild</span>
+      <span className={s.wordmark} aria-hidden="true">TRACEBUILD</span>
     </Link>
   );
 }

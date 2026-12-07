@@ -14,7 +14,7 @@ export default function CompanyHero() {
           <span className={styles.accent}>what’s next.</span>
         </h1>
         <p className={styles.lead}>
-          TRACEBUILD entwickelt Softwarelösungen für Fachbereiche, in denen Genauigkeit, Nachvollziehbarkeit und
+          Tracebuild entwickelt Softwarelösungen für Fachbereiche, in denen Genauigkeit, Nachvollziehbarkeit und
           Verantwortung zählen.
         </p>
         <div className={styles.actions}>

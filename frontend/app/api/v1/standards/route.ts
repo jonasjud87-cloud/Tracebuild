@@ -38,7 +38,7 @@ export async function GET(request: Request) {
 
   const admin = createAdminClient();
   // Eigene Normen der Organisation plus die plattformweiten (org_id null), die
-  // TraceBuild für alle Organisationen hinterlegt. Löschen bleibt auf eigene
+  // Tracebuild für alle Organisationen hinterlegt. Löschen bleibt auf eigene
   // beschränkt (standards/[id]).
   const build = (hideImports: boolean, columns: string = `${LIST_COLUMNS}, ${SUPERSESSION_COLUMNS}`) => {
     let query = admin

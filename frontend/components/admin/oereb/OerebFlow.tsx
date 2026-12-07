@@ -23,7 +23,7 @@ export default function OerebFlow({ summary, mappingCount, onGo }: Props) {
   const steps: Step[] = [
     {
       title: "Auszug holen",
-      text: "Beim Anlegen oder Aktualisieren eines Projekts ruft TraceBuild den ÖREB-Auszug des Grundstücks beim Kanton ab.",
+      text: "Beim Anlegen oder Aktualisieren eines Projekts ruft Tracebuild den ÖREB-Auszug des Grundstücks beim Kanton ab.",
       metric: `${summary.cantonsActive} von ${summary.cantonsTotal} Kantonen aktiv`,
     },
     {

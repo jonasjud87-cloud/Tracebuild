@@ -1,28 +1,166 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import CountUp from "./CountUp";
 import PortalIcon from "./PortalIcon";
-import { EVENTS, HUB_MODULES, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type Task } from "./portal-data";
+import { EVENTS, HUB_IMAGE, HUB_MODULES, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
 import styles from "./portal.module.css";
 
-const HERO_IMAGE = "/landing/company/hub-hero.jpg";
+const HERO_IMAGE = "/landing/company/hub-building.jpg";
+const IMAGE_Y = 0.45;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } } };
 const rise: Variants = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } };
 const pop: Variants = { hidden: { opacity: 0, scale: 0.9, y: 12 }, show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 240, damping: 24 } } };
 
-const HUB = { x: 51, y: 47 };
+type Placed = { m: HubModule; cx: number; cy: number; sx: number; sy: number; dot: { x: number; y: number }; path: string };
+type Stage = { w: number; h: number; compact: boolean; cardW: number; cardH: number; items: Placed[] };
 
-function linePath(x: number, y: number) {
-  const mx = (x + HUB.x) / 2;
-  const my = (y + HUB.y) / 2;
-  const bend = (HUB.x - x) * 0.18;
-  return `M ${x} ${y} Q ${mx + bend} ${my - Math.abs(bend) * 0.4} ${HUB.x} ${HUB.y}`;
+function layoutStage(w: number, h: number): Stage {
+  const s = Math.max(w / HUB_IMAGE.width, h / HUB_IMAGE.height);
+  const ox = (w - HUB_IMAGE.width * s) / 2;
+  const oy = (h - HUB_IMAGE.height * s) * IMAGE_Y;
+  const at = (x: number, y: number) => ({ x: ox + x * s, y: oy + y * s });
+
+  const compact = h < 470;
+  const cardH = compact ? 54 : 76;
+  const cardW = compact ? 214 : 250;
+  const margin = 16;
+  const bottom = h - 14;
+  const spread = (from: number, count: number) => {
+    const last = bottom - cardH / 2;
+    const first = Math.min(from + cardH / 2, last - (count - 1) * (cardH + 10));
+    return (i: number) => first + ((last - first) / (count - 1)) * i;
+  };
+  const leftY = spread(compact ? 188 : 204, 3);
+  const rightY = spread(84, 3);
+
+  const items = HUB_MODULES.map((m): Placed => {
+    const dot = at(m.room.x, m.room.y);
+    let cx: number;
+    let cy: number;
+    let sx: number;
+    let sy: number;
+    let path: string;
+    if (m.side === "left") {
+      cx = margin + cardW / 2;
+      cy = leftY(m.order);
+      sx = margin + cardW;
+      sy = cy;
+      path = `M ${sx} ${sy} Q ${(sx + dot.x) / 2} ${sy} ${dot.x} ${dot.y}`;
+    } else if (m.side === "right") {
+      cx = w - margin - cardW / 2;
+      cy = rightY(m.order);
+      sx = w - margin - cardW;
+      sy = cy;
+      path = `M ${sx} ${sy} Q ${(sx + dot.x) / 2} ${sy} ${dot.x} ${dot.y}`;
+    } else {
+      cx = Math.min(Math.max(dot.x, cardW / 2 + margin), w - cardW / 2 - margin);
+      cy = 14 + cardH / 2;
+      sx = cx;
+      sy = cy + cardH / 2;
+      path = `M ${sx} ${sy} Q ${sx} ${(sy + dot.y) / 2} ${dot.x} ${dot.y}`;
+    }
+    return { m, cx, cy, sx, sy, dot, path };
+  });
+  return { w, h, compact, cardW, cardH, items };
+}
+
+function useStage(ref: React.RefObject<HTMLDivElement>) {
+  const [stage, setStage] = useState<Stage | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && h > 0) setStage(layoutStage(w, h));
+    };
+    const ro = new ResizeObserver(() => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    });
+    ro.observe(el);
+    measure();
+    return () => {
+      ro.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [ref]);
+  return stage;
+}
+
+function ModuleCard({ m, compact }: { m: HubModule; compact: boolean }) {
+  return (
+    <Link href={`/portal/${m.slug}`} className={styles.modCard} data-compact={compact ? "true" : "false"}>
+      <PortalIcon name={m.icon} className={styles.modIcon} />
+      <span className={styles.modText}>
+        <span className={styles.modLabel}>{m.label}</span>
+        {!compact && <span className={styles.modSub}>{m.sub}</span>}
+      </span>
+    </Link>
+  );
+}
+
+function HeroStage() {
+  const ref = useRef<HTMLDivElement>(null);
+  const stage = useStage(ref);
+  const grid = stage !== null && stage.w < 900;
+
+  return (
+    <motion.div ref={ref} className={styles.stage} data-grid={grid ? "true" : "false"} variants={stagger} initial="hidden" animate="show">
+      {stage && !grid && (
+        <>
+          <svg className={styles.lines} width={stage.w} height={stage.h} viewBox={`0 0 ${stage.w} ${stage.h}`} aria-hidden="true">
+            {stage.items.map((it, i) => (
+              <g key={it.m.slug}>
+                <motion.path
+                  d={it.path}
+                  className={styles.line}
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 1, delay: 0.5 + i * 0.08, ease: EASE }}
+                />
+                <motion.path d={it.path} className={styles.flow} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.3 + i * 0.08 }} />
+                <motion.g initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.9 + i * 0.08 }} style={{ transformOrigin: `${it.dot.x}px ${it.dot.y}px` }}>
+                  <circle cx={it.dot.x} cy={it.dot.y} r="4.5" className={styles.dot} />
+                  <circle cx={it.dot.x} cy={it.dot.y} r="4.5" className={styles.dotRing} style={{ animationDelay: `${i * -0.5}s` }} />
+                </motion.g>
+              </g>
+            ))}
+          </svg>
+          {stage.items.map((it, i) => {
+            const pos: React.CSSProperties =
+              it.m.side === "left"
+                ? { left: it.cx - stage.cardW / 2, top: it.cy }
+                : it.m.side === "right"
+                  ? { right: stage.w - (it.cx + stage.cardW / 2), top: it.cy }
+                  : { left: it.cx, top: it.cy };
+            return (
+              <div key={it.m.slug} className={styles.modPos} data-side={it.m.side} style={pos}>
+                <div className={styles.modFloat} style={{ animationDelay: `${i * -0.9}s` }}>
+                  <motion.div variants={pop} className={styles.modAnim}>
+                    <ModuleCard m={it.m} compact={stage.compact} />
+                  </motion.div>
+                </div>
+              </div>
+            );
+          })}
+        </>
+      )}
+      {grid &&
+        HUB_MODULES.map((m) => (
+          <motion.div key={m.slug} variants={pop} className={styles.modAnim}>
+            <ModuleCard m={m} compact={false} />
+          </motion.div>
+        ))}
+    </motion.div>
+  );
 }
 
 function TaskRow({ task, done, onToggle }: { task: Task; done: boolean; onToggle: () => void }) {
@@ -44,7 +182,7 @@ function TaskRow({ task, done, onToggle }: { task: Task; done: boolean; onToggle
         </svg>
       </button>
       <span className={styles.taskTitle}>{task.title}</span>
-      <span className={styles.prio} data-prio={task.prio}>
+      <span className={styles.prio} data-prio={task.prio} title={task.prio} aria-label={`Priorität ${task.prio}`}>
         {task.prio}
       </span>
     </motion.li>
@@ -78,65 +216,19 @@ export default function PortalStart() {
         </div>
 
         <motion.div className={styles.heroHead} variants={stagger} initial="hidden" animate="show">
-          <motion.p variants={rise} className={styles.eyebrow}>
-            Unternehmens-Hub
-          </motion.p>
+          <motion.div variants={rise} className={styles.eyebrowRow}>
+            <p className={styles.eyebrow}>Unternehmens-Hub</p>
+            <span className={styles.sample}>Beispieldaten</span>
+          </motion.div>
           <motion.h1 variants={rise} className={styles.heroTitle}>
             TRACEBUILD
           </motion.h1>
           <motion.p variants={rise} className={styles.lead}>
-            Zentrale Steuerung für unser Unternehmen, unsere Produkte und unser Wachstum.
+            Zentrale Steuerung für Unternehmen und Produkte.
           </motion.p>
-          <motion.span variants={rise} className={styles.sample}>
-            Vorschau mit Beispieldaten
-          </motion.span>
         </motion.div>
 
-        <motion.div className={styles.stage} variants={stagger} initial="hidden" animate="show">
-          <svg className={styles.lines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {HUB_MODULES.map((m, i) => (
-              <g key={m.slug}>
-                <motion.path
-                  d={linePath(m.x, m.y)}
-                  className={styles.line}
-                  vectorEffect="non-scaling-stroke"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 1.1, delay: 0.5 + i * 0.08, ease: EASE }}
-                />
-                <motion.path
-                  d={linePath(m.x, m.y)}
-                  className={styles.flow}
-                  vectorEffect="non-scaling-stroke"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 1.4 + i * 0.08 }}
-                />
-              </g>
-            ))}
-          </svg>
-
-          <div className={styles.hubPos}>
-            <span className={styles.hubRing} />
-            <span className={`${styles.hubRing} ${styles.hubRing2}`} />
-          </div>
-
-          {HUB_MODULES.map((m, i) => (
-            <div key={m.slug} className={styles.modPos} style={{ left: `${m.x}%`, top: `${m.y}%` }}>
-              <div className={styles.modFloat} style={{ animationDelay: `${i * -0.9}s` }}>
-                <motion.div variants={pop} className={styles.modAnim}>
-                  <Link href={`/portal/${m.slug}`} className={styles.modCard}>
-                    <PortalIcon name={m.icon} className={styles.modIcon} />
-                    <span className={styles.modText}>
-                      <span className={styles.modLabel}>{m.label}</span>
-                      <span className={styles.modSub}>{m.sub}</span>
-                    </span>
-                  </Link>
-                </motion.div>
-              </div>
-            </div>
-          ))}
-        </motion.div>
+        <HeroStage />
       </section>
 
       <div className={styles.content}>
@@ -167,7 +259,8 @@ export default function PortalStart() {
                 Mail
               </h2>
               <Link href="/portal/kommunikation" className={styles.panelLink}>
-                {UNREAD_MAILS} ungelesen <PortalIcon name="arrow" className={styles.panelArrow} />
+                <span className={styles.panelNum}>{UNREAD_MAILS}</span>
+                <span className={styles.panelWord}>ungelesen</span> <PortalIcon name="arrow" className={styles.panelArrow} />
               </Link>
             </header>
             <ul className={styles.mailList}>
@@ -191,7 +284,8 @@ export default function PortalStart() {
                 Aufgaben
               </h2>
               <Link href="/portal/aufgaben" className={styles.panelLink}>
-                {openCount} offen <PortalIcon name="arrow" className={styles.panelArrow} />
+                <span className={styles.panelNum}>{openCount}</span>
+                <span className={styles.panelWord}>offen</span> <PortalIcon name="arrow" className={styles.panelArrow} />
               </Link>
             </header>
             <ul className={styles.taskList}>
@@ -208,7 +302,7 @@ export default function PortalStart() {
                 Kalender
               </h2>
               <span className={styles.panelMeta}>
-                Diese Woche <PortalIcon name="arrow" className={styles.panelArrow} />
+                <span className={styles.panelWord}>Diese Woche</span> <PortalIcon name="arrow" className={styles.panelArrow} />
               </span>
             </header>
             <ul className={styles.eventList}>

@@ -75,11 +75,11 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 const TRACEBUILD_SEED: OrgFormData = {
-  name:           "TraceBuild",
-  description:    "TraceBuild Intern",
+  name:           "Tracebuild",
+  description:    "Tracebuild Intern",
   planTier:       "enterprise",
   status:         "active",
-  owner:          "TraceBuild Team",
+  owner:          "Tracebuild Team",
   ownerEmail:     "tracebuild.info@gmail.com",
   userLimit:      null,
   projectLimit:   null,
@@ -399,7 +399,7 @@ export default function AdminPage({ searchParams }: { searchParams?: { org?: str
     }
   }
 
-  /* Load orgs — auto-seed TraceBuild if none exist */
+  /* Load orgs — auto-seed Tracebuild if none exist */
   useEffect(() => {
     organizationService.list()
       .then(async data => {
@@ -408,9 +408,9 @@ export default function AdminPage({ searchParams }: { searchParams?: { org?: str
           try {
             const tb = await organizationService.create(TRACEBUILD_SEED, true);
             setOrgs([tb]);
-            addToast("TraceBuild Organisation wurde erstellt.", "success");
+            addToast("Tracebuild Organisation wurde erstellt.", "success");
           } catch {
-            addToast("Fehler beim Erstellen der TraceBuild Organisation.", "error");
+            addToast("Fehler beim Erstellen der Tracebuild Organisation.", "error");
           } finally {
             setSeeding(false);
           }

@@ -27,7 +27,7 @@ export const CHAPTERS: HandbookChapter[] = [
     desc: "Projekt anlegen, Parzelle und Normen ansehen, Pläne prüfen lassen, Ergebnis lesen, neue Versionen prüfen",
     sections: [
       { id: "projekt-anlegen", title: "Projekt anlegen" },
-      { id: "vor-der-analyse", title: "Vor der Plan-Analyse: Was TraceBuild zur Parzelle zeigt" },
+      { id: "vor-der-analyse", title: "Vor der Plan-Analyse: Was Tracebuild zur Parzelle zeigt" },
       { id: "grundstueck", title: "Grundstück und Bauzone kontrollieren" },
       { id: "plan-hochladen", title: "Pläne hochladen und prüfen lassen" },
       { id: "ergebnis", title: "Ergebnis lesen und exportieren" },

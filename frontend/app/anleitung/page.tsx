@@ -36,7 +36,7 @@ const FEEDBACK_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSesqu-mx6u9mfcJkjfO7VD0_a0ucoCYEd0RpPK2LCsh81yDJQ/viewform";
 
 export const metadata: Metadata = {
-  title: "Anleitung - TraceBuild",
+  title: "Anleitung - Tracebuild",
   description:
     "Handbuch für Organisationen: Parzelle und Normen vor der Analyse, Pläne analysieren, Normen eines Projekts, Normenblatt, Unternehmensnormen, Benutzer.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
@@ -49,7 +49,7 @@ const QUICKSTART = [
   {
     href: "#projekt-anlegen",
     title: "Projekt anlegen",
-    text: "Adresse oder Parzelle suchen. TraceBuild füllt die Angaben aus und ermittelt die Bauzone aus dem ÖREB-Kataster.",
+    text: "Adresse oder Parzelle suchen. Tracebuild füllt die Angaben aus und ermittelt die Bauzone aus dem ÖREB-Kataster.",
   },
   {
     href: "#vor-der-analyse",
@@ -82,7 +82,7 @@ const PROJECT_FIELDS: FieldRow[] = [
   { field: "Kanton", what: "Alle Kantone und FL (Liechtenstein)", example: "AR" },
   { field: "Gemeinde", what: "Gemeinde des Grundstücks", example: "Herisau" },
   { field: "Parzellennummer", what: "Nummer im Grundbuch; entfällt, wenn die Suche das Grundstück eindeutig gefunden hat", example: "859" },
-  { field: "Bauzone", what: "Leer lassen: TraceBuild ermittelt sie aus dem ÖREB-Kataster", example: "W2", optional: true },
+  { field: "Bauzone", what: "Leer lassen: Tracebuild ermittelt sie aus dem ÖREB-Kataster", example: "W2", optional: true },
 ];
 
 const PROJECT_TABS = [
@@ -242,9 +242,9 @@ export default function AnleitungPage() {
               <p className={s.pill}>Anleitung</p>
               <h1>Ihr Bauplan, in wenigen Minuten geprüft</h1>
               <p className={s.lead}>
-                Sie legen ein Projekt mit Parzelle an. Noch bevor Sie einen Plan hochladen, zeigt TraceBuild, was für
+                Sie legen ein Projekt mit Parzelle an. Noch bevor Sie einen Plan hochladen, zeigt Tracebuild, was für
                 das Grundstück gilt: Bauzone aus dem ÖREB-Auszug, die zusammengestellten Normen von Bund, Kanton und
-                Gemeinde und ein Normenblatt mit den Kenndaten. Gegen genau diese Vorschriften prüft TraceBuild danach
+                Gemeinde und ein Normenblatt mit den Kenndaten. Gegen genau diese Vorschriften prüft Tracebuild danach
                 Ihren Plan und zeigt, was eingehalten ist, wo etwas nicht stimmt und wo es noch Angaben braucht.
               </p>
               <p className={s.meta}>Handbuch für Organisationen · Stand 27. November 2026</p>
@@ -254,15 +254,15 @@ export default function AnleitungPage() {
           <div className={`${s.wrap} ${s.intro}`}>
             <aside className={s.testphase} aria-label="Testphase">
               <p className={s.testphaseLabel}>Testphase</p>
-              <p className={s.testphaseTitle}>Willkommen bei TraceBuild!</p>
+              <p className={s.testphaseTitle}>Willkommen bei Tracebuild!</p>
               <p>
-                Schön, dass Sie dabei sind. TraceBuild befindet sich in der Testphase, und Sie gehören zu den Ersten,
+                Schön, dass Sie dabei sind. Tracebuild befindet sich in der Testphase, und Sie gehören zu den Ersten,
                 die es nutzen. Probieren und testen Sie alles in Ruhe. Diese Anleitung führt Sie Schritt für Schritt
                 durch.
               </p>
               <p>
                 Ist Ihnen ein Fehler aufgefallen, wirkt etwas unklar oder fehlt Ihnen eine Funktion? Erfassen Sie es
-                bitte in unserem Formular. Jede Rückmeldung hilft uns, TraceBuild besser zu machen.
+                bitte in unserem Formular. Jede Rückmeldung hilft uns, Tracebuild besser zu machen.
               </p>
               <a className={s.testphaseCta} href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer">
                 Fehler oder Feedback melden <span aria-hidden="true">↗</span>
@@ -324,7 +324,7 @@ export default function AnleitungPage() {
           {/* ── Kapitel 1 ─────────────────────────────────────────────── */}
           <Chapter id="plaene">
             <p className={s.chapterLead}>
-              Für jede Prüfung braucht es ein Projekt mit Parzelle. Schon beim Anlegen stellt TraceBuild zusammen, was
+              Für jede Prüfung braucht es ein Projekt mit Parzelle. Schon beim Anlegen stellt Tracebuild zusammen, was
               für das Grundstück gilt; diese Grundlagen sehen Sie sich vor der ersten Analyse an (siehe{" "}
               <Ref id="vor-der-analyse">Vor der Plan-Analyse</Ref>). Danach laden Sie alle Pläne des Baugesuchs zusammen
               hoch (Situation, Grundrisse, Schnitte, Fassaden, Berechnungen), denn erst zusammen ist der Plansatz
@@ -336,9 +336,9 @@ export default function AnleitungPage() {
             <Sub id="projekt-anlegen" />
             <ol className={s.steps}>
               <li><p>Klicken Sie in der linken Navigation auf <Ui>Projekte</Ui> und dann auf <Ui>+ Neues Projekt</Ui>. Ist die Liste noch leer, heisst der Knopf <Ui>Erstes Projekt erstellen →</Ui>.</p></li>
-              <li><p>Tippen Sie im Feld <Ui>Adresse oder Parzelle suchen</Ui> eine Adresse oder Gemeinde und Parzellennummer ein, z.&nbsp;B. «Herisau 859», und wählen Sie den Treffer. TraceBuild füllt <Ui>Kanton</Ui>, <Ui>Gemeinde</Ui> und <Ui>Parzellennummer</Ui> aus. Passen mehrere Grundstücke, wählen Sie das richtige. Ohne Treffer tragen Sie die Felder von Hand ein.</p></li>
+              <li><p>Tippen Sie im Feld <Ui>Adresse oder Parzelle suchen</Ui> eine Adresse oder Gemeinde und Parzellennummer ein, z.&nbsp;B. «Herisau 859», und wählen Sie den Treffer. Tracebuild füllt <Ui>Kanton</Ui>, <Ui>Gemeinde</Ui> und <Ui>Parzellennummer</Ui> aus. Passen mehrere Grundstücke, wählen Sie das richtige. Ohne Treffer tragen Sie die Felder von Hand ein.</p></li>
               <li><p>Geben Sie den <Ui>Projektname</Ui> ein, auf Wunsch auch Ihre <Ui>Projektnummer</Ui>. Die Nummer erscheint danach auf der Projektkarte und im Projekt oben neben dem Namen.</p></li>
-              <li><p>Die <Ui>Bauzone</Ui> lassen Sie leer. TraceBuild ermittelt sie aus dem ÖREB-Kataster; Ihre Angabe gilt nur, wenn der Kataster keine sichere Zone liefert.</p></li>
+              <li><p>Die <Ui>Bauzone</Ui> lassen Sie leer. Tracebuild ermittelt sie aus dem ÖREB-Kataster; Ihre Angabe gilt nur, wenn der Kataster keine sichere Zone liefert.</p></li>
               <li><p>Klicken Sie auf <Ui>Projekt erstellen →</Ui>. Während der ÖREB-Auszug abgerufen wird, steht auf dem Knopf <Ui>ÖREB-Auszug wird abgerufen…</Ui>. Danach öffnet sich das Projekt im Reiter <Ui>Plan-Analyse</Ui>.</p></li>
             </ol>
             <Fields rows={PROJECT_FIELDS} label="Felder im Dialog Projekt erstellen" />
@@ -346,11 +346,11 @@ export default function AnleitungPage() {
               src={imgProjektErstellen}
               narrow
               alt="Dialog Projekt erstellen: Suche Herisau 859, grüne Zeile Übernommen: Parzelle 859, Herisau AR, Projektname Neubau Wohnhaus Herisau, Projektnummer 2026-014 mit Hinweis zur Eindeutigkeit"
-              caption="Dialog «Projekt erstellen»: Nach der Suche übernimmt TraceBuild die Parzelle. Die Felder bleiben korrigierbar."
+              caption="Dialog «Projekt erstellen»: Nach der Suche übernimmt Tracebuild die Parzelle. Die Felder bleiben korrigierbar."
             />
             <Note title="Liechtenstein">
               <p>
-                Wählen Sie als Kanton <Ui>FL (Liechtenstein)</Ui>. TraceBuild ruft auch dort den ÖREB-Auszug ab und
+                Wählen Sie als Kanton <Ui>FL (Liechtenstein)</Ui>. Tracebuild ruft auch dort den ÖREB-Auszug ab und
                 prüft nach liechtensteinischem Baurecht, nicht nach Schweizer Recht.
               </p>
             </Note>
@@ -385,15 +385,15 @@ export default function AnleitungPage() {
 
             <Sub id="vor-der-analyse" />
             <p>
-              Beim Anlegen ruft TraceBuild den ÖREB-Auszug ab, ermittelt die Bauzone und stellt die Normen für das
+              Beim Anlegen ruft Tracebuild den ÖREB-Auszug ab, ermittelt die Bauzone und stellt die Normen für das
               Grundstück zusammen. Sie sehen also schon vor dem ersten Plan, was für die Parzelle gilt. Gegen genau
               diese Grundlagen prüft die Analyse später den Plan; kontrollieren Sie sie deshalb zuerst.
             </p>
             <ol className={s.steps}>
               <li><p><strong>Grundstück und Bauzone.</strong> Im Reiter <Ui>Plan-Analyse</Ui> zeigt der Abschnitt <Ui>Grundstück</Ui> Parzelle, EGRID, die Zone aus dem ÖREB-Auszug sowie Zusatzdaten und Links zu Geoportal und amtlichem Auszug. Ist die Zone unsicher, klären Sie sie zuerst: Sie bestimmt, welche Normen gelten. Siehe <Ref id="grundstueck" />.</p></li>
               <li><p><strong>Zusammengestellte Normen.</strong> Der Reiter <Ui>Normen</Ui> listet die Vorschriften nach Bund, Kanton und Gemeinde, dazu die Themen des ÖREB-Auszugs, die das Grundstück betreffen, und zeigt Lücken. Bei Gemeindereglementen sehen Sie zunächst nur die Artikel, die für Ihre Zone gelten, sofern die Zone gesichert ist; <Ui>Ganzes Dokument anzeigen</Ui> zeigt alles. Siehe <Ref id="projekt-normen" /> und <Ref id="normtext" />.</p></li>
-              <li><p><strong>Reglemente aus dem ÖREB-Kataster.</strong> Baureglemente und weitere Erlasse der Gemeinde übernimmt TraceBuild aus dem ÖREB-Auszug. Solange der Import läuft, zeigt ein Zähler den Fortschritt. Siehe <Ref id="reglemente" />.</p></li>
-              <li><p><strong>Normenblatt.</strong> Im Reiter <Ui>Normenblatt</Ui> fasst TraceBuild mit <Ui>Normenblatt erstellen</Ui> die Kenndaten der Zone zusammen, z.&nbsp;B. Ausnützungsziffer, Vollgeschosse, Grenzabstände und Höhen, je mit Quelle, und berechnet, wo die Werte reichen, die Geschossfläche. Dafür braucht es eine Zone und zugewiesene Normen. Das Erstellen löst eine KI-Auswertung aus, die zum Verbrauch Ihrer Organisation zählt. Siehe <Ref id="normenblatt" />.</p></li>
+              <li><p><strong>Reglemente aus dem ÖREB-Kataster.</strong> Baureglemente und weitere Erlasse der Gemeinde übernimmt Tracebuild aus dem ÖREB-Auszug. Solange der Import läuft, zeigt ein Zähler den Fortschritt. Siehe <Ref id="reglemente" />.</p></li>
+              <li><p><strong>Normenblatt.</strong> Im Reiter <Ui>Normenblatt</Ui> fasst Tracebuild mit <Ui>Normenblatt erstellen</Ui> die Kenndaten der Zone zusammen, z.&nbsp;B. Ausnützungsziffer, Vollgeschosse, Grenzabstände und Höhen, je mit Quelle, und berechnet, wo die Werte reichen, die Geschossfläche. Dafür braucht es eine Zone und zugewiesene Normen. Das Erstellen löst eine KI-Auswertung aus, die zum Verbrauch Ihrer Organisation zählt. Siehe <Ref id="normenblatt" />.</p></li>
               <li><p><strong>KI Chat.</strong> Fragen zur Parzelle stellen Sie im Reiter <Ui>KI Chat</Ui>, z.&nbsp;B. «Was ist der Grenzabstand in dieser Bauzone?». Der Chat kennt die Normen des Projekts schon vor der ersten Analyse. Siehe <Ref id="chat" />.</p></li>
               <li><p><strong>Dann den Plan prüfen.</strong> Stimmen Zone und Normen, laden Sie die Pläne hoch. Siehe <Ref id="plan-hochladen" />.</p></li>
             </ol>
@@ -435,7 +435,7 @@ export default function AnleitungPage() {
               <li><p>Klicken Sie im Reiter <Ui>Plan-Analyse</Ui> auf <Ui>+ Pläne hochladen</Ui>. Die Prüfung heisst dann <Ui>Baugesuch</Ui>. Einen eigenen Namen vergeben Sie über <Ui>Neue Prüfung</Ui> und <Ui>Erstellen</Ui>, z.&nbsp;B. «Vorabklärung». Eine bestehende Prüfung öffnen Sie über ihre Kachel.</p></li>
               <li><p>Ziehen Sie alle Dateien des Plansatzes auf einmal in das Feld <Ui>Pläne hochladen</Ui> oder klicken Sie hinein. Erlaubt sind PDF und Bilder, bis zu 20 Dateien mit je höchstens 50&nbsp;MB.</p></li>
               <li><p>Kontrollieren Sie die Liste. Mit <Ui>+ Weitere Dateien</Ui> ergänzen Sie, was fehlt, mit <Ui>×</Ui> entfernen Sie eine Datei. Dann klicken Sie auf <Ui>Analyse starten</Ui>.</p></li>
-              <li><p>Vor der Prüfung aktualisiert TraceBuild den ÖREB-Auszug und die Reglemente der Gemeinde. Wollen Sie nicht warten, klicken Sie auf <Ui>Ohne Warten starten</Ui>; geprüft wird dann der bisherige Stand.</p></li>
+              <li><p>Vor der Prüfung aktualisiert Tracebuild den ÖREB-Auszug und die Reglemente der Gemeinde. Wollen Sie nicht warten, klicken Sie auf <Ui>Ohne Warten starten</Ui>; geprüft wird dann der bisherige Stand.</p></li>
               <li><p>Die Prüfung dauert je nach Umfang einige Minuten. Ein Balken zeigt den Fortschritt. Erscheint der Hinweis, dass Sie die Seite schliessen können, läuft die Analyse auch ohne offene Seite weiter. Mit <Ui>Analyse abbrechen</Ui> stoppen Sie sie.</p></li>
             </ol>
             <Note title="Gut zu wissen">
@@ -501,7 +501,7 @@ export default function AnleitungPage() {
                   <li><Ui>Vollprüfung</Ui>: prüft den Plan komplett neu gegen alle Normen.</li>
                 </ul>
               </li>
-              <li><p>Laden Sie denselben Plan mit denselben Normen nochmals hoch, meldet TraceBuild <Ui>Dieser Plan wurde bereits geprüft.</Ui> Mit <Ui>Ergebnis anzeigen</Ui> öffnen Sie die bestehende Version, ohne Kosten. <Ui>Trotzdem neu prüfen</Ui> startet eine Vollprüfung.</p></li>
+              <li><p>Laden Sie denselben Plan mit denselben Normen nochmals hoch, meldet Tracebuild <Ui>Dieser Plan wurde bereits geprüft.</Ui> Mit <Ui>Ergebnis anzeigen</Ui> öffnen Sie die bestehende Version, ohne Kosten. <Ui>Trotzdem neu prüfen</Ui> startet eine Vollprüfung.</p></li>
               <li><p>Eine Version entfernen Sie über das Menü <Ui>⋮</Ui> neben der Version und <Ui>Version löschen</Ui>.</p></li>
             </ol>
             <p>
@@ -534,8 +534,8 @@ export default function AnleitungPage() {
             />
             <Note title="Plan stark verändert?">
               <p>
-                Weicht der Plan stark von der Vorversion ab, empfiehlt TraceBuild eine Vollprüfung über{" "}
-                <Ui>Neue Version</Ui>. War eine Änderungsprüfung nicht möglich, führt TraceBuild selbst eine Vollprüfung
+                Weicht der Plan stark von der Vorversion ab, empfiehlt Tracebuild eine Vollprüfung über{" "}
+                <Ui>Neue Version</Ui>. War eine Änderungsprüfung nicht möglich, führt Tracebuild selbst eine Vollprüfung
                 durch und meldet <Ui>Es wurde eine Vollprüfung durchgeführt</Ui>.
               </p>
             </Note>
@@ -546,14 +546,14 @@ export default function AnleitungPage() {
               Grund und eine Referenz für den Support.
             </p>
             <ol className={s.steps}>
-              <li><p>Klicken Sie auf <Ui>Erneut versuchen</Ui>. TraceBuild startet eine neue Analyse mit denselben Plänen; Sie müssen nichts neu hochladen.</p></li>
+              <li><p>Klicken Sie auf <Ui>Erneut versuchen</Ui>. Tracebuild startet eine neue Analyse mit denselben Plänen; Sie müssen nichts neu hochladen.</p></li>
               <li><p>Erscheint statt des Knopfs der Hinweis, dass ein neuer Versuch nicht sinnvoll ist, melden Sie sich mit der Referenz beim Support.</p></li>
               <li><p>Meldet der Fortschritt <Ui>Diese Analyse wurde unterbrochen und läuft nicht weiter.</Ui>, wählen Sie <Ui>Erneut versuchen</Ui> oder <Ui>Analyse entfernen</Ui>.</p></li>
             </ol>
 
             <Note title="Wichtig">
               <p>
-                TraceBuild unterstützt die Planprüfung, ersetzt aber nicht die Beurteilung durch eine Fachperson oder
+                Tracebuild unterstützt die Planprüfung, ersetzt aber nicht die Beurteilung durch eine Fachperson oder
                 die Baubewilligungsbehörde. Unklare Punkte und Verstösse vor der Eingabe fachlich verifizieren.
               </p>
             </Note>
@@ -562,8 +562,8 @@ export default function AnleitungPage() {
           {/* ── Kapitel 2 ─────────────────────────────────────────────── */}
           <Chapter id="normen">
             <p className={s.chapterLead}>
-              Der Reiter <Ui>Normen</Ui> zeigt, welche Vorschriften für das Grundstück gelten. TraceBuild stellt sie
-              selbst zusammen: aus dem ÖREB-Auszug, den von TraceBuild gepflegten Gesetzen und Reglementen und den Normen
+              Der Reiter <Ui>Normen</Ui> zeigt, welche Vorschriften für das Grundstück gelten. Tracebuild stellt sie
+              selbst zusammen: aus dem ÖREB-Auszug, den von Tracebuild gepflegten Gesetzen und Reglementen und den Normen
               Ihrer Organisation. Sie ergänzen nur, was fehlt.
             </p>
             <ul className={s.sources}>
@@ -578,7 +578,7 @@ export default function AnleitungPage() {
               <li>
                 <span className={s.sourceTag}>Für alle Organisationen</span>
                 <strong>Gesetzliche Grundlagen</strong>
-                <p>Gesetze und Reglemente von Bund, Kanton und Gemeinde, von TraceBuild gepflegt und aktualisiert.</p>
+                <p>Gesetze und Reglemente von Bund, Kanton und Gemeinde, von Tracebuild gepflegt und aktualisiert.</p>
               </li>
               <li>
                 <span className={`${s.sourceTag} ${s.sourceTagOwn}`}>Nur Ihre Organisation</span>
@@ -605,13 +605,13 @@ export default function AnleitungPage() {
             <ol className={s.steps}>
               <li><p>Klappen Sie eine Norm mit dem Pfeil rechts auf (<Ui>Volltext anzeigen</Ui>).</p></li>
               <li><p>Gegliederte Texte zeigen die Artikel einzeln, längere zusätzlich eine <Ui>Artikelübersicht</Ui>. Mit <Ui>Als Rohtext anzeigen</Ui> sehen Sie den Text ungegliedert, mit <Ui>Gegliedert anzeigen</Ui> wieder gegliedert.</p></li>
-              <li><p>Bei Gemeindereglementen mit exakt erkannter oder manuell erfasster Zone blendet TraceBuild Artikel aus, die nur für andere Zonen gelten. Ein Chip zeigt das an, z.&nbsp;B. <Ui>Geltend für Zone W2: 12 von 30 Artikeln</Ui>. An Stelle der ausgeblendeten Artikel steht <Ui>Automatisch nach Zone ausgeblendet.</Ui> mit <Ui>anzeigen</Ui>. <Ui>Ganzes Dokument anzeigen</Ui> zeigt alle Artikel, <Ui>Nur geltende Abschnitte</Ui> filtert wieder. Ist die Zone unsicher, nur grob bekannt oder ohne Angabe zur Sicherheit aus dem ÖREB-Auszug übernommen, zeigt TraceBuild das ganze Dokument; im Zweifel bleibt ein Artikel sichtbar. Die Analyse prüft immer gegen den ganzen Text.</p></li>
+              <li><p>Bei Gemeindereglementen mit exakt erkannter oder manuell erfasster Zone blendet Tracebuild Artikel aus, die nur für andere Zonen gelten. Ein Chip zeigt das an, z.&nbsp;B. <Ui>Geltend für Zone W2: 12 von 30 Artikeln</Ui>. An Stelle der ausgeblendeten Artikel steht <Ui>Automatisch nach Zone ausgeblendet.</Ui> mit <Ui>anzeigen</Ui>. <Ui>Ganzes Dokument anzeigen</Ui> zeigt alle Artikel, <Ui>Nur geltende Abschnitte</Ui> filtert wieder. Ist die Zone unsicher, nur grob bekannt oder ohne Angabe zur Sicherheit aus dem ÖREB-Auszug übernommen, zeigt Tracebuild das ganze Dokument; im Zweifel bleibt ein Artikel sichtbar. Die Analyse prüft immer gegen den ganzen Text.</p></li>
               <li><p>Gibt es ein PDF, wechseln Sie auf breiten Bildschirmen zwischen <Ui>Text</Ui> und <Ui>PDF</Ui>. <Ui>Original-PDF öffnen ↗</Ui> öffnet es in einem neuen Fenster.</p></li>
             </ol>
 
             <Sub id="reglemente" />
             <p>
-              Die Baureglemente der Gemeinde übernimmt TraceBuild automatisch aus dem ÖREB-Auszug. Der Abschnitt{" "}
+              Die Baureglemente der Gemeinde übernimmt Tracebuild automatisch aus dem ÖREB-Auszug. Der Abschnitt{" "}
               <Ui>Reglemente aus dem ÖREB-Kataster</Ui> im Reiter <Ui>Normen</Ui> zeigt den Stand.
             </p>
             <ul className={s.bullets}>
@@ -638,7 +638,7 @@ export default function AnleitungPage() {
 
             <Sub id="normenblatt" />
             <ol className={s.steps}>
-              <li><p>Öffnen Sie den Reiter <Ui>Normenblatt</Ui> und klicken Sie auf <Ui>Normenblatt erstellen</Ui>. TraceBuild liest die Werte aus den zugewiesenen Normen und dem ÖREB-Auszug.</p></li>
+              <li><p>Öffnen Sie den Reiter <Ui>Normenblatt</Ui> und klicken Sie auf <Ui>Normenblatt erstellen</Ui>. Tracebuild liest die Werte aus den zugewiesenen Normen und dem ÖREB-Auszug.</p></li>
               <li><p>Das Blatt zeigt Gemeinde, Parzelle und Datum, darunter die <Ui>Kenndaten</Ui> mit Bezeichnung, Wert und Quelle: z.&nbsp;B. Zone, Landfläche, Vollgeschosse, Ausnützungsziffer, Grenzabstände, Gebäudelänge, Gebäude- und Firsthöhe, Dachform, Strassenabstand. Regelt das Reglement die Dichte über eine Baumassen- oder Überbauungsziffer, steht diese zusätzlich da. Darunter folgen <Ui>Berechnungen</Ui>: die theoretisch maximale Geschossfläche aus Landfläche und Ausnützungsziffer oder, ohne Ziffer, ein grober Richtwert aus der Gebäudehülle. Fehlen Werte, nennt das Blatt den Grund.</p></li>
               <li><p>Mit <Ui>PDF herunterladen</Ui> speichern Sie das Blatt als PDF.</p></li>
               <li><p>Ändern sich Normen oder Zone, meldet das Blatt den älteren Stand. Klicken Sie dann auf <Ui>Aktualisieren</Ui>. Mit <Ui>Neu erstellen</Ui> erstellen Sie ein aktuelles Blatt jederzeit neu.</p></li>
@@ -666,7 +666,7 @@ export default function AnleitungPage() {
             <Sub id="chat" />
             <ol className={s.steps}>
               <li><p>Öffnen Sie den Reiter <Ui>KI Chat</Ui>. Der Assistent kennt Gemeinde, Bauzone und Normen des Projekts, nach einer Analyse auch deren Verstösse und unklare Punkte. Fragen zur Parzelle stellen Sie also schon vor der ersten Analyse.</p></li>
-              <li><p>Stellen Sie Ihre Frage im Eingabefeld und senden Sie sie mit Enter. Shift+Enter fügt eine neue Zeile ein. Für den Anfang bietet TraceBuild Beispielfragen an, z.&nbsp;B. «Welche Normen gelten für dieses Projekt?».</p></li>
+              <li><p>Stellen Sie Ihre Frage im Eingabefeld und senden Sie sie mit Enter. Shift+Enter fügt eine neue Zeile ein. Für den Anfang bietet Tracebuild Beispielfragen an, z.&nbsp;B. «Welche Normen gelten für dieses Projekt?».</p></li>
               <li><p>Frühere Gespräche stehen links unter <Ui>Verlauf</Ui>. Ein neues Gespräch beginnen Sie mit <Ui>Neuer Chat</Ui>.</p></li>
             </ol>
             <Fig
@@ -748,7 +748,7 @@ export default function AnleitungPage() {
                     </tr>
                     <tr>
                       <td><Ui>Gesetzliche Grundlagen</Ui></td>
-                      <td>Von TraceBuild gepflegte Normen für alle Organisationen, nur lesbar, nach Bund, Kanton und Gemeinde gruppiert.</td>
+                      <td>Von Tracebuild gepflegte Normen für alle Organisationen, nur lesbar, nach Bund, Kanton und Gemeinde gruppiert.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -763,7 +763,7 @@ export default function AnleitungPage() {
                 <li><p>Klicken Sie im Reiter <Ui>Unternehmensnormen</Ui> auf <Ui>Unternehmensnorm hochladen</Ui>.</p></li>
                 <li><p>Ziehen Sie eine PDF- oder Textdatei in das Feld oder klicken Sie hinein, und füllen Sie die Felder aus (Tabelle unten).</p></li>
                 <li><p>Klicken Sie auf <Ui>Hochladen &amp; speichern</Ui>. Die Norm wird als Entwurf gespeichert und noch nicht geprüft.</p></li>
-                <li><p>Ein Organisations-Admin klickt bei der Norm auf <Ui>Freigeben</Ui>. Erst ab dann berücksichtigt TraceBuild sie bei jeder passenden Prüfung.</p></li>
+                <li><p>Ein Organisations-Admin klickt bei der Norm auf <Ui>Freigeben</Ui>. Erst ab dann berücksichtigt Tracebuild sie bei jeder passenden Prüfung.</p></li>
                 <li><p>Eine überarbeitete Fassung laden Sie mit <Ui>Neue Version hochladen</Ui> hoch. Sie ersetzt die bisherige erst nach ihrer Freigabe; frühere Versionen bleiben sichtbar. Geltungsbereich und Verbindlichkeit ändert ein Organisations-Admin über <Ui>Einstellungen ändern</Ui>.</p></li>
               </ol>
               <Fields rows={COMPANY_FIELDS} label="Felder einer Unternehmensnorm" />
@@ -780,7 +780,7 @@ export default function AnleitungPage() {
 
               <Sub id="eigene-fassung" />
               <p>
-                Für ein kommunales Baureglement oder ein kantonales Gesetz, das bei TraceBuild fehlt, laden Sie Ihre
+                Für ein kommunales Baureglement oder ein kantonales Gesetz, das bei Tracebuild fehlt, laden Sie Ihre
                 Fassung hoch. Sie steht danach allen Projekten Ihrer Organisation zur Verfügung.
               </p>
               <ol className={s.steps}>

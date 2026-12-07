@@ -43,7 +43,7 @@ export const PORTAL_SECTIONS: PortalSection[] = [
   { slug: "kommunikation", label: "Kommunikation", icon: "mail", hint: "Mail, Austausch und Updates an einem Ort." },
   { slug: "aufgaben", label: "Aufgaben", icon: "check", hint: "Aufgaben für das Team, mit Zuständigkeit und Fälligkeit." },
   { slug: "projekte", label: "Projekte", icon: "folder", hint: "Planung, Umsetzung und Kontrolle aller Projekte." },
-  { slug: "produkte", label: "Produkte", icon: "box", hint: "TRACEBUILD Architect und die kommenden Lösungen." },
+  { slug: "produkte", label: "Produkte", icon: "box", hint: "Tracebuild Architect und die kommenden Lösungen." },
   { slug: "agents", label: "Agents", icon: "sparkle", hint: "KI-Agents verwalten und steuern." },
   { slug: "team", label: "Team & Organisation", icon: "users", hint: "Menschen, Rollen und Struktur." },
   { slug: "finanzen", label: "Finanzen", icon: "finance", hint: "Umsatz, Kosten und Planung." },

@@ -320,7 +320,7 @@ export default function AllUsersView({
     if (kind === "block")
       return {
         title: `${name} sperren?`,
-        description: "Der Nutzer kann sich nicht mehr anmelden und verliert den Zugriff auf TraceBuild. Du kannst die Sperre jederzeit aufheben.",
+        description: "Der Nutzer kann sich nicht mehr anmelden und verliert den Zugriff auf Tracebuild. Du kannst die Sperre jederzeit aufheben.",
         confirmLabel: "Sperren",
         tone: "danger" as const,
       };

@@ -13,9 +13,9 @@ import Solutions from "@/components/landing/company/Solutions";
 import Values from "@/components/landing/company/Values";
 import CompanyFooter from "@/components/landing/company/CompanyFooter";
 
-const TITLE = "TRACEBUILD - Softwarelösungen für Fachbereiche";
+const TITLE = "Tracebuild - Softwarelösungen für Fachbereiche";
 const DESCRIPTION =
-  "TRACEBUILD entwickelt Softwarelösungen für Fachbereiche mit hohen Ansprüchen an Genauigkeit und Nachvollziehbarkeit. Erste Lösung: TRACEBUILD Architect.";
+  "Tracebuild entwickelt Softwarelösungen für Fachbereiche mit hohen Ansprüchen an Genauigkeit und Nachvollziehbarkeit. Erste Lösung: Tracebuild Architect.";
 
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
@@ -23,16 +23,16 @@ const STRUCTURED_DATA = {
     {
       "@type": "WebSite",
       "@id": "https://www.tracebuild.ch/#website",
-      name: "TRACEBUILD",
-      alternateName: ["TraceBuild", "Tracebuild"],
+      name: "Tracebuild",
+      alternateName: ["TRACEBUILD", "TraceBuild"],
       url: "https://www.tracebuild.ch",
       inLanguage: "de-CH",
     },
     {
       "@type": "Organization",
       "@id": "https://www.tracebuild.ch/#organization",
-      name: "TRACEBUILD",
-      alternateName: ["TraceBuild", "Tracebuild"],
+      name: "Tracebuild",
+      alternateName: ["TRACEBUILD", "TraceBuild"],
       url: "https://www.tracebuild.ch",
       logo: "https://www.tracebuild.ch/landing/logo-tb-beige.svg",
       description: DESCRIPTION,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "https://www.tracebuild.ch" },
-  openGraph: { type: "website", locale: "de_CH", siteName: "TRACEBUILD", title: TITLE, description: DESCRIPTION, url: "https://www.tracebuild.ch" },
+  openGraph: { type: "website", locale: "de_CH", siteName: "Tracebuild", title: TITLE, description: DESCRIPTION, url: "https://www.tracebuild.ch" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

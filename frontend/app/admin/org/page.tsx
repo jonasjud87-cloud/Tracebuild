@@ -548,7 +548,7 @@ export default function OrgAdminPage() {
               </svg>
             </button>
             <LogoMark className="h-7 w-[18px] flex-shrink-0" />
-            <span className="tba-brand">TraceBuild</span>
+            <span className="tba-brand">TRACEBUILD</span>
             <span className="hidden text-sm font-semibold text-white/70 sm:inline">· Organisation verwalten</span>
           </div>
           <div className="flex items-center gap-2">

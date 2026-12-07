@@ -137,7 +137,7 @@ function DocumentNoticeBlocks({ items, platformAdmin }: { items: OerebDocumentIt
         <div className={`${n.inlineNotice} ${n.toneInfo}`}>
           <div>
             <p className={n.noticeTitle}>Beide Fassungen übernommen</p>
-            <p className={n.noticeText}>TraceBuild konnte nicht sicher entscheiden, welche Fassung gilt. Die Analyse prüft gegen beide. Bitte beurteilen, welche massgebend ist.</p>
+            <p className={n.noticeText}>Tracebuild konnte nicht sicher entscheiden, welche Fassung gilt. Die Analyse prüft gegen beide. Bitte beurteilen, welche massgebend ist.</p>
             <ul className={n.noticeList}>
               {bothKept.map((item) => (
                 <li key={item.id}>

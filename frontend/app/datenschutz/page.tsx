@@ -7,8 +7,8 @@ import Footer from "@/components/landing/v3/Footer";
 import RevealOnScroll from "@/app/anleitung/RevealOnScroll";
 
 export const metadata: Metadata = {
-  title: "Datenschutz - TraceBuild",
-  description: "Datenschutzerklärung von TraceBuild nach Schweizer Datenschutzgesetz.",
+  title: "Datenschutz - Tracebuild",
+  description: "Datenschutzerklärung von Tracebuild nach Schweizer Datenschutzgesetz.",
 };
 
 const band: React.CSSProperties = {
@@ -104,7 +104,7 @@ export default function DatenschutzPage() {
           <div style={section} data-rv>
             <h2 style={h2}>Verantwortliche Stelle</h2>
             <p style={body}>
-              TraceBuild
+              Tracebuild
               <br />
               Jonas Jud &amp; Livio Thoma
               <br />

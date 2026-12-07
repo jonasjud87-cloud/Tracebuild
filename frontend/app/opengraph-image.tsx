@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "TRACEBUILD - Softwarelösungen für Fachbereiche";
+export const alt = "Tracebuild - Softwarelösungen für Fachbereiche";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -56,7 +56,7 @@ export default function OpengraphImage() {
             Softwarelösungen für Fachbereiche.
           </div>
           <div style={{ color: "rgba(255,255,255,0.72)", fontSize: 30, lineHeight: 1.4, maxWidth: 820 }}>
-            Erste Lösung: TRACEBUILD Architect – Normenauskunft und Planprüfung.
+            Erste Lösung: Tracebuild Architect – Normenauskunft und Planprüfung.
           </div>
         </div>
 
