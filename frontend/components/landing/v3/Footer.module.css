@@ -42,7 +42,7 @@
   background: linear-gradient(135deg, var(--sand), var(--sand-deep));
   color: var(--navy);
   padding: 16px 34px;
-  border-radius: 14px;
+  border-radius: 999px;
   font-weight: var(--fw-btn);
 }
 :global(.tbl) .primary:hover {
@@ -57,7 +57,7 @@
   border: 1.5px solid var(--bronze);
   color: #fff;
   padding: 16px 30px;
-  border-radius: 14px;
+  border-radius: 999px;
   font-weight: var(--fw-btn);
 }
 :global(.tbl) .secondary:hover {

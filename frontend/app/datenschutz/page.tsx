@@ -23,7 +23,7 @@ const card: React.CSSProperties = {
   background: "#ffffff",
   color: "#46464a",
   border: "1px solid rgba(21,20,20,0.08)",
-  borderRadius: 24,
+  borderRadius: "var(--radius, 28px)",
   boxShadow: "0 1px 2px rgba(21,20,20,0.04), 0 10px 30px rgba(21,20,20,0.07)",
 };
 

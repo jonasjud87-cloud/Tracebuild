@@ -37,6 +37,16 @@ const config: Config = {
         sans:    ["var(--font-sans)", "Arial", "Helvetica", "sans-serif"],
         display: ["var(--font-display)", "var(--font-sans)", "Arial", "sans-serif"],
       },
+      borderRadius: {
+        sm: "var(--radius, 28px)",
+        DEFAULT: "var(--radius, 28px)",
+        md: "var(--radius, 28px)",
+        lg: "var(--radius, 28px)",
+        xl: "var(--radius, 28px)",
+        "2xl": "var(--radius, 28px)",
+        "3xl": "var(--radius, 28px)",
+        full: "9999px",
+      },
       boxShadow: {
         elevated: "0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04)",
         float:    "0 4px 24px rgba(0,0,0,0.08), 0 12px 48px rgba(0,0,0,0.06)",

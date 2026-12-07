@@ -893,7 +893,7 @@ export default function OrgDetailPanel({ org, costs, onClose, onEdit, onToast, i
       )}
 
       <div
-        className={`fixed inset-y-0 right-0 z-50 w-full sm:w-[var(--tb-panel-w)] rounded-l-[20px] rounded-r-none tba-glass tba-glass--modal flex flex-col transform transition-transform duration-300 ${
+        className={`fixed inset-y-0 right-0 z-50 w-full sm:w-[var(--tb-panel-w)] rounded-l-[var(--radius)] rounded-r-none tba-glass tba-glass--modal flex flex-col transform transition-transform duration-300 ${
           org ? "translate-x-0" : "translate-x-full"
         }`}
         style={{ "--tb-panel-w": `${panelWidth}px` } as React.CSSProperties}

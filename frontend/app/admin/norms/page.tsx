@@ -133,7 +133,7 @@ export default function AdminNormsPage() {
           subtitle="Rechtsgrundlagen verwalten: Bibliothek, Aktualität der amtlichen Quellen und Normen der Organisationen."
         />
 
-        <div className="tba-glass tba-glass--dark tba-card tba-card--static grid grid-cols-2 gap-4 rounded-[20px] p-5 sm:grid-cols-4">
+        <div className="tba-glass tba-glass--dark tba-card tba-card--static grid grid-cols-2 gap-4 rounded-[var(--radius)] p-5 sm:grid-cols-4">
           <Stat label="Plattformweit" value={platformNorms.length} loading={loading} />
           <Stat label="Von Organisationen" value={orgNorms.length} loading={loading} />
           <Stat label="Mit Abgleich" value={watchedIds.size} loading={loading || watch === null} />

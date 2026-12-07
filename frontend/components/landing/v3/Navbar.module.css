@@ -47,7 +47,7 @@
 :global(.tbl) .login {
   border: 1.5px solid var(--sand);
   color: var(--sand);
-  border-radius: 10px;
+  border-radius: 999px;
   padding: 7px 20px;
   background: rgba(21, 20, 20, 0.55);
   transition: background-color 0.2s ease, color 0.2s ease;

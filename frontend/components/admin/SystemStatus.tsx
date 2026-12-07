@@ -35,7 +35,7 @@ function RefreshBtn({ loading, onRefresh }: { loading?: boolean; onRefresh?: () 
 export default function SystemStatus({ services, checkedAt, loading, onRefresh }: Props) {
   if (services.length === 0) {
     return (
-      <div className="tba-glass tba-glass--flat rounded-[20px] overflow-hidden">
+      <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
         <div className="px-5 py-4 border-b border-[rgba(21,20,20,.1)] flex items-center justify-between">
           <h3 className="text-sm font-semibold text-[var(--tba-text,#151414)]">Systemstatus</h3>
           <RefreshBtn loading={loading} onRefresh={onRefresh} />
@@ -62,7 +62,7 @@ export default function SystemStatus({ services, checkedAt, loading, onRefresh }
   const bannerDot = hasOffline ? "bg-[#D87979]" : hasDegraded ? "bg-[#D6A45F]" : "bg-[#65A88A]";
 
   return (
-    <div className="tba-glass tba-glass--flat rounded-[20px] overflow-hidden">
+    <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
       <div className="px-5 py-4 border-b border-[rgba(21,20,20,.1)] flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-[var(--tba-text,#151414)]">Systemstatus</h3>
         <div className="flex items-center gap-3">

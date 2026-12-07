@@ -24,7 +24,7 @@ const variantClass = { default: "tba-glass", flat: "tba-glass tba-glass--flat", 
 export function Card({ title, subtitle, action, className = "", variant = "default", children }: CardProps) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={`${variantClass[variant]} tba-card tba-card--static h-full min-w-0 overflow-hidden rounded-[20px] p-5 sm:p-6 ${className}`}>
+    <section aria-labelledby={id} className={`${variantClass[variant]} tba-card tba-card--static h-full min-w-0 overflow-hidden rounded-[var(--radius)] p-5 sm:p-6 ${className}`}>
       <header className="mb-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
           <h2 id={id} className="text-[17px] font-bold text-[var(--tba-text,#151414)]">{title}</h2>

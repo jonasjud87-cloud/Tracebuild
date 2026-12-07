@@ -32,7 +32,7 @@ export default function OpengraphImage() {
               color: "#151414",
               fontSize: 34,
               fontWeight: 800,
-              borderRadius: 14,
+              borderRadius: 28,
             }}
           >
             T

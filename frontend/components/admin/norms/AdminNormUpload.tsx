@@ -77,7 +77,7 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
   }
 
   return (
-    <section aria-labelledby="norm-upload-title" className="tba-glass tba-glass--flat rounded-[20px] p-5">
+    <section aria-labelledby="norm-upload-title" className="tba-glass tba-glass--flat rounded-[var(--radius)] p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h3 id="norm-upload-title" className="text-base font-semibold text-[#151414]">

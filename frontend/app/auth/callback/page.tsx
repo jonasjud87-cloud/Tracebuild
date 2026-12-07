@@ -116,7 +116,7 @@ export default function AuthCallbackPage() {
   if (error) {
     return (
       <div style={{ minHeight: "100vh", background: "#f6f3ee", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center" }}>
-        <p style={{ fontSize: 15, color: "#a3201a", background: "#fde7e5", border: "1px solid rgba(163,32,26,0.35)", borderRadius: 12, padding: "10px 14px", maxWidth: 440, margin: 0 }}>
+        <p style={{ fontSize: 15, color: "#a3201a", background: "#fde7e5", border: "1px solid rgba(163,32,26,0.35)", borderRadius: "var(--radius, 28px)", padding: "10px 14px", maxWidth: 440, margin: 0 }}>
           {error}
         </p>
         <p style={{ fontSize: 15, color: "#46464a", margin: 0, maxWidth: 440 }}>

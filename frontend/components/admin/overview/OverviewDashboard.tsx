@@ -174,14 +174,14 @@ export default function OverviewDashboard() {
       ) : (
         <div className="grid grid-cols-1 gap-4 min-[701px]:grid-cols-2 min-[1101px]:grid-cols-4" aria-hidden="true">
           {[0, 1, 2, 3].map(i => (
-            <div key={i} className="h-[96px] animate-pulse rounded-[20px] bg-white shadow-[0_10px_30px_rgba(21,20,20,.07)] motion-reduce:animate-none" />
+            <div key={i} className="h-[96px] animate-pulse rounded-[var(--radius)] bg-white shadow-[0_10px_30px_rgba(21,20,20,.07)] motion-reduce:animate-none" />
           ))}
         </div>
       )}
       </div>
 
       {data && (missing.size > 0 || data.truncated) && (
-        <div className="tba-glass tba-glass--flat space-y-1 rounded-[20px] px-5 py-3 text-[15px] text-[var(--tba-text-2,#46464a)]">
+        <div className="tba-glass tba-glass--flat space-y-1 rounded-[var(--radius)] px-5 py-3 text-[15px] text-[var(--tba-text-2,#46464a)]">
           {missing.size > 0 && <p>Einige Kennzahlen konnten nicht geladen werden.</p>}
           {data.truncated && <p>Sehr viele Analysen: ältere Werte können ungenau sein.</p>}
         </div>

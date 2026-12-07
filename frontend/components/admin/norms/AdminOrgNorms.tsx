@@ -69,7 +69,7 @@ export default function AdminOrgNorms({ norms, loading, promotingId, onPromote, 
       ) : (
         <div className="space-y-3">
           {groups.map((g) => (
-            <details key={g.key} open className="tba-glass tba-glass--flat rounded-[20px] px-5 py-1">
+            <details key={g.key} open className="tba-glass tba-glass--flat rounded-[var(--radius)] px-5 py-1">
               <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 py-3.5">
                 <h3 className="text-[15px] font-bold text-[#151414]">{g.name}</h3>
                 <span className="text-[13px] text-[#5f5f64]">

@@ -16,7 +16,7 @@
 .cardHead .tile {
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: var(--radius, 28px);
 }
 
 .cardTitle {
@@ -79,7 +79,7 @@ label > .chipSm {
 .value {
   min-height: 44px;
   padding: 10px 14px;
-  border-radius: 14px;
+  border-radius: var(--radius, 28px);
   font-size: 15px;
   color: var(--ink);
   background: #f6f3ee;
@@ -97,7 +97,7 @@ label > .chipSm {
 .alertWarn {
   margin: 0;
   padding: 11px 14px;
-  border-radius: 14px;
+  border-radius: var(--radius, 28px);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.45;
@@ -145,7 +145,7 @@ label > .chipSm {
   flex-direction: column;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: var(--radius, 28px);
   background: #f6f3ee;
   box-shadow: inset 0 0 0 1px rgba(156, 143, 123, 0.55);
 }

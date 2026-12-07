@@ -38,7 +38,7 @@
   background: #1a1919;
   color: #fff;
   border: 1px solid rgba(21, 20, 20, 0.5);
-  border-radius: 28px;
+  border-radius: var(--radius, 28px);
   box-shadow: 0 22px 48px rgba(21, 20, 20, 0.28);
 }
 :global(.tbl) .factMedia {
@@ -123,7 +123,7 @@
   overflow: hidden;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--glass-line);
-  border-radius: 22px;
+  border-radius: var(--radius, 28px);
   box-shadow: inset 4px 0 0 var(--accent);
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
@@ -280,7 +280,7 @@
   background: var(--accent);
   color: var(--navy);
   padding: 16px 34px;
-  border-radius: 14px;
+  border-radius: 999px;
   font-weight: var(--fw-btn);
   transition: transform 0.2s ease, filter 0.2s ease;
 }
@@ -332,7 +332,7 @@
   overflow: hidden;
   background: var(--slate);
   border: 1px solid var(--glass-line);
-  border-radius: 20px;
+  border-radius: var(--radius, 28px);
 }
 :global(.tbl) .valueMedia {
   position: relative;
