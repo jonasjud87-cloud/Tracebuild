@@ -6,7 +6,7 @@ import { jakarta as font } from "@/lib/fonts";
 const REVEAL_SELECTOR =
   'section[data-screen-label]:not([data-screen-label^="01"]) > *, footer > * > *';
 
-export default function LandingShell({ children }: { children: React.ReactNode }) {
+export default function LandingShell({ children, theme }: { children: React.ReactNode; theme?: "architect" }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -106,7 +106,7 @@ export default function LandingShell({ children }: { children: React.ReactNode }
       dot.setAttribute("aria-hidden", "true");
       dot.style.cssText =
         "position:fixed;left:0;top:0;pointer-events:none;z-index:9999;mix-blend-mode:difference;" +
-        "width:10px;height:10px;margin:-5px 0 0 -5px;background:#cbbfae;" +
+        `width:10px;height:10px;margin:-5px 0 0 -5px;background:${getComputedStyle(root).getPropertyValue("--sand").trim() || "#cbbfae"};` +
         "box-shadow:0 0 0 1px rgba(21, 20, 20,.6);border-radius:50%;opacity:0;" +
         "transition:width .2s,height .2s,margin .2s,opacity .2s";
       document.body.appendChild(dot);
@@ -153,7 +153,7 @@ export default function LandingShell({ children }: { children: React.ReactNode }
   }, []);
 
   return (
-    <div ref={rootRef} className={`tbl ${font.variable} ${font.className}`}>
+    <div ref={rootRef} className={`tbl${theme === "architect" ? " tbl--arch" : ""} ${font.variable} ${font.className}`}>
       {children}
     </div>
   );

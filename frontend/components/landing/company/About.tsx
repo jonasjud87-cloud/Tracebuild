@@ -12,8 +12,8 @@ export default function About() {
     <section id="unternehmen" data-screen-label="03 Unternehmen" data-theme="light" className={styles.about}>
       <div className={styles.inner}>
         <span className={styles.pillLight}>Das Unternehmen</span>
+        <h2 className={styles.title}>Ein Unternehmen. Mehrere Lösungen.</h2>
         <div className={styles.aboutGrid}>
-          <h2 className={styles.title}>Ein Unternehmen. Mehrere Lösungen.</h2>
           <div className={styles.aboutText}>
             <p>
               TRACEBUILD ist ein Schweizer Softwareunternehmen. Wir entwickeln Lösungen, die Fachpersonen im Alltag

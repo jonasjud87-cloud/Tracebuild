@@ -42,7 +42,7 @@
   color: #fff;
 }
 :global(.tbl) .link:hover {
-  color: #cbbfae;
+  color: var(--sand);
 }
 :global(.tbl) .login {
   border: 1.5px solid var(--sand);
@@ -55,7 +55,7 @@
   margin-left: 8px;
 }
 :global(.tbl) .login:hover {
-  background: #cbbfae;
+  background: var(--sand);
   color: #151414;
 }
 :global(.tbl) .progress {
@@ -64,5 +64,5 @@
   bottom: -1px;
   height: 2px;
   width: 0;
-  background: linear-gradient(90deg, #9c8f7b, #cbbfae);
+  background: linear-gradient(90deg, var(--bronze), var(--sand));
 }
