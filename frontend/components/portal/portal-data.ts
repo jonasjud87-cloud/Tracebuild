@@ -23,7 +23,7 @@ export const HUB_MODULES: HubModule[] = [
   { slug: "entwicklung", label: "Unternehmensentwicklung", sub: "Ziele, Strategie, Wachstum", icon: "trend", side: "right", order: 2, room: { x: 1265, y: 598 } },
 ];
 
-export type Kpi = { label: string; value: number; prefix?: string; delta: string; tone: "up" | "flat"; icon: PortalIconName };
+export type Kpi = { label: string; value: number; prefix?: string; delta: string; tone: "up" | "flat" | "down"; icon: PortalIconName };
 
 export const KPIS: Kpi[] = [
   { label: "Produkte", value: 3, delta: "+1", tone: "up", icon: "box" },

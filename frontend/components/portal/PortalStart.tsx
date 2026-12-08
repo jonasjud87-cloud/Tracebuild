@@ -38,7 +38,7 @@ function layoutStage(w: number, h: number): Stage {
     const first = Math.min(from + cardH / 2, last - (count - 1) * (cardH + 10));
     return (i: number) => first + ((last - first) / (count - 1)) * i;
   };
-  const leftY = spread(compact ? 188 : 204, 3);
+  const leftY = spread(84, 3);
   const rightY = spread(84, 3);
 
   const items = HUB_MODULES.map((m): Placed => {
@@ -226,12 +226,6 @@ export default function PortalStart() {
           <div className={styles.heroShade} />
         </div>
 
-        <motion.div className={styles.heroHead} variants={stagger} initial="hidden" animate="show">
-          <motion.h1 variants={rise} className={styles.heroTitle}>
-            TRACEBUILD
-          </motion.h1>
-        </motion.div>
-
         <HeroStage />
       </section>
 
@@ -244,7 +238,7 @@ export default function PortalStart() {
                 <span className={styles.kpiTop}>
                   <span className={styles.kpiLabel}>{k.label}</span>
                   <span className={styles.delta} data-tone={k.tone}>
-                    {k.tone === "up" ? "↗" : "↔"} {k.delta}
+                    {k.tone === "up" ? "↗" : k.tone === "down" ? "↘" : "↔"} {k.delta}
                   </span>
                 </span>
                 <span className={styles.kpiValue}>
