@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ADMIN_EMAILS } from "@/lib/auth";
 import { canUsePortal, portalDisplayName, portalInitials } from "@/lib/portal-access";
-import { memberColor, pollClosed } from "./util";
+import { bodyLabel, memberColor, pollClosed } from "./util";
 import type { CommAvailability, CommConversation, CommMember, CommMessage, CommPoll, CommReaction } from "./types";
 
 export type PortalCtx = { id: string; email: string; name: string; admin: SupabaseClient };
@@ -51,6 +51,36 @@ export function toMember(row: MemberRow): CommMember {
   };
 }
 
+export const GENERAL_KEY = "general";
+
+async function ensureGeneral(ctx: PortalCtx, rows: MemberRow[]) {
+  try {
+    let { data: conv } = await ctx.admin.from("comm_conversations").select("id").eq("dm_key", GENERAL_KEY).maybeSingle();
+    let created = false;
+    if (!conv) {
+      const ins = await ctx.admin
+        .from("comm_conversations")
+        .insert({ kind: "group", title: "Allgemein", description: "Ankündigungen und Austausch für das ganze Unternehmen", dm_key: GENERAL_KEY, created_by: null })
+        .select("id")
+        .maybeSingle();
+      conv = ins.data ?? (await ctx.admin.from("comm_conversations").select("id").eq("dm_key", GENERAL_KEY).maybeSingle()).data;
+      created = !!ins.data;
+    }
+    const id = (conv as { id: string } | null)?.id;
+    if (!id) return;
+    const { data: have } = await ctx.admin.from("comm_participants").select("user_id").eq("conversation_id", id);
+    const haveIds = new Set(((have ?? []) as { user_id: string }[]).map((p) => p.user_id));
+    const missing = rows.filter((r) => !haveIds.has(r.user_id));
+    if (missing.length === 0) return;
+    await ctx.admin.from("comm_participants").upsert(
+      missing.map((r) => ({ conversation_id: id, user_id: r.user_id, role: isAdminEmail(r.email) ? "admin" : "member" })),
+      { onConflict: "conversation_id,user_id", ignoreDuplicates: true },
+    );
+    if (created) await systemMessage(ctx, id, "Willkommen in «Allgemein». Hier ist das ganze Team.");
+    else if (missing.length > 0 && haveIds.size > 0) await systemMessage(ctx, id, `${missing.map((r) => r.name || r.email.split("@")[0]).join(", ")} ${missing.length > 1 ? "sind" : "ist"} dem Team beigetreten.`);
+  } catch {}
+}
+
 export async function syncTeam(ctx: PortalCtx): Promise<CommMember[]> {
   const { data } = await ctx.admin.auth.admin.listUsers({ page: 1, perPage: 200 });
   const eligible = (data?.users ?? []).filter((u) => canUsePortal(u, ADMIN_EMAILS) && !(u.banned_until && Date.parse(u.banned_until) > Date.now()));
@@ -64,6 +94,7 @@ export async function syncTeam(ctx: PortalCtx): Promise<CommMember[]> {
     color: memberColor(u.id),
   }));
   await ctx.admin.from("comm_members").upsert(rows, { onConflict: "user_id" });
+  await ensureGeneral(ctx, rows);
   const { data: all } = await ctx.admin.from("comm_members").select("user_id, email, name, color, position, bio, availability, last_seen_at").in("user_id", rows.map((r) => r.user_id));
   return ((all ?? []) as MemberRow[]).map(toMember).sort((a, b) => a.name.localeCompare(b.name, "de"));
 }
@@ -214,7 +245,7 @@ export async function hydrateMessages(ctx: PortalCtx, rows: MsgRow[]): Promise<C
       senderId: r.sender_id,
       kind: r.kind,
       body: gone ? "" : r.body,
-      replyTo: reply ? { id: reply.id, senderId: reply.sender_id, body: reply.deleted_at ? "" : reply.body.slice(0, 140), deleted: reply.deleted_at !== null } : null,
+      replyTo: reply ? { id: reply.id, senderId: reply.sender_id, body: reply.deleted_at ? "" : bodyLabel(reply.body).slice(0, 140), deleted: reply.deleted_at !== null } : null,
       editedAt: r.edited_at,
       deletedAt: r.deleted_at,
       createdAt: r.created_at,

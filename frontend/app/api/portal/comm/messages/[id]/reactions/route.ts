@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { done, fail, getParticipant, requirePortal } from "@/lib/comm/server";
-import { COMM_EMOJIS } from "@/lib/comm/types";
+import { isReactionEmoji } from "@/lib/comm/util";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +20,10 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   } catch {
     return fail("Ungültiger JSON-Body.");
   }
-  const emoji = typeof raw.emoji === "string" ? raw.emoji : "";
-  if (!COMM_EMOJIS.includes(emoji)) return fail("Ungültige Reaktion.");
+  const emoji = raw.emoji;
+  if (!isReactionEmoji(emoji)) return fail("Ungültige Reaktion.");
+  const { count } = await ctx.admin.from("comm_reactions").select("emoji", { count: "exact", head: true }).eq("message_id", params.id).eq("user_id", ctx.id);
+  if ((count ?? 0) >= 12) return fail("Du kannst höchstens 12 Reaktionen pro Nachricht setzen.");
 
   const { data: existing } = await ctx.admin.from("comm_reactions").select("emoji").eq("message_id", params.id).eq("user_id", ctx.id).eq("emoji", emoji).maybeSingle();
   if (existing) {

@@ -16,6 +16,8 @@ export const COMMANDS: CommandDef[] = [
   { name: "poll", args: "Frage | Option 1 | Option 2 …", description: "Erstellt eine Abstimmung. Ohne Angaben öffnet sich der Dialog.", example: "/poll Mittagessen? | Pizza | Sushi | Salat", group: "Nachrichten" },
   { name: "me", args: "Text", description: "Sendet eine Aktion in kursiv, zum Beispiel «Livio schaut sich die Pläne an».", example: "/me schaut sich die Pläne an", group: "Nachrichten" },
   { name: "shrug", args: "[Text]", description: "Hängt ¯\\_(ツ)_/¯ an deinen Text.", example: "/shrug keine Ahnung", group: "Nachrichten" },
+  { name: "gif", args: "[Suchbegriff]", description: "Öffnet die GIF-Suche und sendet das gewählte GIF.", example: "/gif applaus", group: "Nachrichten" },
+  { name: "emoji", args: "[Suchbegriff]", description: "Öffnet die Emoji-Auswahl mit Suche. Im Text geht auch :herz und dann Tab.", example: "/emoji party", group: "Nachrichten" },
   { name: "datum", description: "Fügt das heutige Datum ins Eingabefeld ein.", example: "/datum", group: "Nachrichten" },
   { name: "zeit", description: "Fügt die aktuelle Uhrzeit ins Eingabefeld ein.", example: "/zeit", group: "Nachrichten" },
   { name: "mute", description: "Schaltet diesen Chat stumm.", example: "/mute", group: "Chat" },
@@ -110,3 +112,5 @@ export type CommUi = {
 export type CommandResult = "clear" | "keep" | { text: string };
 
 export const COMM_INSERT_EVENT = "tb-comm-insert";
+
+export const COMM_PICKER_EVENT = "tb-comm-picker";

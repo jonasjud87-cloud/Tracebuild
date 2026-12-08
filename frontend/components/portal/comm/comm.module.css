@@ -407,3 +407,42 @@
 
 .page input:focus-visible, .page textarea:focus-visible { outline: none; box-shadow: none; }
 .searchBox:focus-within { box-shadow: 0 0 0 3px rgba(203, 191, 174, 0.55); }
+
+.pickerPanel { position: absolute; bottom: 48px; right: 0; width: 360px; max-width: calc(100vw - 32px); padding: 8px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 16px 44px rgba(29, 28, 27, 0.22); z-index: 9; }
+.pickerSwitch { display: flex; gap: 4px; padding: 3px; margin-bottom: 8px; border-radius: 12px; background: var(--pane); }
+.pickerSwitch button { flex: 1; padding: 7px; border: 0; border-radius: 9px; background: none; font-size: 13px; color: var(--muted); }
+.pickerSwitch button[data-active="true"] { background: var(--ink); color: var(--cream); font-weight: 600; }
+.picker { display: flex; flex-direction: column; gap: 6px; }
+.pickerSearch { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: var(--pane); color: var(--muted); }
+.pickerSearch svg { width: 15px; height: 15px; flex: none; }
+.pickerSearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 13.5px; color: var(--text); }
+.pickerTabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.pickerTabs button { flex: 1; padding: 4px 0; border: 0; border-radius: 8px; background: none; font-size: 17px; opacity: 0.55; }
+.pickerTabs button[data-active="true"] { background: var(--hover); opacity: 1; }
+.pickerLabel { padding: 2px 4px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pickerGrid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1px; height: 230px; overflow-y: auto; align-content: start; }
+.pickerGrid button { aspect-ratio: 1; border: 0; border-radius: 8px; background: none; font-size: 21px; line-height: 1; }
+.pickerGrid button:hover { background: var(--hover); }
+.pickerGrid .hitNote { grid-column: 1 / -1; }
+.gifGrid { columns: 2; column-gap: 6px; height: 262px; overflow-y: auto; }
+.gifGrid button { display: block; width: 100%; margin-bottom: 6px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--pane); break-inside: avoid; }
+.gifGrid img { display: block; width: 100%; height: auto; }
+.gifGrid .hitNote { column-span: all; }
+.gifCredit { padding: 2px 4px; font-size: 11px; color: var(--muted); text-align: right; }
+.gifBtn { width: auto !important; padding: 0 9px; border-radius: 999px !important; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+.gifImage { display: block; max-width: min(280px, 100%); border-radius: 12px; margin-bottom: 2px; }
+.audioBox { min-width: 240px; }
+.audioBox audio { width: 100%; height: 40px; }
+.morePick { width: 30px; height: 30px; align-self: center; border-radius: 50% !important; background: var(--hover) !important; font-size: 18px !important; color: var(--text); }
+.reactPicker { position: absolute; top: -330px; right: 0; width: 330px; padding: 8px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 16px 44px rgba(29, 28, 27, 0.22); z-index: 6; }
+.row:not([data-own="true"]) .reactPicker { left: 0; right: auto; }
+.recBar { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 10px; border-radius: 30px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(29, 28, 27, 0.07); }
+.recDot { width: 11px; height: 11px; border-radius: 50%; background: var(--busy); animation: pulseRec 1.1s infinite; }
+@keyframes pulseRec { 50% { opacity: 0.25; } }
+.recTime { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px; }
+.recHint { flex: 1; font-size: 12.5px; color: var(--muted); }
+.composerRow[hidden] { display: none; }
+@media (max-width: 760px) {
+  .pickerPanel { right: -40px; }
+  .reactPicker { width: min(330px, 92vw); }
+}

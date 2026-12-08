@@ -8,9 +8,10 @@ import CommIcon from "./CommIcons";
 import MessageItem from "./MessageItem";
 import ForwardDialog from "./ForwardDialog";
 import PollDialog from "./PollDialog";
-import { findCommand, parseAvailability, parseCommand, parsePollArgs, resolveMember, type CommUi, type CommandResult } from "./commands";
+import { COMM_PICKER_EVENT, findCommand, parseAvailability, parseCommand, parsePollArgs, resolveMember, type CommUi, type CommandResult } from "./commands";
 import { PRESENCE_LABEL, lastSeenLabel, presenceOf } from "./presence";
 import { fmtDayLabel, sameDay } from "./format";
+import { bodyLabel, parseGif } from "@/lib/comm/util";
 import type { Comm, LocalMessage } from "./useComm";
 import { conversationTitle, peerOf } from "./names";
 import c from "./comm.module.css";
@@ -112,7 +113,7 @@ export default function ChatView({ comm, conv, ui, onBack, onInfo, infoOpen }: P
   };
 
   const presence = presenceOf(peer, comm.online);
-  const names = useMemo(() => comm.team.map((m) => m.name), [comm.team]);
+  const names = useMemo(() => [...comm.team.map((m) => m.name), "alle"], [comm.team]);
   const pins = comm.pins[conv.id] ?? [];
   const lastPin = pins[pins.length - 1];
 
@@ -173,6 +174,10 @@ export default function ChatView({ comm, conv, ui, onBack, onInfo, infoOpen }: P
         return rest ? sendText(`_${me.name} ${rest}_`) : needText("/me Text");
       case "shrug":
         return sendText(`${rest} ¯\\_(ツ)_/¯`.trim());
+      case "gif":
+      case "emoji":
+        window.dispatchEvent(new CustomEvent(COMM_PICKER_EVENT, { detail: { tab: def.name, q: rest } }));
+        return "clear";
       case "datum":
         return { text: new Intl.DateTimeFormat("de-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()) };
       case "zeit":
@@ -308,7 +313,7 @@ export default function ChatView({ comm, conv, ui, onBack, onInfo, infoOpen }: P
           <CommIcon name="pin" />
           <span className={c.pinText}>
             <strong>{pins.length > 1 ? `Angeheftet (${pins.length})` : "Angeheftet"}</strong>
-            <span>{lastPin.body || (lastPin.poll ? `Abstimmung: ${lastPin.poll.question}` : "Anhang")}</span>
+            <span>{bodyLabel(lastPin.body) || (lastPin.poll ? `Abstimmung: ${lastPin.poll.question}` : "Anhang")}</span>
           </span>
           {pins.length > 1 && (
             <span className={c.pinAll} onClick={(e) => { e.stopPropagation(); ui.toggleInfo(true); }} role="button" tabIndex={0}>
@@ -408,6 +413,13 @@ export default function ChatView({ comm, conv, ui, onBack, onInfo, infoOpen }: P
         }}
         onSaveEdit={async (t) => (editing ? comm.edit(editing, t) : false)}
         onPoll={() => setPoll(true)}
+        onEditLast={() => {
+          const last = [...messages].reverse().find((m) => m.senderId === me.id && m.kind === "text" && !m.deletedAt && !m.status && !parseGif(m.body));
+          if (last) {
+            setReply(null);
+            setEditing(last);
+          }
+        }}
         onTyping={() => comm.announceTyping(conv.id)}
         upload={(files) => comm.uploadFiles(conv.id, files)}
         notify={comm.flash}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { bodyLabel, parseGif } from "@/lib/comm/util";
 import Avatar from "./Avatar";
 import CommIcon from "./CommIcons";
 import { conversationTitle, peerOf } from "./names";
@@ -20,7 +21,7 @@ export default function ForwardDialog({ comm, msg, onClose }: Props) {
 
   const go = async (id: string) => {
     onClose();
-    await comm.send(id, { body: `↪ Weitergeleitet von ${author}:\n${msg.body}`.slice(0, 4000) });
+    await comm.send(id, { body: parseGif(msg.body) ? msg.body : `↪ Weitergeleitet von ${author}:\n${msg.body}`.slice(0, 4000) });
     comm.flash("Nachricht weitergeleitet.");
   };
 
@@ -33,7 +34,7 @@ export default function ForwardDialog({ comm, msg, onClose }: Props) {
             <CommIcon name="x" />
           </button>
         </div>
-        <div className={c.forwardPreview}>{msg.body}</div>
+        <div className={c.forwardPreview}>{bodyLabel(msg.body)}</div>
         <label className={c.searchBox}>
           <CommIcon name="search" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Chat suchen" autoFocus />

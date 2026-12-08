@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { CommConversation, CommMember } from "@/lib/comm/types";
+import { bodyLabel } from "@/lib/comm/util";
 import { commApi } from "./api";
 import { notificationsSupported, playPing, readPrefs } from "./notify-prefs";
 import { COMM_READ_EVENT } from "./useComm";
@@ -69,7 +70,7 @@ export default function CommNotifier() {
       if (res.ok) {
         const m = res.data;
         if (m.deletedAt) return;
-        body = m.body.trim().slice(0, 140) || (m.poll ? `Abstimmung: ${m.poll.question}` : m.attachments[0] ? `Anhang: ${m.attachments[0].name}` : body);
+        body = bodyLabel(m.body).trim().slice(0, 140) || (m.poll ? `Abstimmung: ${m.poll.question}` : m.attachments[0] ? `Anhang: ${m.attachments[0].name}` : body);
       }
       const title = conv.kind === "group" ? `${sender} in ${conv.title ?? "Gruppe"}` : sender;
       try {

@@ -2,13 +2,14 @@
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { COMM_MAX_BODY, COMM_MAX_FILE_BYTES, type CommAttachmentInput, type CommConversation, type CommMember, type CommSendInput } from "@/lib/comm/types";
-import { COMM_INSERT_EVENT, availableCommands, findCommand, type CommandResult } from "./commands";
+import { COMM_INSERT_EVENT, COMM_PICKER_EVENT, availableCommands, findCommand, type CommandResult } from "./commands";
+import { searchEmojis } from "./emoji-data";
+import PickerPanel from "./PickerPanel";
 import CommIcon from "./CommIcons";
 import { fmtSize } from "./format";
 import type { LocalMessage } from "./useComm";
 import c from "./comm.module.css";
 
-const EMOJIS = ["😀", "😂", "🙂", "😉", "😍", "🤔", "😅", "😎", "🙌", "👏", "👍", "👎", "🙏", "💪", "🎉", "🔥", "❤️", "💡", "✅", "❌", "⚠️", "👀", "🚀", "☕", "📌", "📎", "📅", "⏰", "🏗️", "📐", "📊", "🤝"];
 
 type Pending = { id: string; name: string; size: number; status: "uploading" | "done" | "error"; result?: CommAttachmentInput };
 
@@ -29,6 +30,7 @@ type Props = {
   onSend: (input: CommSendInput, files: CommAttachmentInput[]) => void;
   onSaveEdit: (text: string) => Promise<boolean>;
   onPoll: () => void;
+  onEditLast: () => void;
   onTyping: () => void;
   upload: (files: File[]) => Promise<CommAttachmentInput[]>;
   notify: (msg: string) => void;
@@ -37,9 +39,10 @@ type Props = {
 const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
   const [text, setText] = useState(p.draft);
   const [files, setFiles] = useState<Pending[]>([]);
-  const [emoji, setEmoji] = useState(false);
+  const [panel, setPanel] = useState<{ tab: "emoji" | "gif"; q: string } | null>(null);
+  const [rec, setRec] = useState<{ secs: number } | null>(null);
+  const recorder = useRef<{ mr: MediaRecorder; stream: MediaStream; chunks: Blob[]; timer: ReturnType<typeof setInterval>; send: boolean; mime: string } | null>(null);
   const area = useRef<HTMLTextAreaElement>(null);
-  const picker = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [caret, setCaret] = useState(0);
   const [sel, setSel] = useState(0);
@@ -59,14 +62,6 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
     el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
   }, [text]);
 
-  useEffect(() => {
-    if (!emoji) return;
-    const off = (e: MouseEvent) => {
-      if (picker.current && !picker.current.contains(e.target as Node)) setEmoji(false);
-    };
-    document.addEventListener("mousedown", off);
-    return () => document.removeEventListener("mousedown", off);
-  }, [emoji]);
 
   const addFiles = useCallback(
     (list: File[]) => {
@@ -92,6 +87,75 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
 
   useImperativeHandle(ref, () => ({ addFiles, focus: () => area.current?.focus() }), [addFiles]);
 
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ tab: "emoji" | "gif"; q: string }>).detail;
+      if (d) setPanel({ tab: d.tab, q: d.q ?? "" });
+    };
+    window.addEventListener(COMM_PICKER_EVENT, on);
+    return () => window.removeEventListener(COMM_PICKER_EVENT, on);
+  }, []);
+
+  useEffect(
+    () => () => {
+      const r = recorder.current;
+      if (r) {
+        r.send = false;
+        clearInterval(r.timer);
+        if (r.mr.state !== "inactive") r.mr.stop();
+        r.stream.getTracks().forEach((t) => t.stop());
+        recorder.current = null;
+      }
+    },
+    [],
+  );
+
+  const stopRecording = (send: boolean) => {
+    const r = recorder.current;
+    if (!r) return;
+    r.send = send;
+    clearInterval(r.timer);
+    if (r.mr.state !== "inactive") r.mr.stop();
+  };
+
+  const startRecording = async () => {
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      p.notify("Dein Browser unterstützt keine Sprachaufnahme.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((m) => MediaRecorder.isTypeSupported(m)) ?? "";
+      const mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      const chunks: Blob[] = [];
+      let secs = 0;
+      const timer = setInterval(() => {
+        secs += 1;
+        setRec({ secs });
+        if (secs >= 300) stopRecording(true);
+      }, 1000);
+      recorder.current = { mr, stream, chunks, timer, send: false, mime: mr.mimeType || mime || "audio/webm" };
+      mr.ondataavailable = (e) => e.data.size > 0 && chunks.push(e.data);
+      mr.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const cur = recorder.current;
+        recorder.current = null;
+        setRec(null);
+        if (!cur || !cur.send || chunks.length === 0 || secs < 1) return;
+        const type = cur.mime.split(";")[0];
+        const ext = type.includes("mp4") ? "m4a" : "webm";
+        const now = new Date();
+        const file = new File(chunks, `Sprachnachricht-${String(now.getHours()).padStart(2, "0")}${String(now.getMinutes()).padStart(2, "0")}.${ext}`, { type });
+        const [res] = await p.upload([file]);
+        if (res) p.onSend({ attachments: [res], replyTo: p.replyTo?.id ?? null }, [res]);
+      };
+      mr.start();
+      setRec({ secs: 0 });
+    } catch {
+      p.notify("Kein Zugriff auf das Mikrofon. Erlaube es in den Browser-Einstellungen.");
+    }
+  };
+
   const suggestions = useMemo(() => {
     if (p.editing) return [];
     const before = text.slice(0, caret);
@@ -102,14 +166,20 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
         .filter((x) => x.name.startsWith(q) || x.aliases?.some((a) => a.startsWith(q)))
         .map((x) => ({ key: `c-${x.name}`, label: `/${x.name}`, sub: x.description, hint: x.args ?? "", insert: `/${x.name} `, from: 0, to: caret, mention: false }));
     }
+    const em = /(?:^|\s):([a-zäöüß]{2,})$/i.exec(before);
+    if (em) {
+      return searchEmojis(em[1], 8).map((x) => ({ key: `e-${x.emoji}`, label: x.emoji, sub: x.keywords.split(" ").slice(0, 3).join(", "), hint: `:${em[1]}`, insert: `${x.emoji} `, from: caret - em[1].length - 1, to: caret, mention: false }));
+    }
     const mm = /(?:^|\s)@([^\s@]*)$/.exec(before);
     if (mm) {
       const q = mm[1].toLowerCase();
       const ids = new Set(p.conv.participants.map((x) => x.id));
-      return p.team
+      const people = p.team
         .filter((m) => m.id !== p.meId && ids.has(m.id) && m.name.toLowerCase().includes(q))
         .slice(0, 6)
         .map((m) => ({ key: `m-${m.id}`, label: `@${m.name}`, sub: m.position, hint: "", insert: `@${m.name} `, from: caret - mm[1].length - 1, to: caret, mention: true }));
+      const all = p.conv.kind === "group" && p.conv.participants.length > 2 && "alle".startsWith(q) ? [{ key: "m-alle", label: "@alle", sub: "Alle in dieser Gruppe", hint: "", insert: "@alle ", from: caret - mm[1].length - 1, to: caret, mention: true }] : [];
+      return [...all, ...people];
     }
     return [];
   }, [text, caret, p.editing, p.conv, p.team, p.meId]);
@@ -188,7 +258,7 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
     setText("");
     p.onDraft("");
     setFiles([]);
-    setEmoji(false);
+    setPanel(null);
   };
 
   const insert = (e: string) => {
@@ -251,7 +321,22 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
           <span>{hintCmd.description}</span>
         </div>
       )}
-      <div className={c.composerRow}>
+      {rec && (
+        <div className={c.recBar}>
+          <button type="button" className={c.iconBtn} onClick={() => stopRecording(false)} aria-label="Aufnahme verwerfen" title="Verwerfen">
+            <CommIcon name="trash" />
+          </button>
+          <span className={c.recDot} />
+          <span className={c.recTime}>
+            {Math.floor(rec.secs / 60)}:{String(rec.secs % 60).padStart(2, "0")}
+          </span>
+          <span className={c.recHint}>Aufnahme läuft … (max. 5 Min.)</span>
+          <button type="button" className={c.sendBtn} onClick={() => stopRecording(true)} aria-label="Sprachnachricht senden" title="Senden">
+            <CommIcon name="send" />
+          </button>
+        </div>
+      )}
+      <div className={c.composerRow} hidden={rec !== null}>
         {!p.editing && (
           <>
             <button type="button" className={c.iconBtn} onClick={() => input.current?.click()} aria-label="Datei anhängen" title="Datei anhängen">
@@ -313,6 +398,11 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
                   return;
                 }
               }
+              if (e.key === "ArrowUp" && !p.editing && text === "" && files.length === 0) {
+                e.preventDefault();
+                p.onEditLast();
+                return;
+              }
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 void submit();
@@ -329,24 +419,37 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
               }
             }}
           />
-          <div className={c.emojiWrap} ref={picker}>
-            <button type="button" className={c.iconBtn} onClick={() => setEmoji((v) => !v)} aria-label="Emoji" title="Emoji">
+          <div className={c.emojiWrap}>
+            <button type="button" className={c.iconBtn} onClick={() => setPanel((v) => (v?.tab === "emoji" ? null : { tab: "emoji", q: "" }))} aria-label="Emoji" title="Emoji">
               <CommIcon name="smile" />
             </button>
-            {emoji && (
-              <div className={c.emojiGrid}>
-                {EMOJIS.map((e) => (
-                  <button key={e} type="button" onClick={() => insert(e)}>
-                    {e}
-                  </button>
-                ))}
-              </div>
+            <button type="button" className={`${c.iconBtn} ${c.gifBtn}`} onClick={() => setPanel((v) => (v?.tab === "gif" ? null : { tab: "gif", q: "" }))} aria-label="GIF" title="GIF">
+              GIF
+            </button>
+            {panel && (
+              <PickerPanel
+                key={panel.tab + panel.q}
+                initialTab={panel.tab}
+                initialQuery={panel.q}
+                onEmoji={insert}
+                onGif={(url) => {
+                  p.onSend({ body: `gif:${url}`, replyTo: p.replyTo?.id ?? null }, []);
+                  setPanel(null);
+                }}
+                onClose={() => setPanel(null)}
+              />
             )}
           </div>
         </div>
-        <button type="button" className={c.sendBtn} onClick={() => void submit()} disabled={!canSend} aria-label={p.editing ? "Speichern" : "Senden"}>
-          <CommIcon name={p.editing ? "check" : "send"} />
-        </button>
+        {!p.editing && !canSend && files.length === 0 ? (
+          <button type="button" className={c.sendBtn} onClick={() => void startRecording()} aria-label="Sprachnachricht aufnehmen" title="Sprachnachricht aufnehmen">
+            <CommIcon name="mic" />
+          </button>
+        ) : (
+          <button type="button" className={c.sendBtn} onClick={() => void submit()} disabled={!canSend} aria-label={p.editing ? "Speichern" : "Senden"}>
+            <CommIcon name={p.editing ? "check" : "send"} />
+          </button>
+        )}
       </div>
     </div>
   );

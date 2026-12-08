@@ -5,7 +5,9 @@ import { COMM_EMOJIS, type CommMember } from "@/lib/comm/types";
 import Avatar from "./Avatar";
 import CommIcon from "./CommIcons";
 import PollCard from "./PollCard";
+import EmojiPicker from "./EmojiPicker";
 import RichText from "./RichText";
+import { parseGif } from "@/lib/comm/util";
 import { presenceOf } from "./presence";
 import { fmtSize, fmtTime } from "./format";
 import type { LocalMessage } from "./useComm";
@@ -42,22 +44,24 @@ export default function MessageItem(p: Props) {
   const { msg, me, teamMap, isGroup, isAdmin, showHead } = p;
   const [picker, setPicker] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [full, setFull] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const own = msg.senderId === me.id;
   const sender = msg.senderId ? teamMap.get(msg.senderId) : undefined;
   const gone = msg.deletedAt !== null;
 
   useEffect(() => {
-    if (!picker && !menu) return;
+    if (!picker && !menu && !full) return;
     const off = (e: MouseEvent) => {
       if (barRef.current && !barRef.current.contains(e.target as Node)) {
         setPicker(false);
         setMenu(false);
+        setFull(false);
       }
     };
     document.addEventListener("mousedown", off);
     return () => document.removeEventListener("mousedown", off);
-  }, [picker, menu]);
+  }, [picker, menu, full]);
 
   if (msg.kind === "system") {
     return (
@@ -67,7 +71,8 @@ export default function MessageItem(p: Props) {
     );
   }
 
-  const canEdit = own && msg.kind === "text" && !gone && !msg.status;
+  const gif = msg.kind === "text" && !gone ? parseGif(msg.body) : null;
+  const canEdit = own && msg.kind === "text" && !gone && !msg.status && !gif;
   const canDelete = (own || isAdmin) && !gone && !msg.status;
 
   return (
@@ -99,6 +104,13 @@ export default function MessageItem(p: Props) {
                         </div>
                       );
                     }
+                    if (a.mime.startsWith("audio/")) {
+                      return (
+                        <div key={a.id} className={c.audioBox}>
+                          <audio controls preload="metadata" src={src} />
+                        </div>
+                      );
+                    }
                     return isImage(a.mime) ? (
                       <button key={a.id} type="button" className={c.imageThumb} onClick={() => p.onImage(src, a.name)}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -117,7 +129,11 @@ export default function MessageItem(p: Props) {
                   })}
                 </div>
               )}
-              {msg.kind === "text" && msg.body && (
+              {gif && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img className={c.gifImage} src={gif} alt="GIF" loading="lazy" />
+              )}
+              {msg.kind === "text" && msg.body && !gif && (
                 <p className={c.text}>
                   <RichText text={msg.body} names={p.names} meName={me.name} />
                 </p>
@@ -185,11 +201,19 @@ export default function MessageItem(p: Props) {
                     {e}
                   </button>
                 ))}
+                <button type="button" className={c.morePick} onClick={() => { setPicker(false); setFull(true); }} aria-label="Alle Emojis" title="Alle Emojis">
+                  +
+                </button>
+              </div>
+            )}
+            {full && (
+              <div className={c.reactPicker}>
+                <EmojiPicker autoFocus onPick={(e) => { p.onReact(msg, e); setFull(false); }} />
               </div>
             )}
             {menu && (
               <ul className={c.menu} role="menu">
-                {msg.kind === "text" && msg.body && (
+                {msg.kind === "text" && msg.body && !gif && (
                   <li>
                     <button type="button" role="menuitem" onClick={() => { p.onCopy(msg.body); setMenu(false); }}>
                       <CommIcon name="copy" /> Kopieren
