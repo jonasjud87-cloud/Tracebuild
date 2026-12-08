@@ -173,7 +173,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
 
           <button type="button" className={styles.ask} onClick={() => setPalette(true)} onMouseEnter={showTip("Suchen oder fragen (Strg+K)")} onMouseLeave={hideTip} aria-label="Suchen oder fragen">
             <span className={styles.orb}>
-              <PortalIcon name="sparkle" className={styles.orbIcon} />
+              <Image src="/landing/logo-tb.svg" alt="" width={24} height={37} className={styles.orbIcon} />
             </span>
             <span className={styles.askText}>Suchen …</span>
             <kbd className={styles.askKbd}>Ctrl K</kbd>

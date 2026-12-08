@@ -53,12 +53,13 @@ export const TASKS: Task[] = [
   { id: "t7", title: "Datenschutz-Check", prio: "Niedrig" },
 ];
 
-export type CalEvent = { id: string; day: string; date: number; title: string; time: string; tone: "sand" | "bronze" | "white" };
+export type CalTone = "blue" | "cyan" | "green" | "yellow" | "orange" | "red" | "pink" | "violet";
+export type CalEvent = { id: string; day: string; date: number; title: string; time: string; tone: CalTone };
 
 export const EVENTS: CalEvent[] = [
-  { id: "e1", day: "Di", date: 9, title: "Team-Meeting", time: "15:00 – 16:00", tone: "sand" },
-  { id: "e2", day: "Mi", date: 10, title: "Investor Call", time: "10:00 – 10:45", tone: "bronze" },
-  { id: "e3", day: "Do", date: 11, title: "Produkt-Review", time: "14:00 – 15:30", tone: "white" },
+  { id: "e1", day: "Di", date: 9, title: "Team-Meeting", time: "15:00 – 16:00", tone: "blue" },
+  { id: "e2", day: "Mi", date: 10, title: "Investor Call", time: "10:00 – 10:45", tone: "violet" },
+  { id: "e3", day: "Do", date: 11, title: "Produkt-Review", time: "14:00 – 15:30", tone: "green" },
 ];
 
 export type Tool = { label: string; href: string; icon: PortalIconName };

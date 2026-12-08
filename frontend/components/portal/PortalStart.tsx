@@ -141,7 +141,7 @@ function HeroStage() {
               <span className={styles.corePulse} style={{ animationDelay: "-1.6s" }} />
               <span className={styles.coreOrbit} />
               <span className={styles.coreOrb}>
-                <PortalIcon name="sparkle" className={styles.coreIcon} />
+                <Image src="/landing/logo-tb.svg" alt="" width={24} height={37} className={styles.coreIcon} />
               </span>
             </motion.div>
           </div>

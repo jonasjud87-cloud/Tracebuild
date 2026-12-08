@@ -201,9 +201,8 @@
 .orbIcon {
   position: relative;
   z-index: 1;
-  width: 18px;
+  width: auto;
   height: 18px;
-  color: var(--sand);
 }
 
 @keyframes spin {
@@ -1117,9 +1116,8 @@
 }
 
 .coreIcon {
-  width: 46%;
-  height: 46%;
-  color: #f6f3ee;
+  width: auto;
+  height: 44%;
   filter: drop-shadow(0 0 8px rgba(246, 243, 238, 0.7));
   animation: coreTwinkle 3.6s ease-in-out infinite;
 }
@@ -1145,10 +1143,10 @@
 @keyframes coreTwinkle {
   0%,
   100% {
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
   50% {
-    transform: scale(1.14) rotate(12deg);
+    transform: scale(1.08);
   }
 }
 
@@ -1618,15 +1616,39 @@
   width: 4px;
   height: 42px;
   border-radius: 999px;
-  background: var(--sand);
+  background: #5b9cf0;
 }
 
-.eventBar[data-tone="bronze"] {
-  background: var(--sand-deep);
+.eventBar[data-tone="blue"] {
+  background: #5b9cf0;
 }
 
-.eventBar[data-tone="white"] {
-  background: rgba(255, 255, 255, 0.75);
+.eventBar[data-tone="cyan"] {
+  background: #38bdd8;
+}
+
+.eventBar[data-tone="green"] {
+  background: #34c77b;
+}
+
+.eventBar[data-tone="yellow"] {
+  background: #e3c248;
+}
+
+.eventBar[data-tone="orange"] {
+  background: #f09a45;
+}
+
+.eventBar[data-tone="red"] {
+  background: #ef5a6a;
+}
+
+.eventBar[data-tone="pink"] {
+  background: #e879b9;
+}
+
+.eventBar[data-tone="violet"] {
+  background: #9b7bf0;
 }
 
 .eventText {
