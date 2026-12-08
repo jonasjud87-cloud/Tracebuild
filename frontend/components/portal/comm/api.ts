@@ -1,6 +1,6 @@
 import { fetchJson } from "@/lib/fetch-json";
 import { createClient } from "@/lib/supabase/client";
-import type { CommAttachmentInput, CommBootstrap, CommConversation, CommMessage, CommSearchHit, CommSendInput } from "@/lib/comm/types";
+import type { CommAttachmentInput, CommMember, CommBootstrap, CommConversation, CommMessage, CommSearchHit, CommSendInput } from "@/lib/comm/types";
 
 const BASE = "/api/portal/comm";
 
@@ -30,6 +30,11 @@ export const commApi = {
   vote: (pollId: string, optionIds: string[]) => call<{ ok: true }>(`/polls/${pollId}/vote`, "POST", { optionIds }),
   closePoll: (pollId: string) => call<{ ok: true }>(`/polls/${pollId}/close`, "POST", {}),
   search: (q: string) => call<CommSearchHit[]>(`/search?q=${encodeURIComponent(q)}`, "GET", undefined, "Suche fehlgeschlagen."),
+  profile: (body: { userId?: string; position?: string; bio?: string; availability?: string }) => call<CommMember | null>("/profile", "PATCH", body, "Profil konnte nicht gespeichert werden."),
+  pin: (id: string, value: boolean) => call<{ pinned: boolean }>(`/messages/${id}/pin`, "POST", { value }),
+  star: (id: string, value: boolean) => call<{ starred: boolean }>(`/messages/${id}/star`, "POST", { value }),
+  starred: () => call<CommMessage[]>("/starred", "GET", undefined, "Gespeicherte Nachrichten konnten nicht geladen werden."),
+  pins: (id: string) => call<CommMessage[]>(`/conversations/${id}/pins`, "GET"),
   unread: () => call<{ total: number }>("/unread", "GET"),
 };
 

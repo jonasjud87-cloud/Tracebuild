@@ -7,19 +7,42 @@ import Avatar from "./Avatar";
 import CommIcon from "./CommIcons";
 import { fmtListTime } from "./format";
 import { conversationTitle, peerOf } from "./names";
+import { PRESENCE_LABEL, presenceOf } from "./presence";
+import type { CommUi } from "./commands";
+import { notificationsSupported, readPrefs, writePrefs } from "./notify-prefs";
 import type { Comm } from "./useComm";
 import c from "./comm.module.css";
 
 type Filter = "all" | "unread" | "groups";
 
-type Props = { comm: Comm; onOpen: (id: string) => void; onNew: () => void };
+type Props = { comm: Comm; ui: CommUi; searchSeed: { q: string; n: number } | null; onOpen: (id: string) => void; onNew: () => void };
 
-export default function ConversationList({ comm, onOpen, onNew }: Props) {
+export default function ConversationList({ comm, ui, searchSeed, onOpen, onNew }: Props) {
   const me = comm.me!;
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [hits, setHits] = useState<CommSearchHit[]>([]);
   const [searching, setSearching] = useState(false);
+
+  useEffect(() => {
+    if (searchSeed) setQuery(searchSeed.q);
+  }, [searchSeed]);
+
+  const [perm, setPerm] = useState<"default" | "granted" | "denied" | "off">("off");
+
+  useEffect(() => {
+    if (!notificationsSupported()) return;
+    setPerm(readPrefs().dismissed && Notification.permission === "default" ? "off" : Notification.permission);
+  }, []);
+
+  const enableNotifications = async () => {
+    const res = await Notification.requestPermission();
+    setPerm(res);
+    if (res === "granted") {
+      writePrefs({ notify: true });
+      comm.flash("Benachrichtigungen aktiviert.");
+    }
+  };
 
   const q = query.trim().toLowerCase();
 
@@ -56,10 +79,18 @@ export default function ConversationList({ comm, onOpen, onNew }: Props) {
     <aside className={c.list}>
       <div className={c.listHead}>
         <h1>Chats</h1>
-        <button type="button" className={c.newBtn} onClick={onNew} aria-label="Neuer Chat" title="Neuer Chat">
-          <CommIcon name="plus" />
-          <span>Neu</span>
-        </button>
+        <div className={c.headActions}>
+          <button type="button" className={c.iconBtn} onClick={ui.openSaved} aria-label="Gespeicherte Nachrichten" title="Gespeichert">
+            <CommIcon name="star" />
+          </button>
+          <button type="button" className={c.iconBtn} onClick={ui.openHelp} aria-label="Befehle" title="Befehle">
+            <CommIcon name="slash" />
+          </button>
+          <button type="button" className={c.newBtn} onClick={onNew} aria-label="Neuer Chat" title="Neuer Chat">
+            <CommIcon name="plus" />
+            <span>Neu</span>
+          </button>
+        </div>
       </div>
       <label className={c.searchBox}>
         <CommIcon name="search" />
@@ -70,6 +101,28 @@ export default function ConversationList({ comm, onOpen, onNew }: Props) {
           </button>
         )}
       </label>
+      {(perm === "default" || perm === "denied") && (
+        <div className={c.notifyBanner}>
+          <CommIcon name="bell" />
+          <span>
+            {perm === "denied" ? "Benachrichtigungen sind im Browser blockiert. Erlaube sie in den Website-Einstellungen." : "Bei neuen Nachrichten benachrichtigen, auch wenn der Hub im Hintergrund ist."}
+          </span>
+          {perm === "default" ? (
+            <>
+              <button type="button" className={c.notifyOn} onClick={() => void enableNotifications()}>
+                Aktivieren
+              </button>
+              <button type="button" className={c.iconBtn} aria-label="Ausblenden" onClick={() => { writePrefs({ dismissed: true }); setPerm("off"); }}>
+                <CommIcon name="x" />
+              </button>
+            </>
+          ) : (
+            <button type="button" className={c.iconBtn} aria-label="Ausblenden" onClick={() => setPerm("off")}>
+              <CommIcon name="x" />
+            </button>
+          )}
+        </div>
+      )}
       <div className={c.filters} role="tablist">
         {(
           [
@@ -98,7 +151,7 @@ export default function ConversationList({ comm, onOpen, onNew }: Props) {
         )}
         {items.map(({ conv, title, peer }) => (
           <button key={conv.id} type="button" className={c.item} data-active={comm.activeId === conv.id ? "true" : "false"} onClick={() => onOpen(conv.id)}>
-            <Avatar member={peer} label={title} group={conv.kind === "group"} size={46} online={peer ? comm.online.has(peer.id) : undefined} />
+            <Avatar member={peer} label={title} group={conv.kind === "group"} size={46} presence={peer ? presenceOf(peer, comm.online) : undefined} />
             <span className={c.itemBody}>
               <span className={c.itemTop}>
                 <span className={c.itemTitle}>{title}</span>
@@ -145,6 +198,16 @@ export default function ConversationList({ comm, onOpen, onNew }: Props) {
           </div>
         )}
       </div>
+      <button type="button" className={c.meRow} onClick={() => ui.openProfile(me.id)}>
+        <Avatar member={me} size={36} presence={presenceOf(me, comm.online)} />
+        <span className={c.meText}>
+          <strong>{me.name}</strong>
+          <small>
+            {me.position} · {PRESENCE_LABEL[presenceOf(me, comm.online)]}
+          </small>
+        </span>
+        <CommIcon name="edit" />
+      </button>
     </aside>
   );
 }

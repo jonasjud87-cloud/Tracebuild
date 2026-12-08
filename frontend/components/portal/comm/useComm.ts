@@ -42,6 +42,7 @@ export function useComm() {
   const [typing, setTyping] = useState<Record<string, Record<string, number>>>({});
   const [online, setOnline] = useState<Set<string>>(new Set());
   const [toast, setToast] = useState("");
+  const [pins, setPins] = useState<Record<string, LocalMessage[]>>({});
 
   const meRef = useRef<CommMember | null>(null);
   const activeRef = useRef<string | null>(null);
@@ -72,6 +73,13 @@ export function useComm() {
   }, []);
 
   const upsertMessage = useCallback((msg: LocalMessage) => {
+    setPins((prev) => {
+      const cur = prev[msg.conversationId];
+      if (!cur) return prev;
+      const without = cur.filter((m) => m.id !== msg.id);
+      const next = msg.pinnedAt && !msg.deletedAt ? [...without, msg].sort((a, b) => Date.parse(a.pinnedAt ?? "") - Date.parse(b.pinnedAt ?? "")) : without;
+      return { ...prev, [msg.conversationId]: next };
+    });
     setThreads((prev) => {
       const t = prev[msg.conversationId];
       if (!t || !t.loaded) return prev;
@@ -85,6 +93,17 @@ export function useComm() {
       const res = await commApi.conversations();
       if (res.ok) setConvs(res.data);
     }, 350);
+  }, []);
+
+  const teamTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const refreshTeam = useCallback(() => {
+    if (teamTimer.current) clearTimeout(teamTimer.current);
+    teamTimer.current = setTimeout(async () => {
+      const res = await commApi.bootstrap();
+      if (!res.ok) return;
+      setTeam(res.data.team);
+      setMe(res.data.me);
+    }, 400);
   }, []);
 
   const fetchMessage = useCallback(
@@ -161,14 +180,20 @@ export function useComm() {
     [patchThread, flash],
   );
 
+  const loadPins = useCallback(async (id: string) => {
+    const res = await commApi.pins(id);
+    if (res.ok) setPins((prev) => ({ ...prev, [id]: res.data }));
+  }, []);
+
   const openConversation = useCallback(
     (id: string | null) => {
       setActiveId(id);
       if (!id) return;
       void loadThread(id);
+      void loadPins(id);
       markRead(id);
     },
-    [loadThread, markRead],
+    [loadThread, loadPins, markRead],
   );
 
   useEffect(() => {
@@ -230,6 +255,7 @@ export function useComm() {
         const row = p.new as { message_id?: string; conversation_id?: string };
         if (row.message_id && row.conversation_id && threadsRef.current[row.conversation_id]?.loaded) fetchMessage(row.message_id, 300);
       })
+      .on("postgres_changes", { event: "*", schema: "public", table: "comm_members" }, () => refreshTeam())
       .on("postgres_changes", { event: "*", schema: "public", table: "comm_participants" }, () => refreshConvs())
       .on("postgres_changes", { event: "*", schema: "public", table: "comm_conversations" }, () => refreshConvs())
       .subscribe();
@@ -285,7 +311,7 @@ export function useComm() {
       fetching.current.forEach((t) => clearTimeout(t));
       fetching.current.clear();
     };
-  }, [status, me, refreshConvs, fetchMessage, markRead]);
+  }, [status, me, refreshConvs, refreshTeam, fetchMessage, markRead]);
 
   const announceTyping = useCallback((conv: string) => {
     const ch = typingChannel.current;
@@ -313,6 +339,8 @@ export function useComm() {
         attachments: (opts.localFiles ?? []).map((a, i) => ({ id: `tmpf-${i}`, name: a.name, mime: a.mime, size: a.size })),
         reactions: [],
         poll: null,
+        pinnedAt: null,
+        starred: false,
         status: "sending",
       };
       const attempt = async (tempId: string) => {
@@ -479,6 +507,59 @@ export function useComm() {
     [flash, refreshConvs, patchThread],
   );
 
+  const saveProfile = useCallback(
+    async (body: { userId?: string; position?: string; bio?: string; availability?: string }) => {
+      const res = await commApi.profile(body);
+      if (!res.ok) {
+        flash(res.error);
+        return false;
+      }
+      refreshTeam();
+      if (res.data) {
+        const m = res.data;
+        setTeam((prev) => prev.map((x) => (x.id === m.id ? m : x)));
+        setMe((prev) => (prev && prev.id === m.id ? m : prev));
+      }
+      return true;
+    },
+    [flash, refreshTeam],
+  );
+
+  const pinMessage = useCallback(
+    async (msg: LocalMessage, value: boolean) => {
+      const res = await commApi.pin(msg.id, value);
+      if (!res.ok) {
+        flash(res.error);
+        return;
+      }
+      upsertMessage({ ...msg, pinnedAt: value ? new Date().toISOString() : null });
+      flash(value ? "Nachricht angeheftet." : "Nachricht gelöst.");
+    },
+    [upsertMessage, flash],
+  );
+
+  const starMessage = useCallback(
+    async (msg: LocalMessage, value: boolean) => {
+      upsertMessage({ ...msg, starred: value });
+      const res = await commApi.star(msg.id, value);
+      if (!res.ok) {
+        upsertMessage({ ...msg, starred: !value });
+        flash(res.error);
+        return;
+      }
+      flash(value ? "Gespeichert." : "Aus Gespeichert entfernt.");
+    },
+    [upsertMessage, flash],
+  );
+
+  const markAllRead = useCallback(async () => {
+    const unread = convs.filter((c) => c.unread > 0);
+    await Promise.all(unread.map((c) => commApi.patchConversation(c.id, { action: "read" })));
+    setConvs((prev) => prev.map((c) => ({ ...c, unread: 0 })));
+    window.dispatchEvent(new Event(COMM_READ_EVENT));
+    flash(unread.length > 0 ? "Alle Chats als gelesen markiert." : "Alles bereits gelesen.");
+  }, [convs, flash]);
+
   const teamMap = useMemo(() => new Map(team.map((m) => [m.id, m])), [team]);
 
   return {
@@ -493,6 +574,11 @@ export function useComm() {
     typing,
     online,
     toast,
+    pins,
+    saveProfile,
+    pinMessage,
+    starMessage,
+    markAllRead,
     openConversation,
     loadOlder,
     send,

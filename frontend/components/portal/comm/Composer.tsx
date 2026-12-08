@@ -1,7 +1,8 @@
 "use client";
 
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { COMM_MAX_BODY, COMM_MAX_FILE_BYTES, type CommAttachmentInput, type CommMember, type CommSendInput } from "@/lib/comm/types";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { COMM_MAX_BODY, COMM_MAX_FILE_BYTES, type CommAttachmentInput, type CommConversation, type CommMember, type CommSendInput } from "@/lib/comm/types";
+import { COMM_INSERT_EVENT, availableCommands, findCommand, type CommandResult } from "./commands";
 import CommIcon from "./CommIcons";
 import { fmtSize } from "./format";
 import type { LocalMessage } from "./useComm";
@@ -14,9 +15,13 @@ type Pending = { id: string; name: string; size: number; status: "uploading" | "
 export type ComposerHandle = { addFiles: (files: File[]) => void; focus: () => void };
 
 type Props = {
-  convId: string;
+  conv: CommConversation;
+  meId: string;
   draft: string;
+  team: CommMember[];
   teamMap: Map<string, CommMember>;
+  onCommand: (text: string) => CommandResult;
+  onHelp: () => void;
   replyTo: LocalMessage | null;
   editing: LocalMessage | null;
   onDraft: (text: string) => void;
@@ -36,6 +41,9 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
   const area = useRef<HTMLTextAreaElement>(null);
   const picker = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const [caret, setCaret] = useState(0);
+  const [sel, setSel] = useState(0);
+  const [dismissed, setDismissed] = useState("");
 
   useEffect(() => {
     if (p.editing) {
@@ -84,6 +92,67 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
 
   useImperativeHandle(ref, () => ({ addFiles, focus: () => area.current?.focus() }), [addFiles]);
 
+  const suggestions = useMemo(() => {
+    if (p.editing) return [];
+    const before = text.slice(0, caret);
+    const cm = /^\/([^\s/]*)$/.exec(before);
+    if (cm) {
+      const q = cm[1].toLowerCase();
+      return availableCommands(p.conv)
+        .filter((x) => x.name.startsWith(q) || x.aliases?.some((a) => a.startsWith(q)))
+        .map((x) => ({ key: `c-${x.name}`, label: `/${x.name}`, sub: x.description, hint: x.args ?? "", insert: `/${x.name} `, from: 0, to: caret, mention: false }));
+    }
+    const mm = /(?:^|\s)@([^\s@]*)$/.exec(before);
+    if (mm) {
+      const q = mm[1].toLowerCase();
+      const ids = new Set(p.conv.participants.map((x) => x.id));
+      return p.team
+        .filter((m) => m.id !== p.meId && ids.has(m.id) && m.name.toLowerCase().includes(q))
+        .slice(0, 6)
+        .map((m) => ({ key: `m-${m.id}`, label: `@${m.name}`, sub: m.position, hint: "", insert: `@${m.name} `, from: caret - mm[1].length - 1, to: caret, mention: true }));
+    }
+    return [];
+  }, [text, caret, p.editing, p.conv, p.team, p.meId]);
+
+  const suggestOpen = suggestions.length > 0 && dismissed !== text;
+
+  const accept = (i: number) => {
+    const s = suggestions[i];
+    if (!s) return;
+    const next = text.slice(0, s.from) + s.insert + text.slice(s.to);
+    setText(next);
+    p.onDraft(next);
+    setSel(0);
+    const pos = s.from + s.insert.length;
+    requestAnimationFrame(() => {
+      area.current?.focus();
+      area.current?.setSelectionRange(pos, pos);
+      setCaret(pos);
+    });
+  };
+
+  useEffect(() => {
+    const on = (e: Event) => {
+      const t = (e as CustomEvent<string>).detail;
+      if (typeof t !== "string") return;
+      setText(t);
+      p.onDraft(t);
+      requestAnimationFrame(() => {
+        area.current?.focus();
+        area.current?.setSelectionRange(t.length, t.length);
+        setCaret(t.length);
+      });
+    };
+    window.addEventListener(COMM_INSERT_EVENT, on);
+    return () => window.removeEventListener(COMM_INSERT_EVENT, on);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const hintCmd = useMemo(() => {
+    const m = /^\/([^\s/]+)\s/.exec(text);
+    return m && !suggestOpen ? findCommand(m[1]) : undefined;
+  }, [text, suggestOpen]);
+
   const uploading = files.some((f) => f.status === "uploading");
   const ready = files.filter((f) => f.status === "done" && f.result).map((f) => f.result!);
   const canSend = !uploading && (p.editing ? text.trim().length > 0 : text.trim().length > 0 || ready.length > 0);
@@ -98,7 +167,24 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
       }
       return;
     }
-    p.onSend({ body: text.trim(), replyTo: p.replyTo?.id ?? null, attachments: ready }, ready);
+    const raw = text.trim();
+    if (raw.startsWith("/") && !raw.startsWith("//") && ready.length === 0) {
+      const res = p.onCommand(raw);
+      if (res === "keep") return;
+      if (res === "clear") {
+        setText("");
+        p.onDraft("");
+        setCaret(0);
+        return;
+      }
+      setText(res.text);
+      p.onDraft(res.text);
+      setCaret(res.text.length);
+      requestAnimationFrame(() => area.current?.focus());
+      return;
+    }
+    const outgoing = raw.startsWith("//") ? raw.slice(1) : raw;
+    p.onSend({ body: outgoing, replyTo: p.replyTo?.id ?? null, attachments: ready }, ready);
     setText("");
     p.onDraft("");
     setFiles([]);
@@ -146,6 +232,25 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
           ))}
         </div>
       )}
+      {suggestOpen && (
+        <ul className={c.suggest} role="listbox">
+          {suggestions.map((x, i) => (
+            <li key={x.key}>
+              <button type="button" role="option" aria-selected={i === sel} data-active={i === sel ? "true" : "false"} onMouseEnter={() => setSel(i)} onMouseDown={(e) => { e.preventDefault(); accept(i); }}>
+                <strong>{x.label}</strong>
+                {x.hint && <small>{x.hint}</small>}
+                <span>{x.sub}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {hintCmd && (
+        <div className={c.cmdHint}>
+          <strong>/{hintCmd.name}</strong> {hintCmd.args && <em>{hintCmd.args}</em>}
+          <span>{hintCmd.description}</span>
+        </div>
+      )}
       <div className={c.composerRow}>
         {!p.editing && (
           <>
@@ -165,6 +270,9 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
             <button type="button" className={c.iconBtn} onClick={p.onPoll} aria-label="Abstimmung erstellen" title="Abstimmung erstellen">
               <CommIcon name="poll" />
             </button>
+            <button type="button" className={c.iconBtn} onClick={p.onHelp} aria-label="Befehle anzeigen" title="Befehle (/)">
+              <CommIcon name="slash" />
+            </button>
           </>
         )}
         <div className={c.inputWrap}>
@@ -173,13 +281,38 @@ const Composer = forwardRef<ComposerHandle, Props>(function Composer(p, ref) {
             rows={1}
             value={text}
             maxLength={COMM_MAX_BODY}
-            placeholder={p.editing ? "Nachricht bearbeiten …" : "Nachricht schreiben …"}
+            placeholder={p.editing ? "Nachricht bearbeiten …" : "Nachricht schreiben … (/ für Befehle, @ für Erwähnung)"}
             onChange={(e) => {
               setText(e.target.value);
+              setCaret(e.target.selectionStart ?? e.target.value.length);
+              setSel(0);
               p.onDraft(e.target.value);
               if (e.target.value) p.onTyping();
             }}
+            onSelect={(e) => setCaret(e.currentTarget.selectionStart ?? 0)}
             onKeyDown={(e) => {
+              if (suggestOpen) {
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  setSel((v) => (v + 1) % suggestions.length);
+                  return;
+                }
+                if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setSel((v) => (v - 1 + suggestions.length) % suggestions.length);
+                  return;
+                }
+                if (e.key === "Tab" || (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing)) {
+                  e.preventDefault();
+                  accept(Math.min(sel, suggestions.length - 1));
+                  return;
+                }
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  setDismissed(text);
+                  return;
+                }
+              }
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 void submit();

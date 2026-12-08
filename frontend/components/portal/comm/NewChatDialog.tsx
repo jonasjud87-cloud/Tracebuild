@@ -3,17 +3,18 @@
 import { useMemo, useState } from "react";
 import Avatar from "./Avatar";
 import CommIcon from "./CommIcons";
+import { presenceOf } from "./presence";
 import type { Comm } from "./useComm";
 import c from "./comm.module.css";
 
-type Props = { comm: Comm; onClose: () => void };
+type Props = { comm: Comm; initialTab?: "dm" | "group"; initialTitle?: string; onClose: () => void };
 
-export default function NewChatDialog({ comm, onClose }: Props) {
+export default function NewChatDialog({ comm, initialTab = "dm", initialTitle = "", onClose }: Props) {
   const me = comm.me!;
-  const [tab, setTab] = useState<"dm" | "group">("dm");
+  const [tab, setTab] = useState<"dm" | "group">(initialTab);
   const [q, setQ] = useState("");
   const [picked, setPicked] = useState<Set<string>>(new Set());
-  const [title, setTitle] = useState("");
+  const [title, setTitle] = useState(initialTitle);
   const [description, setDescription] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -85,10 +86,10 @@ export default function NewChatDialog({ comm, onClose }: Props) {
           {people.map((m) => (
             <li key={m.id}>
               <button type="button" className={c.person} disabled={busy} data-picked={picked.has(m.id) ? "true" : "false"} onClick={() => (tab === "dm" ? void startDm(m.id) : toggle(m.id))}>
-                <Avatar member={m} size={38} online={comm.online.has(m.id)} />
+                <Avatar member={m} size={38} presence={presenceOf(m, comm.online)} />
                 <span className={c.personText}>
                   <span>{m.name}</span>
-                  <small>{m.email}</small>
+                  <small>{m.position} · {m.email}</small>
                 </span>
                 {tab === "group" && <span className={c.checkbox}>{picked.has(m.id) && <CommIcon name="check" />}</span>}
               </button>

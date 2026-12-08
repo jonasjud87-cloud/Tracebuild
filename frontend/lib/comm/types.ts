@@ -4,7 +4,14 @@ export type CommMember = {
   email: string;
   color: string;
   initials: string;
+  position: string;
+  bio: string;
+  availability: CommAvailability;
+  isAdmin: boolean;
+  lastSeenAt: string | null;
 };
+
+export type CommAvailability = "available" | "busy" | "away";
 
 export type CommParticipant = { id: string; role: "admin" | "member" };
 
@@ -58,6 +65,8 @@ export type CommMessage = {
   editedAt: string | null;
   deletedAt: string | null;
   createdAt: string;
+  pinnedAt: string | null;
+  starred: boolean;
   attachments: CommAttachment[];
   reactions: CommReaction[];
   poll: CommPoll | null;

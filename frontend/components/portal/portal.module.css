@@ -1912,3 +1912,24 @@
     transition: none;
   }
 }
+
+.shell[data-light="true"] {
+  --bg: #f1ede6;
+}
+.shell[data-light="true"] .roundBtn {
+  background: #ffffff;
+  color: #1d1c1b;
+  border-color: rgba(29, 28, 27, 0.1);
+}
+.shell[data-light="true"] .roundBtn:hover {
+  background: #ffffff;
+  border-color: rgba(29, 28, 27, 0.32);
+}
+.shell[data-light="true"] .bellDot {
+  box-shadow: 0 0 0 2px #ffffff;
+}
+.shell[data-light="true"] .dateChip {
+  background: #ffffff;
+  color: #1d1c1b;
+  border-color: rgba(29, 28, 27, 0.1);
+}
