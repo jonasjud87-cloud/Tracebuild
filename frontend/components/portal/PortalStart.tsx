@@ -6,27 +6,29 @@ import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import CountUp from "./CountUp";
 import PortalIcon from "./PortalIcon";
-import { EVENTS, HUB_IMAGE, HUB_MODULES, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
+import { EVENTS, HUB_MODULES, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
 import styles from "./portal.module.css";
 
-const HERO_IMAGE = "/landing/company/hub-building.jpg";
-const IMAGE_Y = 0.45;
+const HERO_IMAGE = "/landing/company/hub-bg.png";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } } };
 const rise: Variants = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } };
 const pop: Variants = { hidden: { opacity: 0, scale: 0.9, y: 12 }, show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 240, damping: 24 } } };
 
-type Placed = { m: HubModule; cx: number; cy: number; sx: number; sy: number; dot: { x: number; y: number }; path: string };
-type Stage = { w: number; h: number; compact: boolean; cardW: number; cardH: number; items: Placed[] };
+type Placed = { m: HubModule; cx: number; cy: number; sx: number; sy: number; path: string };
+type Stage = { w: number; h: number; compact: boolean; cardW: number; cardH: number; core: { x: number; y: number; r: number }; items: Placed[] };
 
 function layoutStage(w: number, h: number): Stage {
-  const s = Math.max(w / HUB_IMAGE.width, h / HUB_IMAGE.height);
-  const ox = (w - HUB_IMAGE.width * s) / 2;
-  const oy = (h - HUB_IMAGE.height * s) * IMAGE_Y;
-  const at = (x: number, y: number) => ({ x: ox + x * s, y: oy + y * s });
-
   const compact = h < 470;
+  const core = { x: w / 2, y: h * 0.56, r: compact ? 38 : 52 };
+  const edge = (fx: number, fy: number) => {
+    const dx = fx - core.x;
+    const dy = fy - core.y;
+    const d = Math.hypot(dx, dy) || 1;
+    return { x: core.x + (dx / d) * (core.r + 6), y: core.y + (dy / d) * (core.r + 6) };
+  };
+
   const cardH = compact ? 54 : 76;
   const cardW = compact ? 214 : 250;
   const margin = 16;
@@ -40,7 +42,6 @@ function layoutStage(w: number, h: number): Stage {
   const rightY = spread(84, 3);
 
   const items = HUB_MODULES.map((m): Placed => {
-    const dot = at(m.room.x, m.room.y);
     let cx: number;
     let cy: number;
     let sx: number;
@@ -51,23 +52,26 @@ function layoutStage(w: number, h: number): Stage {
       cy = leftY(m.order);
       sx = margin + cardW;
       sy = cy;
+      const dot = edge(sx, sy);
       path = `M ${sx} ${sy} Q ${(sx + dot.x) / 2} ${sy} ${dot.x} ${dot.y}`;
     } else if (m.side === "right") {
       cx = w - margin - cardW / 2;
       cy = rightY(m.order);
       sx = w - margin - cardW;
       sy = cy;
+      const dot = edge(sx, sy);
       path = `M ${sx} ${sy} Q ${(sx + dot.x) / 2} ${sy} ${dot.x} ${dot.y}`;
     } else {
-      cx = Math.min(Math.max(dot.x, cardW / 2 + margin), w - cardW / 2 - margin);
+      cx = core.x;
       cy = 14 + cardH / 2;
       sx = cx;
       sy = cy + cardH / 2;
+      const dot = edge(sx, sy);
       path = `M ${sx} ${sy} Q ${sx} ${(sy + dot.y) / 2} ${dot.x} ${dot.y}`;
     }
-    return { m, cx, cy, sx, sy, dot, path };
+    return { m, cx, cy, sx, sy, path };
   });
-  return { w, h, compact, cardW, cardH, items };
+  return { w, h, compact, cardW, cardH, core, items };
 }
 
 function useStage(ref: React.RefObject<HTMLDivElement>) {
@@ -127,13 +131,25 @@ function HeroStage() {
                   transition={{ duration: 1, delay: 0.5 + i * 0.08, ease: EASE }}
                 />
                 <motion.path d={it.path} className={styles.flow} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.3 + i * 0.08 }} />
-                <motion.g initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.9 + i * 0.08 }} style={{ transformOrigin: `${it.dot.x}px ${it.dot.y}px` }}>
-                  <circle cx={it.dot.x} cy={it.dot.y} r="4.5" className={styles.dot} />
-                  <circle cx={it.dot.x} cy={it.dot.y} r="4.5" className={styles.dotRing} style={{ animationDelay: `${i * -0.5}s` }} />
-                </motion.g>
               </g>
             ))}
           </svg>
+          <motion.div
+            className={styles.core}
+            style={{ left: stage.core.x, top: stage.core.y, width: stage.core.r * 2, height: stage.core.r * 2 }}
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: "spring", stiffness: 160, damping: 20, delay: 0.2 }}
+            aria-hidden="true"
+          >
+            <span className={styles.coreHalo} />
+            <span className={styles.corePulse} />
+            <span className={styles.corePulse} style={{ animationDelay: "-1.6s" }} />
+            <span className={styles.coreOrbit} />
+            <span className={styles.coreOrb}>
+              <PortalIcon name="sparkle" className={styles.coreIcon} />
+            </span>
+          </motion.div>
           {stage.items.map((it, i) => {
             const pos: React.CSSProperties =
               it.m.side === "left"
@@ -216,16 +232,9 @@ export default function PortalStart() {
         </div>
 
         <motion.div className={styles.heroHead} variants={stagger} initial="hidden" animate="show">
-          <motion.div variants={rise} className={styles.eyebrowRow}>
-            <p className={styles.eyebrow}>Unternehmens-Hub</p>
-            <span className={styles.sample}>Beispieldaten</span>
-          </motion.div>
           <motion.h1 variants={rise} className={styles.heroTitle}>
             TRACEBUILD
           </motion.h1>
-          <motion.p variants={rise} className={styles.lead}>
-            Zentrale Steuerung für Unternehmen und Produkte.
-          </motion.p>
         </motion.div>
 
         <HeroStage />
