@@ -9,7 +9,7 @@ import PortalIcon from "./PortalIcon";
 import { EVENTS, HUB_MODULES, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
 import styles from "./portal.module.css";
 
-const HERO_IMAGE = "/landing/company/hub-bg.png";
+const HERO_IMAGE = "/landing/company/hub-bg-warm.png";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } } };

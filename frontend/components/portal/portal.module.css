@@ -984,7 +984,6 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(14, 22, 40, 0.35) 0%, rgba(14, 22, 40, 0) 45%),
     linear-gradient(180deg, rgba(28, 27, 27, 0.2) 0%, rgba(28, 27, 27, 0) 20%, rgba(28, 27, 27, 0) 70%, var(--cream) 100%);
 }
 
