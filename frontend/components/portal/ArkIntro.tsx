@@ -2,13 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { LOGO_H, LOGO_S, drawDisc, loadLogoPoints, type LogoPoint } from "./ark-logo";
 import { HUB_INTRO_KEY } from "./portal-data";
 import styles from "./portal.module.css";
 
-const S = 190;
-const STEP = 2;
-const MASK = "/landing/logo-mask.svg";
-const MASK_RATIO = 612 / 934;
 const T_BIG = 3.4;
 const T_FLY = 5.2;
 const T_VEIL_FROM = 3.3;
@@ -16,14 +13,11 @@ const T_VEIL_TO = 4.6;
 const T_DONE = 6.8;
 const T_SKIP = 4.7;
 
-type Particle = {
-  lx: number;
-  ly: number;
+type Particle = LogoPoint & {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  ph: number;
   dl: number;
   sp: number;
   st: number;
@@ -32,38 +26,39 @@ type Particle = {
 
 export default function ArkIntro() {
   const [host, setHost] = useState<HTMLElement | null>(null);
+  const [play, setPlay] = useState(false);
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    setHost(document.body);
-  }, []);
-
-  useEffect(() => {
-    const cv = ref.current;
-    if (!host || !cv) return;
-    const ctx = cv.getContext("2d");
-    if (!ctx) return;
-
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let seen = false;
     try {
       seen = window.sessionStorage.getItem(HUB_INTRO_KEY) === "1";
     } catch {}
-    const intro = !still && !seen;
-    const tStart = intro ? 0 : T_FLY;
+    if (!still && !seen) {
+      document.documentElement.dataset.hubIntro = "play";
+      setHost(document.body);
+      setPlay(true);
+    }
+    return () => {
+      delete document.documentElement.dataset.hubIntro;
+    };
+  }, []);
 
-    cv.style.zIndex = intro ? "300" : "39";
-    cv.style.pointerEvents = intro ? "auto" : "none";
+  useEffect(() => {
+    const cv = ref.current;
+    if (!play || !host || !cv) return;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
 
     let W = 0;
     let H = 0;
     let dpr = 1;
     let raf = 0;
     let t0 = performance.now();
-    let active = intro;
     let ready = false;
+    let alive = true;
     const parts: Particle[] = [];
-    const mouse = { x: -999, y: -999 };
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -75,86 +70,57 @@ export default function ArkIntro() {
     resize();
 
     const finish = () => {
-      active = false;
-      cv.style.zIndex = "39";
-      cv.style.pointerEvents = "none";
+      alive = false;
+      cancelAnimationFrame(raf);
       try {
         window.sessionStorage.setItem(HUB_INTRO_KEY, "1");
       } catch {}
+      delete document.documentElement.dataset.hubIntro;
+      setPlay(false);
     };
 
-    const img = new Image();
-    img.onload = () => {
-      const o = document.createElement("canvas");
-      o.width = S;
-      o.height = S;
-      const c = o.getContext("2d");
-      if (!c) return;
-      const ih = S * 0.95;
-      const iw = ih * MASK_RATIO;
-      c.drawImage(img, (S - iw) / 2, (S - ih) / 2, iw, ih);
-      const d = c.getImageData(0, 0, S, S).data;
-      for (let y = 0; y < S; y += STEP) {
-        for (let x = 0; x < S; x += STEP) {
-          if (d[(y * S + x) * 4 + 3] > 128) {
-            parts.push({
-              lx: x - S / 2,
-              ly: y - S / 2,
-              x: W / 2 + (Math.random() - 0.5) * W * 1.4,
-              y: H / 2 + (Math.random() - 0.5) * H * 1.4,
-              vx: 0,
-              vy: 0,
-              ph: Math.random() * 6.28,
-              dl: Math.random() * 0.8,
-              sp: 0,
-              st: 0,
-              z: 0,
-            });
-          }
-        }
-      }
-      const n = parts.length;
-      parts.forEach((q, i) => {
-        q.sp = Math.acos(1 - (2 * (i + 0.5)) / n);
-        q.st = i * 2.39996;
+    loadLogoPoints().then((pts) => {
+      if (!alive) return;
+      pts.forEach((p, i) => {
+        parts.push({
+          ...p,
+          x: W / 2 + (Math.random() - 0.5) * W * 1.4,
+          y: H / 2 + (Math.random() - 0.5) * H * 1.4,
+          vx: 0,
+          vy: 0,
+          dl: Math.random() * 0.8,
+          sp: Math.acos(1 - (2 * (i + 0.5)) / pts.length),
+          st: i * 2.39996,
+          z: 0,
+        });
       });
       t0 = performance.now();
       ready = true;
-    };
-    img.src = MASK;
+    });
 
-    const onMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-    const onLeave = () => {
-      mouse.x = -999;
-      mouse.y = -999;
-    };
     const onClick = () => {
-      if (!active) return;
-      const t = tStart + (performance.now() - t0) / 1000;
-      if (t < T_SKIP) t0 = performance.now() - (T_SKIP - tStart) * 1000;
+      const t = (performance.now() - t0) / 1000;
+      if (t < T_SKIP) t0 = performance.now() - T_SKIP * 1000;
     };
     window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", onMove);
-    document.addEventListener("mouseleave", onLeave);
     cv.addEventListener("click", onClick);
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-
       const cx = W / 2;
       const cy = H / 2;
-      const t = still ? 99 : tStart + Math.max(0, (now - t0) / 1000);
 
       if (!ready) {
-        if (intro) {
-          ctx.fillStyle = "#1d1a17";
-          ctx.fillRect(0, 0, W, H);
-        }
+        ctx.fillStyle = "#1d1a17";
+        ctx.fillRect(0, 0, W, H);
+        return;
+      }
+
+      const t = Math.max(0, (now - t0) / 1000);
+      if (t >= T_DONE) {
+        finish();
         return;
       }
 
@@ -163,27 +129,23 @@ export default function ArkIntro() {
       const core = rect && rect.width > 0 ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, r: rect.width / 2 } : null;
 
       const Rs = Math.min(W, H) * 0.2;
-      const scBig = Math.min(W, H) / S * 0.5;
-      const scSmall = core ? (core.r * 1.45) / (0.95 * S) : scBig;
-      const sph = intro && t < T_BIG;
+      const scBig = (Math.min(W, H) / LOGO_S) * 0.5;
+      const scSmall = core ? (core.r * 1.45) / (LOGO_H * LOGO_S) : scBig;
+      const sph = t < T_BIG;
       const settled = t >= T_FLY;
       const toCore = settled && core !== null;
-
-      if (active && t >= T_DONE) finish();
 
       let alpha = 1;
       if (settled && !core) {
         alpha = Math.max(0, 1 - (t - T_FLY) / 0.8);
         if (alpha <= 0) {
-          if (active) finish();
-          ctx.clearRect(0, 0, W, H);
-          cancelAnimationFrame(raf);
+          finish();
           return;
         }
       }
       ctx.globalAlpha = alpha;
 
-      const veil = intro ? (t < T_VEIL_FROM ? 1 : Math.max(0, 1 - (t - T_VEIL_FROM) / (T_VEIL_TO - T_VEIL_FROM))) : 0;
+      const veil = t < T_VEIL_FROM ? 1 : Math.max(0, 1 - (t - T_VEIL_FROM) / (T_VEIL_TO - T_VEIL_FROM));
       if (veil > 0) {
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.7);
         g.addColorStop(0, "rgba(29,26,23," + veil + ")");
@@ -205,7 +167,6 @@ export default function ArkIntro() {
       const sc = toCore ? scSmall : scBig;
       const ox = toCore && core ? core.x : cx;
       const oy = toCore && core ? core.y : cy;
-      const calm = t >= T_FLY + 0.8;
       const dotSize = t < T_FLY ? 2.6 : 2.6 + (1.7 - 2.6) * Math.min(1, (t - T_FLY) / 1.2);
 
       for (const q of parts) {
@@ -213,34 +174,19 @@ export default function ArkIntro() {
         let ty: number;
         if (sph) {
           const a = t * 0.9 + q.st;
-          const w = 1 + 0.06 * Math.sin(t * 3 + q.ph);
+          const w = 1 + 0.06 * Math.sin(t * 3 + q.sp);
           tx = cx + Math.sin(q.sp) * Math.cos(a) * Rs * w;
           ty = cy + Math.cos(q.sp) * Rs * w;
           q.z = Math.sin(q.sp) * Math.sin(a);
         } else {
-          tx = ox + q.lx * sc + Math.sin(t * 1.2 + q.ph) * 1.2;
-          ty = oy + q.ly * sc + Math.cos(t * 1.1 + q.ph) * 1.2;
+          tx = ox + q.lx * sc;
+          ty = oy + q.ly * sc;
           q.z = 0;
-        }
-        if (still) {
-          q.x = tx;
-          q.y = ty;
-          continue;
         }
         if (t > q.dl) {
           const k = sph ? 0.07 : 0.05;
           q.vx += (tx - q.x) * k;
           q.vy += (ty - q.y) * k;
-        }
-        if (calm) {
-          const mx = q.x - mouse.x;
-          const my = q.y - mouse.y;
-          const md = Math.hypot(mx, my);
-          if (md < 110 && md > 0) {
-            const f = ((110 - md) / 110) * 3.5;
-            q.vx += (mx / md) * f;
-            q.vy += (my / md) * f;
-          }
         }
         q.vx *= 0.84;
         q.vy *= 0.84;
@@ -249,38 +195,10 @@ export default function ArkIntro() {
       }
 
       if (toCore && core) {
-        const breathe = 0.5 + 0.5 * Math.sin(t * 1.4);
-        const appear = still ? 1 : Math.min(1, Math.max(0, (t - T_FLY) / 1.1));
-        const g = ctx.createRadialGradient(core.x, core.y, 0, core.x, core.y, core.r * 1.9);
-        g.addColorStop(0, "rgba(255,245,232," + (0.3 + 0.12 * breathe) * appear + ")");
-        g.addColorStop(1, "rgba(255,245,232,0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(core.x - core.r * 1.9, core.y - core.r * 1.9, core.r * 3.8, core.r * 3.8);
-
+        const appear = Math.min(1, Math.max(0, (t - T_FLY) / 1.1));
         ctx.save();
         ctx.globalAlpha = alpha * appear;
-        const disc = ctx.createRadialGradient(core.x - core.r * 0.3, core.y - core.r * 0.35, 0, core.x, core.y, core.r);
-        disc.addColorStop(0, "rgba(70,68,70,.82)");
-        disc.addColorStop(1, "rgba(24,23,23,.92)");
-        ctx.fillStyle = disc;
-        ctx.beginPath();
-        ctx.arc(core.x, core.y, core.r, 0, 6.28);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(246,243,238,.6)";
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(246,243,238,.3)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(core.x, core.y, core.r * 1.28, 0, 6.28);
-        ctx.stroke();
-        ctx.setLineDash([3, 8]);
-        ctx.lineDashOffset = -t * 12;
-        ctx.strokeStyle = "rgba(246,243,238,.55)";
-        ctx.beginPath();
-        ctx.arc(core.x, core.y, core.r * 1.12, 0, 6.28);
-        ctx.stroke();
-        ctx.setLineDash([]);
+        drawDisc(ctx, core.x, core.y, core.r, 0, 0);
         ctx.restore();
       }
 
@@ -299,35 +217,59 @@ export default function ArkIntro() {
       }
 
       if (veil > 0.02) {
+        const lx = cx;
+        const ly = H - 70;
+        const lr = 17;
+        const p = Math.min(1, Math.max(0, (t - 0.3) / 2.6));
+        const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const c = Math.min(1, Math.max(0, (t - 2.95) / 0.4));
+        ctx.save();
         ctx.globalAlpha = veil * alpha;
-        ctx.fillStyle = "#cdb9a2";
-        ctx.font = "12px ui-monospace, Menlo, monospace";
-        ctx.textAlign = "center";
-        ctx.fillText(Math.floor(t * 2) % 2 ? "ARK KI · INITIALISIERE" : "ARK KI · INITIALISIERE ▮", cx, H - 48);
-        ctx.globalAlpha = alpha;
-      }
-
-      if (toCore && core && !still) {
-        const r = ((t - T_FLY) * 0.4) % 1;
-        ctx.strokeStyle = "rgba(255,255,255," + 0.5 * (1 - r) + ")";
-        ctx.lineWidth = 1;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "rgba(205,185,162,.25)";
         ctx.beginPath();
-        ctx.arc(core.x, core.y, core.r + r * core.r * 0.9, 0, 6.28);
+        ctx.arc(lx, ly, lr, 0, 6.28);
         ctx.stroke();
+        ctx.strokeStyle = c > 0 ? "#ffffff" : "#cdb9a2";
+        ctx.beginPath();
+        ctx.arc(lx, ly, lr, -Math.PI / 2, -Math.PI / 2 + 6.2832 * Math.max(0.04, e));
+        ctx.stroke();
+        if (c > 0) {
+          const pts: [number, number][] = [
+            [-7, 0],
+            [-2, 5.5],
+            [8, -5.5],
+          ];
+          const l1 = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]);
+          const l2 = Math.hypot(pts[2][0] - pts[1][0], pts[2][1] - pts[1][1]);
+          let run = c * (l1 + l2);
+          ctx.beginPath();
+          ctx.moveTo(lx + pts[0][0], ly + pts[0][1]);
+          const d1 = Math.min(run, l1);
+          ctx.lineTo(lx + pts[0][0] + ((pts[1][0] - pts[0][0]) * d1) / l1, ly + pts[0][1] + ((pts[1][1] - pts[0][1]) * d1) / l1);
+          run -= d1;
+          if (run > 0) {
+            const d2 = Math.min(run, l2);
+            ctx.lineTo(lx + pts[1][0] + ((pts[2][0] - pts[1][0]) * d2) / l2, ly + pts[1][1] + ((pts[2][1] - pts[1][1]) * d2) / l2);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
       }
       ctx.globalAlpha = 1;
     };
     raf = requestAnimationFrame(frame);
 
     return () => {
+      alive = false;
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseleave", onLeave);
       cv.removeEventListener("click", onClick);
     };
-  }, [host]);
+  }, [play, host]);
 
-  if (!host) return null;
+  if (!play || !host) return null;
   return createPortal(<canvas ref={ref} className={styles.ark} aria-hidden="true" />, host);
 }

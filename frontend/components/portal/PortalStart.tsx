@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
+import ArkCore from "./ArkCore";
 import ArkIntro from "./ArkIntro";
 import CountUp from "./CountUp";
 import PortalIcon from "./PortalIcon";
-import { EVENTS, HUB_MODULES, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
+import { EVENTS, HUB_MODULES, HUB_OPEN_SEARCH, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
 import styles from "./portal.module.css";
 
 const HERO_IMAGE = "/landing/company/hub-bg-ark.png";
@@ -15,6 +16,10 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } } };
 const rise: Variants = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } };
+const slide: Variants = {
+  hidden: (side: string) => ({ opacity: 0, x: side === "left" ? -24 : side === "right" ? 24 : 0, y: side === "top" ? -14 : 0 }),
+  show: { opacity: 1, x: 0, y: 0, transition: { duration: 0.5, ease: EASE } },
+};
 const pop: Variants = { hidden: { opacity: 0, scale: 0.9, y: 12 }, show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 240, damping: 24 } } };
 
 type Placed = { m: HubModule; cx: number; cy: number; sx: number; sy: number; path: string };
@@ -136,7 +141,15 @@ function HeroStage() {
             ))}
           </svg>
           <div id="hub-core-anchor" className={styles.core} style={{ left: stage.core.x, top: stage.core.y, width: stage.core.r * 2, height: stage.core.r * 2 }} aria-hidden="true" />
-          {stage.items.map((it, i) => {
+          <ArkCore x={stage.core.x} y={stage.core.y} r={stage.core.r} w={stage.w} h={stage.h} />
+          <button
+            type="button"
+            className={styles.coreHit}
+            style={{ left: stage.core.x - stage.core.r * 1.15, top: stage.core.y - stage.core.r * 1.15, width: stage.core.r * 2.3, height: stage.core.r * 2.3 }}
+            onClick={() => window.dispatchEvent(new Event(HUB_OPEN_SEARCH))}
+            aria-label="Suchen oder fragen"
+          />
+          {stage.items.map((it) => {
             const pos: React.CSSProperties =
               it.m.side === "left"
                 ? { left: it.cx - stage.cardW / 2, top: it.cy }
@@ -145,11 +158,9 @@ function HeroStage() {
                   : { left: Math.round(it.cx) - 160, top: it.cy, width: 320 };
             return (
               <div key={it.m.slug} className={styles.modPos} data-side={it.m.side} style={pos}>
-                <div>
-                  <motion.div variants={pop} className={styles.modAnim}>
-                    <ModuleCard m={it.m} compact={stage.compact} />
-                  </motion.div>
-                </div>
+                <motion.div variants={slide} custom={it.m.side} className={styles.modAnim}>
+                  <ModuleCard m={it.m} compact={stage.compact} />
+                </motion.div>
               </div>
             );
           })}

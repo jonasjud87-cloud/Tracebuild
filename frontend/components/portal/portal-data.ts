@@ -12,6 +12,7 @@ export type HubModule = {
 };
 
 export const HUB_INTRO_KEY = "tb-hub-intro";
+export const HUB_OPEN_SEARCH = "tb-open-search";
 export const HUB_IMAGE = { width: 1774, height: 887 };
 
 export const HUB_MODULES: HubModule[] = [

@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { PORTAL_SECTIONS, type PortalIconName } from "@/lib/portal-nav";
 import CommandPalette from "./CommandPalette";
 import PortalIcon from "./PortalIcon";
-import { HUB_INTRO_KEY, NOTICES, OPEN_TASKS, UNREAD_MAILS } from "./portal-data";
+import { HUB_INTRO_KEY, HUB_OPEN_SEARCH, NOTICES, OPEN_TASKS, UNREAD_MAILS } from "./portal-data";
 import styles from "./portal.module.css";
 
 type Props = {
@@ -95,6 +95,12 @@ export default function PortalShell({ name, email, roleLabel, initials, children
 
   useEffect(() => {
     setToday(new Intl.DateTimeFormat("de-CH", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date()));
+  }, []);
+
+  useEffect(() => {
+    const open = () => setPalette(true);
+    window.addEventListener(HUB_OPEN_SEARCH, open);
+    return () => window.removeEventListener(HUB_OPEN_SEARCH, open);
   }, []);
 
   useEffect(() => {
