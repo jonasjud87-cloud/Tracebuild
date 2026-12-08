@@ -201,8 +201,7 @@
 .orbIcon {
   position: relative;
   z-index: 1;
-  width: auto;
-  height: 18px;
+  display: block;
 }
 
 @keyframes spin {
@@ -1073,81 +1072,13 @@
   pointer-events: none;
 }
 
-.coreInner {
-  position: absolute;
+.ark {
+  position: fixed;
   inset: 0;
-}
-
-.coreHalo {
-  position: absolute;
-  inset: -70%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(203, 191, 174, 0.28), rgba(138, 180, 232, 0.1) 45%, transparent 70%);
-  animation: coreBreathe 5s ease-in-out infinite;
-}
-
-.corePulse {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1.5px solid rgba(203, 191, 174, 0.7);
-  animation: sonar 3.2s ease-out infinite;
-}
-
-.coreOrbit {
-  position: absolute;
-  inset: -9px;
-  border-radius: 50%;
-  border: 1px dashed rgba(246, 243, 238, 0.4);
-  animation: coreSpin 22s linear infinite;
-}
-
-.coreOrb {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid rgba(246, 243, 238, 0.4);
-  background: radial-gradient(circle at 35% 30%, rgba(246, 243, 238, 0.3), rgba(28, 27, 27, 0.78) 70%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 40px rgba(203, 191, 174, 0.35), 0 18px 40px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.coreIcon {
-  width: auto;
-  height: 44%;
-  filter: drop-shadow(0 0 8px rgba(246, 243, 238, 0.7));
-  animation: coreTwinkle 3.6s ease-in-out infinite;
-}
-
-@keyframes coreBreathe {
-  0%,
-  100% {
-    opacity: 0.7;
-    transform: scale(0.94);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes coreSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes coreTwinkle {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.08);
-  }
+  width: 100%;
+  height: 100%;
+  z-index: 39;
+  pointer-events: none;
 }
 
 .modPos {
@@ -1702,6 +1633,13 @@
   background: rgba(203, 191, 174, 0.1);
 }
 
+.toolLogo {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
 .toolIcon {
   width: 24px;
   height: 24px;
@@ -1938,10 +1876,6 @@
   .modFloat,
   .flow,
   .dotRing,
-  .coreHalo,
-  .corePulse,
-  .coreOrbit,
-  .coreIcon,
   .main[data-snap],
   .bellDot::after {
     animation: none;

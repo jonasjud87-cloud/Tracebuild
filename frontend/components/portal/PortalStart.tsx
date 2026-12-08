@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
+import ArkIntro from "./ArkIntro";
 import CountUp from "./CountUp";
 import PortalIcon from "./PortalIcon";
 import { EVENTS, HUB_MODULES, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
 import styles from "./portal.module.css";
 
-const HERO_IMAGE = "/landing/company/hub-bg-warm.png";
+const HERO_IMAGE = "/landing/company/hub-bg-ark.png";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } } };
@@ -21,7 +22,7 @@ type Stage = { w: number; h: number; compact: boolean; cardW: number; cardH: num
 
 function layoutStage(w: number, h: number): Stage {
   const compact = h < 470;
-  const core = { x: w / 2, y: h * 0.56, r: compact ? 52 : 74 };
+  const core = { x: w / 2, y: h * 0.56, r: compact ? 56 : 80 };
   const edge = (fx: number, fy: number) => {
     const dx = fx - core.x;
     const dy = fy - core.y;
@@ -134,17 +135,7 @@ function HeroStage() {
               </g>
             ))}
           </svg>
-          <div className={styles.core} style={{ left: stage.core.x, top: stage.core.y, width: stage.core.r * 2, height: stage.core.r * 2 }} aria-hidden="true">
-            <motion.div className={styles.coreInner} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 160, damping: 20, delay: 0.2 }}>
-              <span className={styles.coreHalo} />
-              <span className={styles.corePulse} />
-              <span className={styles.corePulse} style={{ animationDelay: "-1.6s" }} />
-              <span className={styles.coreOrbit} />
-              <span className={styles.coreOrb}>
-                <Image src="/landing/logo-tb.svg" alt="" width={24} height={37} className={styles.coreIcon} />
-              </span>
-            </motion.div>
-          </div>
+          <div id="hub-core-anchor" className={styles.core} style={{ left: stage.core.x, top: stage.core.y, width: stage.core.r * 2, height: stage.core.r * 2 }} aria-hidden="true" />
           {stage.items.map((it, i) => {
             const pos: React.CSSProperties =
               it.m.side === "left"
@@ -217,6 +208,7 @@ export default function PortalStart() {
 
   return (
     <div className={styles.start}>
+      <ArkIntro />
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden="true">
           <Image src={HERO_IMAGE} alt="" fill sizes="50vw" className={styles.heroAmbient} />
@@ -330,7 +322,7 @@ export default function PortalStart() {
             <div className={styles.toolGrid}>
               {TOOLS.map((t) => (
                 <a key={t.label} href={t.href} target="_blank" rel="noopener noreferrer" className={styles.tool}>
-                  <PortalIcon name={t.icon} className={styles.toolIcon} />
+                  <Image src={t.logo} alt="" width={24} height={24} className={styles.toolLogo} />
                   {t.label}
                 </a>
               ))}

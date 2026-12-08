@@ -11,6 +11,7 @@ export type HubModule = {
   room: { x: number; y: number };
 };
 
+export const HUB_INTRO_KEY = "tb-hub-intro";
 export const HUB_IMAGE = { width: 1774, height: 887 };
 
 export const HUB_MODULES: HubModule[] = [
@@ -62,16 +63,16 @@ export const EVENTS: CalEvent[] = [
   { id: "e3", day: "Do", date: 11, title: "Produkt-Review", time: "14:00 – 15:30", tone: "green" },
 ];
 
-export type Tool = { label: string; href: string; icon: PortalIconName };
+export type Tool = { label: string; href: string; logo: string };
 
 export const TOOLS: Tool[] = [
-  { label: "GitHub", href: "https://github.com/Tracebuild", icon: "github" },
-  { label: "Vercel", href: "https://vercel.com/dashboard", icon: "vercel" },
-  { label: "Supabase", href: "https://supabase.com/dashboard", icon: "supabase" },
-  { label: "Notion", href: "https://www.notion.so", icon: "notion" },
-  { label: "Figma", href: "https://www.figma.com", icon: "figma" },
-  { label: "Drive", href: "https://drive.google.com", icon: "drive" },
-  { label: "Sentry", href: "https://sentry.io", icon: "sentry" },
+  { label: "GitHub", href: "https://github.com/Tracebuild", logo: "/landing/tools/tool-github.svg" },
+  { label: "Vercel", href: "https://vercel.com/dashboard", logo: "/landing/tools/tool-vercel.svg" },
+  { label: "Supabase", href: "https://supabase.com/dashboard", logo: "/landing/tools/tool-supabase.svg" },
+  { label: "Notion", href: "https://www.notion.so", logo: "/landing/tools/tool-notion.svg" },
+  { label: "Figma", href: "https://www.figma.com", logo: "/landing/tools/tool-figma.svg" },
+  { label: "Drive", href: "https://drive.google.com", logo: "/landing/tools/tool-googledrive.svg" },
+  { label: "Sentry", href: "https://sentry.io", logo: "/landing/tools/tool-sentry.svg" },
 ];
 
 export const NOTICES = [

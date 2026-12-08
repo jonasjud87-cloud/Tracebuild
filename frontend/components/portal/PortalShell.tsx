@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { PORTAL_SECTIONS, type PortalIconName } from "@/lib/portal-nav";
 import CommandPalette from "./CommandPalette";
 import PortalIcon from "./PortalIcon";
-import { NOTICES, OPEN_TASKS, UNREAD_MAILS } from "./portal-data";
+import { HUB_INTRO_KEY, NOTICES, OPEN_TASKS, UNREAD_MAILS } from "./portal-data";
 import styles from "./portal.module.css";
 
 type Props = {
@@ -114,6 +114,9 @@ export default function PortalShell({ name, email, roleLabel, initials, children
   }, [toggleCollapsed]);
 
   async function logout() {
+    try {
+      window.sessionStorage.removeItem(HUB_INTRO_KEY);
+    } catch {}
     await createClient().auth.signOut();
     router.push("/portal/login");
     router.refresh();
@@ -173,7 +176,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
 
           <button type="button" className={styles.ask} onClick={() => setPalette(true)} onMouseEnter={showTip("Suchen oder fragen (Strg+K)")} onMouseLeave={hideTip} aria-label="Suchen oder fragen">
             <span className={styles.orb}>
-              <Image src="/landing/logo-tb.svg" alt="" width={24} height={37} className={styles.orbIcon} />
+              <Image src="/landing/logo-tb.svg" alt="" width={24} height={37} className={styles.orbIcon} style={{ height: 17, width: "auto" }} />
             </span>
             <span className={styles.askText}>Suchen …</span>
             <kbd className={styles.askKbd}>Ctrl K</kbd>
