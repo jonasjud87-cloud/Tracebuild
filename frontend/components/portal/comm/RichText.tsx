@@ -28,7 +28,7 @@ export default function RichText({ text, names, meName }: Props) {
     else if (tok.startsWith("*")) out.push(<strong key={key++}>{tok.slice(1, -1)}</strong>);
     else if (tok.startsWith("_")) out.push(<em key={key++}>{tok.slice(1, -1)}</em>);
     else if (tok.startsWith("~")) out.push(<s key={key++}>{tok.slice(1, -1)}</s>);
-    else if (tok.startsWith("@")) out.push(<span key={key++} className={c.mention} data-me={tok.slice(1).toLowerCase() === meName.toLowerCase() ? "true" : "false"}>{tok}</span>);
+    else if (tok.startsWith("@")) out.push(<span key={key++} className={c.mention} data-me={tok.slice(1).toLowerCase() === meName.toLowerCase() || tok.toLowerCase() === "@alle" ? "true" : "false"}>{tok}</span>);
     else out.push(<a key={key++} href={tok} target="_blank" rel="noopener noreferrer">{tok}</a>);
     last = at + tok.length;
   }

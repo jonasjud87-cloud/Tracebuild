@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { CommConversation } from "@/lib/comm/types";
+import { bodyLabel } from "@/lib/comm/util";
 import Avatar from "./Avatar";
 import CommIcon from "./CommIcons";
 import { conversationTitle, peerOf } from "./names";
@@ -188,7 +189,7 @@ export default function GroupPanel({ comm, conv, ui, onClose }: Props) {
               <li key={m.id}>
                 <button type="button" onClick={() => { const el = document.getElementById(`m-${m.id}`); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); else comm.flash("Die Nachricht ist noch nicht geladen."); }}>
                   <strong>{comm.teamMap.get(m.senderId ?? "")?.name ?? "?"}</strong>
-                  <span>{m.body || (m.poll ? `Abstimmung: ${m.poll.question}` : "Anhang")}</span>
+                  <span>{bodyLabel(m.body) || (m.poll ? `Abstimmung: ${m.poll.question}` : "Anhang")}</span>
                 </button>
                 <button type="button" className={c.linkBtn} onClick={() => void comm.pinMessage(m, false)}>
                   Lösen

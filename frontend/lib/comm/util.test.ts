@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dmKey, pollClosed, safeFileName, toggleEmoji, validateBody, validateFile, validatePoll } from "./util";
+import { bodyLabel, dmKey, isReactionEmoji, parseGif, pollClosed, safeFileName, toggleEmoji, validateBody, validateFile, validatePoll } from "./util";
 
 test("dmKey ist unabhängig von der Reihenfolge", () => {
   assert.equal(dmKey("a", "b"), dmKey("b", "a"));
@@ -37,4 +37,18 @@ test("toggleEmoji und pollClosed", () => {
   assert.equal(pollClosed({ closed: false, closesAt: null }), false);
   assert.equal(pollClosed({ closed: true, closesAt: null }), true);
   assert.equal(pollClosed({ closed: false, closesAt: "2000-01-01T00:00:00Z" }), true);
+});
+
+test("parseGif akzeptiert nur Giphy-Medien", () => {
+  assert.equal(parseGif("gif:https://media2.giphy.com/media/abc/200.gif"), "https://media2.giphy.com/media/abc/200.gif");
+  assert.equal(parseGif("gif:https://evil.example/x.gif"), null);
+  assert.equal(parseGif("gif:http://media.giphy.com/x.gif"), null);
+  assert.equal(parseGif("hallo"), null);
+  assert.equal(bodyLabel("gif:https://media.giphy.com/media/a/b.gif"), "GIF");
+  assert.equal(validateBody("gif:javascript:alert(1)", true).ok, false);
+});
+
+test("isReactionEmoji", () => {
+  for (const e of ["👍", "❤️", "🇨🇭", "👨‍👩‍👧", "👍🏽", "1️⃣", "🏗️"]) assert.equal(isReactionEmoji(e), true, e);
+  for (const e of ["a", "hi", "", "<b>", "👍👍👍👍👍👍👍👍👍", 5]) assert.equal(isReactionEmoji(e), false, String(e));
 });

@@ -17,8 +17,9 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     return fail("Ungültiger JSON-Body.");
   }
 
-  const { data: convRow } = await ctx.admin.from("comm_conversations").select("kind").eq("id", params.id).single();
-  const kind = (convRow as { kind: "dm" | "group" } | null)?.kind;
+  const { data: convRow } = await ctx.admin.from("comm_conversations").select("kind, dm_key").eq("id", params.id).single();
+  const kind = (convRow as { kind: "dm" | "group"; dm_key: string | null } | null)?.kind;
+  const isGeneral = (convRow as { dm_key: string | null } | null)?.dm_key === "general";
   const isGroup = kind === "group";
   const isAdmin = me.role === "admin";
   const action = body.action;
@@ -34,6 +35,8 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
   }
 
   if (!isGroup) return fail("Diese Aktion ist nur in Gruppen möglich.");
+
+  if (isGeneral && (action === "leave" || action === "remove")) return fail("Aus «Allgemein» kann niemand austreten oder entfernt werden.");
 
   if (action === "leave") {
     await ctx.admin.from("comm_participants").delete().eq("conversation_id", params.id).eq("user_id", ctx.id);

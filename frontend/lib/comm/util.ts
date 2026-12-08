@@ -12,7 +12,26 @@ export function memberColor(id: string): string {
   return COLORS[h % COLORS.length];
 }
 
+const GIF_URL = /^https:\/\/media\d*\.giphy\.com\/[^\s]+$/;
+
+export function parseGif(body: string): string | null {
+  if (!body.startsWith("gif:")) return null;
+  const url = body.slice(4).trim();
+  return url.length <= 400 && GIF_URL.test(url) ? url : null;
+}
+
+export function bodyLabel(body: string): string {
+  return parseGif(body) ? "GIF" : body;
+}
+
+const REACTION = new RegExp(String.raw`^(?:\p{Regional_Indicator}{2}|[#*0-9]\ufe0f?\u20e3|\p{Extended_Pictographic}(?:[\p{Extended_Pictographic}\u200d\ufe0f\u{1F3FB}-\u{1F3FF}])*)$`, "u");
+
+export function isReactionEmoji(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && value.length <= 16 && REACTION.test(value);
+}
+
 export function previewOf(body: string, opts: { poll?: boolean; files?: number } = {}): string {
+  if (parseGif(body)) return "GIF";
   const text = body.replace(/\s+/g, " ").trim();
   if (opts.poll) return `📊 ${text}`.slice(0, 120);
   if (!text && opts.files) return opts.files === 1 ? "📎 Datei" : `📎 ${opts.files} Dateien`;
@@ -26,6 +45,7 @@ export function validateBody(body: unknown, required: boolean): Validated<string
   if (typeof body !== "string") return { ok: false, error: "Ungültige Nachricht." };
   const t = body.trim();
   if (required && !t) return { ok: false, error: "Nachricht fehlt." };
+  if (t.startsWith("gif:") && !parseGif(t)) return { ok: false, error: "Ungültiges GIF." };
   if (t.length > COMM_MAX_BODY) return { ok: false, error: `Nachricht ist zu lang (max. ${COMM_MAX_BODY} Zeichen).` };
   return { ok: true, value: t };
 }

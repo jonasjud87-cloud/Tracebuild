@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { CommMessage } from "@/lib/comm/types";
+import { bodyLabel } from "@/lib/comm/util";
 import { commApi } from "./api";
 import CommIcon from "./CommIcons";
 import { fmtListTime } from "./format";
@@ -56,7 +57,7 @@ export default function SavedDialog({ comm, onClose, onOpen }: Props) {
                     <time>{fmtListTime(m.createdAt)}</time>
                   </span>
                   <span className={c.hitBody}>
-                    <b>{m.senderId === me.id ? "Du" : comm.teamMap.get(m.senderId ?? "")?.name ?? "?"}:</b> {m.body || (m.poll ? `Abstimmung: ${m.poll.question}` : "Anhang")}
+                    <b>{m.senderId === me.id ? "Du" : comm.teamMap.get(m.senderId ?? "")?.name ?? "?"}:</b> {bodyLabel(m.body) || (m.poll ? `Abstimmung: ${m.poll.question}` : "Anhang")}
                   </span>
                 </button>
                 <button type="button" className={c.iconBtn} onClick={() => void unstar(m)} aria-label="Entfernen" title="Aus Gespeichert entfernen">
