@@ -9,7 +9,8 @@ import { createClient } from "@/lib/supabase/client";
 import { PORTAL_SECTIONS, type PortalIconName } from "@/lib/portal-nav";
 import CommandPalette from "./CommandPalette";
 import PortalIcon from "./PortalIcon";
-import { HUB_INTRO_KEY, HUB_OPEN_SEARCH, NOTICES, OPEN_TASKS, UNREAD_MAILS } from "./portal-data";
+import { COMM_READ_EVENT } from "./comm/useComm";
+import { HUB_INTRO_KEY, HUB_OPEN_SEARCH, NOTICES, OPEN_TASKS } from "./portal-data";
 import styles from "./portal.module.css";
 
 type Props = {
@@ -24,7 +25,7 @@ type NavEntry = { href: string; label: string; icon: PortalIconName; badge: numb
 type NavGroup = { label: string; items: NavEntry[] };
 
 const STORAGE_KEY = "tb-portal-collapsed";
-const BADGES: Record<string, number> = { kommunikation: UNREAD_MAILS, aufgaben: OPEN_TASKS };
+const BADGES: Record<string, number> = { aufgaben: OPEN_TASKS };
 const GROUP_DEFS: { label: string; slugs: string[] }[] = [
   { label: "Haupt", slugs: ["", "kommunikation", "aufgaben"] },
   { label: "Geschäft", slugs: ["projekte", "produkte", "finanzen"] },
@@ -60,8 +61,28 @@ export default function PortalShell({ name, email, roleLabel, initials, children
   const [bell, setBell] = useState(false);
   const [palette, setPalette] = useState(false);
   const [today, setToday] = useState("");
+  const [commUnread, setCommUnread] = useState(0);
   const [snap, setSnap] = useState<"" | "collapse" | "expand">("");
   const [tip, setTip] = useState<{ label: string; x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const load = async () => {
+      try {
+        const res = await fetch("/api/portal/comm/unread", { cache: "no-store" });
+        const json = await res.json();
+        if (alive && json?.data) setCommUnread(Number(json.data.total) || 0);
+      } catch {}
+    };
+    void load();
+    const timer = window.setInterval(load, 45000);
+    window.addEventListener(COMM_READ_EVENT, load);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+      window.removeEventListener(COMM_READ_EVENT, load);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -190,7 +211,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
 
           <LayoutGroup id="portal-nav">
             <motion.nav className={styles.nav} variants={listVariants} initial="hidden" animate="show">
-              {GROUPS.map((group) => (
+              {GROUPS.map((group) => ({ ...group, items: group.items.map((it) => (it.href === "/portal/kommunikation" ? { ...it, badge: commUnread } : it)) })).map((group) => (
                 <div key={group.label} className={styles.group}>
                   <span className={styles.groupLabel} aria-hidden="true">
                     <span className={styles.groupText}>{group.label}</span>

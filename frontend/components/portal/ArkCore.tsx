@@ -54,9 +54,9 @@ export default function ArkCore({ x, y, r, w, h }: Props) {
       const size = 1.7;
       const list = dots.current;
       ctx.fillStyle = "rgba(20,12,6,.35)";
-      for (const q of list) ctx.fillRect(x + q.lx * sc + q.ox + 0.7, y + q.ly * sc + q.oy + 1, size, size);
+      for (const q of list) ctx.fillRect(x + q.lx * sc + q.ox + 0.7, y + q.ly * sc + q.oy + 1, size * q.sz, size * q.sz);
       ctx.fillStyle = "rgba(255,255,255,.96)";
-      for (const q of list) ctx.fillRect(x + q.lx * sc + q.ox, y + q.ly * sc + q.oy, size, size);
+      for (const q of list) ctx.fillRect(x + q.lx * sc + q.ox, y + q.ly * sc + q.oy, size * q.sz, size * q.sz);
 
       if (hov > 0.02) {
         const p = pulse % 1;

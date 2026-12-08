@@ -5,7 +5,7 @@ export const LOGO_H = 0.95;
 const MASK = "/landing/logo-mask.svg";
 const MASK_RATIO = 612 / 934;
 
-export type LogoPoint = { lx: number; ly: number };
+export type LogoPoint = { lx: number; ly: number; sz: number };
 
 let cache: Promise<LogoPoint[]> | null = null;
 
@@ -26,7 +26,13 @@ export function loadLogoPoints(): Promise<LogoPoint[]> {
       const pts: LogoPoint[] = [];
       for (let y = 0; y < LOGO_S; y += LOGO_STEP) {
         for (let x = 0; x < LOGO_S; x += LOGO_STEP) {
-          if (d[(y * LOGO_S + x) * 4 + 3] > 128) pts.push({ lx: x - LOGO_S / 2, ly: y - LOGO_S / 2 });
+          if (d[(y * LOGO_S + x) * 4 + 3] > 128) {
+            pts.push({
+              lx: x - LOGO_S / 2 + (Math.random() - 0.5) * LOGO_STEP * 1.7,
+              ly: y - LOGO_S / 2 + (Math.random() - 0.5) * LOGO_STEP * 1.7,
+              sz: 0.7 + Math.random() * 0.8,
+            });
+          }
         }
       }
       resolve(pts);

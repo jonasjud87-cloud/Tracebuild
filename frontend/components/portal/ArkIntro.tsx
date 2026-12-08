@@ -204,9 +204,9 @@ export default function ArkIntro() {
 
       if (!sph) {
         ctx.fillStyle = "rgba(20,12,6,.35)";
-        for (const q of parts) ctx.fillRect(q.x + 0.7, q.y + 1, dotSize, dotSize);
+        for (const q of parts) ctx.fillRect(q.x + 0.7, q.y + 1, dotSize * q.sz, dotSize * q.sz);
         ctx.fillStyle = "rgba(255,255,255,.96)";
-        for (const q of parts) ctx.fillRect(q.x, q.y, dotSize, dotSize);
+        for (const q of parts) ctx.fillRect(q.x, q.y, dotSize * q.sz, dotSize * q.sz);
       } else {
         for (const q of parts) {
           const a = 0.35 + (0.65 * (q.z + 1)) / 2;
