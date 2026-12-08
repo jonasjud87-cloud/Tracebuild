@@ -164,7 +164,7 @@ export default function ArkIntro() {
 
       const Rs = Math.min(W, H) * 0.2;
       const scBig = Math.min(W, H) / S * 0.5;
-      const scSmall = core ? (core.r * 1.8) / (0.95 * S) : scBig;
+      const scSmall = core ? (core.r * 1.45) / (0.95 * S) : scBig;
       const sph = intro && t < T_BIG;
       const settled = t >= T_FLY;
       const toCore = settled && core !== null;
@@ -206,7 +206,7 @@ export default function ArkIntro() {
       const ox = toCore && core ? core.x : cx;
       const oy = toCore && core ? core.y : cy;
       const calm = t >= T_FLY + 0.8;
-      const dotSize = t < T_FLY ? 2.6 : 2.6 + (1.5 - 2.6) * Math.min(1, (t - T_FLY) / 1.2);
+      const dotSize = t < T_FLY ? 2.6 : 2.6 + (1.7 - 2.6) * Math.min(1, (t - T_FLY) / 1.2);
 
       for (const q of parts) {
         let tx: number;
@@ -250,11 +250,38 @@ export default function ArkIntro() {
 
       if (toCore && core) {
         const breathe = 0.5 + 0.5 * Math.sin(t * 1.4);
-        const g = ctx.createRadialGradient(core.x, core.y, 0, core.x, core.y, core.r * 1.7);
-        g.addColorStop(0, "rgba(255,245,232," + (0.28 + 0.12 * breathe) + ")");
+        const appear = still ? 1 : Math.min(1, Math.max(0, (t - T_FLY) / 1.1));
+        const g = ctx.createRadialGradient(core.x, core.y, 0, core.x, core.y, core.r * 1.9);
+        g.addColorStop(0, "rgba(255,245,232," + (0.3 + 0.12 * breathe) * appear + ")");
         g.addColorStop(1, "rgba(255,245,232,0)");
         ctx.fillStyle = g;
-        ctx.fillRect(core.x - core.r * 1.7, core.y - core.r * 1.7, core.r * 3.4, core.r * 3.4);
+        ctx.fillRect(core.x - core.r * 1.9, core.y - core.r * 1.9, core.r * 3.8, core.r * 3.8);
+
+        ctx.save();
+        ctx.globalAlpha = alpha * appear;
+        const disc = ctx.createRadialGradient(core.x - core.r * 0.3, core.y - core.r * 0.35, 0, core.x, core.y, core.r);
+        disc.addColorStop(0, "rgba(70,68,70,.82)");
+        disc.addColorStop(1, "rgba(24,23,23,.92)");
+        ctx.fillStyle = disc;
+        ctx.beginPath();
+        ctx.arc(core.x, core.y, core.r, 0, 6.28);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(246,243,238,.6)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(246,243,238,.3)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(core.x, core.y, core.r * 1.28, 0, 6.28);
+        ctx.stroke();
+        ctx.setLineDash([3, 8]);
+        ctx.lineDashOffset = -t * 12;
+        ctx.strokeStyle = "rgba(246,243,238,.55)";
+        ctx.beginPath();
+        ctx.arc(core.x, core.y, core.r * 1.12, 0, 6.28);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
       }
 
       if (!sph) {
@@ -285,7 +312,7 @@ export default function ArkIntro() {
         ctx.strokeStyle = "rgba(255,255,255," + 0.5 * (1 - r) + ")";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(core.x, core.y, core.r * 0.95 + r * core.r * 1.1, 0, 6.28);
+        ctx.arc(core.x, core.y, core.r + r * core.r * 0.9, 0, 6.28);
         ctx.stroke();
       }
       ctx.globalAlpha = 1;

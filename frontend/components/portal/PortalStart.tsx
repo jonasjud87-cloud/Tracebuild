@@ -22,12 +22,12 @@ type Stage = { w: number; h: number; compact: boolean; cardW: number; cardH: num
 
 function layoutStage(w: number, h: number): Stage {
   const compact = h < 470;
-  const core = { x: w / 2, y: h * 0.56, r: compact ? 56 : 80 };
+  const core = { x: w / 2, y: h * 0.52, r: Math.max(64, Math.min(130, h * 0.27)) };
   const edge = (fx: number, fy: number) => {
     const dx = fx - core.x;
     const dy = fy - core.y;
     const d = Math.hypot(dx, dy) || 1;
-    return { x: core.x + (dx / d) * (core.r + 6), y: core.y + (dy / d) * (core.r + 6) };
+    return { x: core.x + (dx / d) * (core.r * 1.28), y: core.y + (dy / d) * (core.r * 1.28) };
   };
 
   const cardH = compact ? 54 : 76;
@@ -37,7 +37,7 @@ function layoutStage(w: number, h: number): Stage {
   const spread = (from: number, count: number) => {
     const last = bottom - cardH / 2;
     const first = Math.min(from + cardH / 2, last - (count - 1) * (cardH + 10));
-    return (i: number) => first + ((last - first) / (count - 1)) * i;
+    return (i: number) => Math.round(first + ((last - first) / (count - 1)) * i);
   };
   const leftY = spread(84, 3);
   const rightY = spread(84, 3);
@@ -142,10 +142,10 @@ function HeroStage() {
                 ? { left: it.cx - stage.cardW / 2, top: it.cy }
                 : it.m.side === "right"
                   ? { right: stage.w - (it.cx + stage.cardW / 2), top: it.cy }
-                  : { left: it.cx, top: it.cy };
+                  : { left: Math.round(it.cx) - 160, top: it.cy, width: 320 };
             return (
               <div key={it.m.slug} className={styles.modPos} data-side={it.m.side} style={pos}>
-                <div className={styles.modFloat} style={{ animationDelay: `${i * -0.9}s` }}>
+                <div>
                   <motion.div variants={pop} className={styles.modAnim}>
                     <ModuleCard m={it.m} compact={stage.compact} />
                   </motion.div>
