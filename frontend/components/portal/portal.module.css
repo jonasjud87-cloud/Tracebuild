@@ -1094,6 +1094,11 @@
   pointer-events: none;
 }
 
+.coreInner {
+  position: absolute;
+  inset: 0;
+}
+
 .coreHalo {
   position: absolute;
   inset: -70%;

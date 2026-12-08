@@ -21,7 +21,7 @@ type Stage = { w: number; h: number; compact: boolean; cardW: number; cardH: num
 
 function layoutStage(w: number, h: number): Stage {
   const compact = h < 470;
-  const core = { x: w / 2, y: h * 0.56, r: compact ? 38 : 52 };
+  const core = { x: w / 2, y: h * 0.56, r: compact ? 52 : 74 };
   const edge = (fx: number, fy: number) => {
     const dx = fx - core.x;
     const dy = fy - core.y;
@@ -134,22 +134,17 @@ function HeroStage() {
               </g>
             ))}
           </svg>
-          <motion.div
-            className={styles.core}
-            style={{ left: stage.core.x, top: stage.core.y, width: stage.core.r * 2, height: stage.core.r * 2 }}
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ type: "spring", stiffness: 160, damping: 20, delay: 0.2 }}
-            aria-hidden="true"
-          >
-            <span className={styles.coreHalo} />
-            <span className={styles.corePulse} />
-            <span className={styles.corePulse} style={{ animationDelay: "-1.6s" }} />
-            <span className={styles.coreOrbit} />
-            <span className={styles.coreOrb}>
-              <PortalIcon name="sparkle" className={styles.coreIcon} />
-            </span>
-          </motion.div>
+          <div className={styles.core} style={{ left: stage.core.x, top: stage.core.y, width: stage.core.r * 2, height: stage.core.r * 2 }} aria-hidden="true">
+            <motion.div className={styles.coreInner} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 160, damping: 20, delay: 0.2 }}>
+              <span className={styles.coreHalo} />
+              <span className={styles.corePulse} />
+              <span className={styles.corePulse} style={{ animationDelay: "-1.6s" }} />
+              <span className={styles.coreOrbit} />
+              <span className={styles.coreOrb}>
+                <PortalIcon name="sparkle" className={styles.coreIcon} />
+              </span>
+            </motion.div>
+          </div>
           {stage.items.map((it, i) => {
             const pos: React.CSSProperties =
               it.m.side === "left"
