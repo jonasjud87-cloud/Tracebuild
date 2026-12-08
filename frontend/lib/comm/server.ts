@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { ADMIN_EMAILS } from "@/lib/auth";
 import { canUsePortal, portalDisplayName, portalInitials } from "@/lib/portal-access";
 import { memberColor, pollClosed } from "./util";
-import type { CommConversation, CommMember, CommMessage, CommPoll, CommReaction } from "./types";
+import type { CommAvailability, CommConversation, CommMember, CommMessage, CommPoll, CommReaction } from "./types";
 
 export type PortalCtx = { id: string; email: string; name: string; admin: SupabaseClient };
 
@@ -28,11 +28,27 @@ export async function requirePortal(): Promise<{ ok: true; ctx: PortalCtx } | { 
   return { ok: true, ctx: { id: user.id, email, name, admin: createAdminClient() } };
 }
 
-type MemberRow = { user_id: string; email: string; name: string; color: string };
+type MemberRow = { user_id: string; email: string; name: string; color: string; position?: string | null; bio?: string | null; availability?: CommAvailability | null; last_seen_at?: string | null };
+
+export function isAdminEmail(email: string): boolean {
+  return ADMIN_EMAILS.has(email.toLowerCase());
+}
 
 export function toMember(row: MemberRow): CommMember {
   const name = row.name || row.email.split("@")[0] || "Team";
-  return { id: row.user_id, name, email: row.email, color: row.color, initials: portalInitials(name, row.email) };
+  const isAdmin = isAdminEmail(row.email);
+  return {
+    id: row.user_id,
+    name,
+    email: row.email,
+    color: row.color,
+    initials: portalInitials(name, row.email),
+    position: row.position?.trim() || (isAdmin ? "Admin" : "Teammitglied"),
+    bio: row.bio ?? "",
+    availability: row.availability ?? "available",
+    isAdmin,
+    lastSeenAt: row.last_seen_at ?? null,
+  };
 }
 
 export async function syncTeam(ctx: PortalCtx): Promise<CommMember[]> {
@@ -48,7 +64,7 @@ export async function syncTeam(ctx: PortalCtx): Promise<CommMember[]> {
     color: memberColor(u.id),
   }));
   await ctx.admin.from("comm_members").upsert(rows, { onConflict: "user_id" });
-  const { data: all } = await ctx.admin.from("comm_members").select("user_id, email, name, color").in("user_id", rows.map((r) => r.user_id));
+  const { data: all } = await ctx.admin.from("comm_members").select("user_id, email, name, color, position, bio, availability, last_seen_at").in("user_id", rows.map((r) => r.user_id));
   return ((all ?? []) as MemberRow[]).map(toMember).sort((a, b) => a.name.localeCompare(b.name, "de"));
 }
 
@@ -127,9 +143,10 @@ type MsgRow = {
   edited_at: string | null;
   deleted_at: string | null;
   created_at: string;
+  pinned_at: string | null;
 };
 
-export const MESSAGE_COLUMNS = "id, conversation_id, sender_id, kind, body, reply_to, edited_at, deleted_at, created_at";
+export const MESSAGE_COLUMNS = "id, conversation_id, sender_id, kind, body, reply_to, edited_at, deleted_at, created_at, pinned_at";
 
 export async function hydrateMessages(ctx: PortalCtx, rows: MsgRow[]): Promise<CommMessage[]> {
   if (rows.length === 0) return [];
@@ -137,12 +154,14 @@ export async function hydrateMessages(ctx: PortalCtx, rows: MsgRow[]): Promise<C
   const replyIds = Array.from(new Set(rows.map((r) => r.reply_to).filter((v): v is string => !!v)));
   const pollMsgIds = rows.filter((r) => r.kind === "poll").map((r) => r.id);
 
-  const [{ data: atts }, { data: reacts }, { data: replies }, { data: polls }] = await Promise.all([
+  const [{ data: atts }, { data: reacts }, { data: replies }, { data: polls }, { data: stars }] = await Promise.all([
     ctx.admin.from("comm_attachments").select("id, message_id, name, mime, size").in("message_id", ids),
     ctx.admin.from("comm_reactions").select("message_id, user_id, emoji, created_at").in("message_id", ids).order("created_at"),
     replyIds.length ? ctx.admin.from("comm_messages").select("id, sender_id, body, deleted_at").in("id", replyIds) : Promise.resolve({ data: [] }),
     pollMsgIds.length ? ctx.admin.from("comm_polls").select("id, message_id, question, multiple, anonymous, closed, closes_at").in("message_id", pollMsgIds) : Promise.resolve({ data: [] }),
+    ctx.admin.from("comm_stars").select("message_id").eq("user_id", ctx.id).in("message_id", ids),
   ]);
+  const starred = new Set(((stars ?? []) as { message_id: string }[]).map((x) => x.message_id));
 
   const pollRows = (polls ?? []) as { id: string; message_id: string; question: string; multiple: boolean; anonymous: boolean; closed: boolean; closes_at: string | null }[];
   const pollIds = pollRows.map((p) => p.id);
@@ -199,6 +218,8 @@ export async function hydrateMessages(ctx: PortalCtx, rows: MsgRow[]): Promise<C
       editedAt: r.edited_at,
       deletedAt: r.deleted_at,
       createdAt: r.created_at,
+      pinnedAt: gone ? null : r.pinned_at,
+      starred: starred.has(r.id),
       attachments: gone ? [] : ((atts ?? []) as { id: string; message_id: string; name: string; mime: string; size: number }[]).filter((a) => a.message_id === r.id).map((a) => ({ id: a.id, name: a.name, mime: a.mime, size: Number(a.size) })),
       reactions: gone ? [] : reactions,
       poll: gone ? null : pollByMsg.get(r.id) ?? null,

@@ -6,15 +6,18 @@ import Avatar from "./Avatar";
 import Composer, { type ComposerHandle } from "./Composer";
 import CommIcon from "./CommIcons";
 import MessageItem from "./MessageItem";
+import ForwardDialog from "./ForwardDialog";
 import PollDialog from "./PollDialog";
+import { findCommand, parseAvailability, parseCommand, parsePollArgs, resolveMember, type CommUi, type CommandResult } from "./commands";
+import { PRESENCE_LABEL, lastSeenLabel, presenceOf } from "./presence";
 import { fmtDayLabel, sameDay } from "./format";
 import type { Comm, LocalMessage } from "./useComm";
 import { conversationTitle, peerOf } from "./names";
 import c from "./comm.module.css";
 
-type Props = { comm: Comm; conv: CommConversation; onBack: () => void; onInfo: () => void; infoOpen: boolean };
+type Props = { comm: Comm; conv: CommConversation; ui: CommUi; onBack: () => void; onInfo: () => void; infoOpen: boolean };
 
-export default function ChatView({ comm, conv, onBack, onInfo, infoOpen }: Props) {
+export default function ChatView({ comm, conv, ui, onBack, onInfo, infoOpen }: Props) {
   const me = comm.me as CommMember;
   const thread = comm.threads[conv.id];
   const messages = useMemo(() => thread?.messages ?? [], [thread]);
@@ -33,6 +36,7 @@ export default function ChatView({ comm, conv, onBack, onInfo, infoOpen }: Props
   const [highlight, setHighlight] = useState("");
   const [fresh, setFresh] = useState(0);
   const [confirmDel, setConfirmDel] = useState<LocalMessage | null>(null);
+  const [forward, setForward] = useState<LocalMessage | null>(null);
 
   const peer = peerOf(conv, me.id, comm.teamMap);
   const title = conversationTitle(conv, me.id, comm.teamMap);
@@ -107,15 +111,157 @@ export default function ChatView({ comm, conv, onBack, onInfo, infoOpen }: Props
     setReply(null);
   };
 
+  const presence = presenceOf(peer, comm.online);
+  const names = useMemo(() => comm.team.map((m) => m.name), [comm.team]);
+  const pins = comm.pins[conv.id] ?? [];
+  const lastPin = pins[pins.length - 1];
+
   const status = peer
     ? typingNames.length > 0
       ? "schreibt …"
-      : comm.online.has(peer.id)
-        ? "online"
-        : "offline"
+      : presence === "offline"
+        ? lastSeenLabel(peer.lastSeenAt)
+        : PRESENCE_LABEL[presence]
     : typingNames.length > 0
       ? `${typingNames.join(", ")} ${typingNames.length > 1 ? "schreiben" : "schreibt"} …`
       : `${conv.participants.length} Mitglieder`;
+
+  const runCommand = (raw: string): CommandResult => {
+    const cmd = parseCommand(raw);
+    if (!cmd) return "keep";
+    const def = findCommand(cmd.name);
+    if (!def) {
+      comm.flash(`Unbekannter Befehl «/${cmd.name}». Mit /help siehst du alle Befehle.`);
+      return "keep";
+    }
+    if (def.scope && conv.kind !== "group") {
+      comm.flash("Dieser Befehl funktioniert nur in Gruppen.");
+      return "keep";
+    }
+    if (def.scope === "group-admin" && !isAdmin) {
+      comm.flash("Dafür brauchst du Admin-Rechte in dieser Gruppe.");
+      return "keep";
+    }
+    const rest = cmd.rest;
+    const needText = (format: string) => {
+      comm.flash(`Format: ${format}`);
+      return "keep" as const;
+    };
+    const sendText = (body: string) => {
+      void comm.send(conv.id, { body, replyTo: reply?.id ?? null });
+      setReply(null);
+      stick.current = true;
+      return "clear" as const;
+    };
+    switch (def.name) {
+      case "poll": {
+        if (!rest) {
+          setPoll(true);
+          return "clear";
+        }
+        const parsed = parsePollArgs(rest);
+        if (!parsed.ok) {
+          comm.flash(parsed.error);
+          return "keep";
+        }
+        void comm.send(conv.id, { poll: parsed.poll, replyTo: reply?.id ?? null });
+        setReply(null);
+        stick.current = true;
+        return "clear";
+      }
+      case "me":
+        return rest ? sendText(`_${me.name} ${rest}_`) : needText("/me Text");
+      case "shrug":
+        return sendText(`${rest} ¯\\_(ツ)_/¯`.trim());
+      case "datum":
+        return { text: new Intl.DateTimeFormat("de-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()) };
+      case "zeit":
+        return { text: new Intl.DateTimeFormat("de-CH", { hour: "2-digit", minute: "2-digit" }).format(new Date()) + " Uhr" };
+      case "mute":
+      case "unmute":
+        void comm.patchConv(conv.id, { action: "mute", value: def.name === "mute" }).then((ok) => ok && comm.flash(def.name === "mute" ? "Chat stummgeschaltet." : "Stummschaltung aufgehoben."));
+        return "clear";
+      case "pin":
+      case "unpin":
+        void comm.patchConv(conv.id, { action: "pin", value: def.name === "pin" }).then((ok) => ok && comm.flash(def.name === "pin" ? "Chat angeheftet." : "Anheftung gelöst."));
+        return "clear";
+      case "info":
+        ui.toggleInfo();
+        return "clear";
+      case "angeheftet":
+        ui.toggleInfo(true);
+        return "clear";
+      case "rename":
+        if (!rest) return needText("/rename Neuer Name");
+        void comm.patchConv(conv.id, { action: "rename", title: rest });
+        return "clear";
+      case "beschreibung":
+        if (!rest) return needText("/beschreibung Text");
+        void comm.patchConv(conv.id, { action: "rename", title: conv.title ?? "Gruppe", description: rest });
+        return "clear";
+      case "add":
+      case "remove": {
+        const found = resolveMember(rest, comm.team, me.id);
+        if (!found.ok) {
+          comm.flash(found.error);
+          return "keep";
+        }
+        const inGroup = conv.participants.some((x) => x.id === found.member.id);
+        if (def.name === "add" && inGroup) {
+          comm.flash(`${found.member.name} ist bereits in der Gruppe.`);
+          return "keep";
+        }
+        if (def.name === "remove" && !inGroup) {
+          comm.flash(`${found.member.name} ist nicht in der Gruppe.`);
+          return "keep";
+        }
+        void comm.patchConv(conv.id, def.name === "add" ? { action: "add", userIds: [found.member.id] } : { action: "remove", userId: found.member.id });
+        return "clear";
+      }
+      case "leave":
+        void comm.patchConv(conv.id, { action: "leave" });
+        return "clear";
+      case "dm": {
+        const found = resolveMember(rest, comm.team, me.id);
+        if (!found.ok) {
+          comm.flash(found.error);
+          return "keep";
+        }
+        void comm.startDm(found.member.id);
+        return "clear";
+      }
+      case "neu":
+        ui.openNew("dm");
+        return "clear";
+      case "gruppe":
+        ui.openNew("group", rest);
+        return "clear";
+      case "suche":
+        if (!rest) return needText("/suche Text");
+        ui.search(rest);
+        return "clear";
+      case "gespeichert":
+        ui.openSaved();
+        return "clear";
+      case "gelesen":
+        void comm.markAllRead();
+        return "clear";
+      case "help":
+        ui.openHelp();
+        return "clear";
+      case "status": {
+        const a = parseAvailability(rest);
+        if (!a) return needText("/status verfügbar | beschäftigt | abwesend");
+        void comm.saveProfile({ availability: a }).then((ok) => ok && comm.flash("Status gesetzt."));
+        return "clear";
+      }
+      case "profil":
+        ui.openProfile(me.id);
+        return "clear";
+      default:
+        return "keep";
+    }
+  };
 
   return (
     <section
@@ -139,15 +285,38 @@ export default function ChatView({ comm, conv, onBack, onInfo, infoOpen }: Props
         <button type="button" className={`${c.iconBtn} ${c.backBtn}`} onClick={onBack} aria-label="Zurück">
           <CommIcon name="back" />
         </button>
-        <Avatar member={peer} label={title} group={conv.kind === "group"} size={42} online={peer ? comm.online.has(peer.id) : undefined} />
-        <div className={c.chatTitle}>
-          <h2>{title}</h2>
-          <span data-live={typingNames.length > 0 || (peer && comm.online.has(peer.id)) ? "true" : "false"}>{status}</span>
-        </div>
+        <button type="button" className={c.headMain} onClick={() => (peer ? ui.openProfile(peer.id) : onInfo())} aria-label="Profil öffnen">
+          <Avatar member={peer} label={title} group={conv.kind === "group"} size={42} presence={peer ? presence : undefined} />
+          <span className={c.chatTitle}>
+            <h2>
+              {title}
+              {peer && <em className={c.roleChip} data-admin={peer.isAdmin ? "true" : "false"}>{peer.position}</em>}
+            </h2>
+            <span data-live={typingNames.length > 0 || (peer && presence !== "offline") ? "true" : "false"}>{status}</span>
+          </span>
+        </button>
+        <button type="button" className={c.iconBtn} onClick={ui.openHelp} aria-label="Befehle" title="Befehle (/)">
+          <CommIcon name="slash" />
+        </button>
         <button type="button" className={c.iconBtn} data-active={infoOpen ? "true" : "false"} onClick={onInfo} aria-label="Details" title="Details">
           <CommIcon name={conv.kind === "group" ? "users" : "info"} />
         </button>
       </header>
+
+      {lastPin && (
+        <button type="button" className={c.pinBanner} onClick={() => jump(lastPin.id)}>
+          <CommIcon name="pin" />
+          <span className={c.pinText}>
+            <strong>{pins.length > 1 ? `Angeheftet (${pins.length})` : "Angeheftet"}</strong>
+            <span>{lastPin.body || (lastPin.poll ? `Abstimmung: ${lastPin.poll.question}` : "Anhang")}</span>
+          </span>
+          {pins.length > 1 && (
+            <span className={c.pinAll} onClick={(e) => { e.stopPropagation(); ui.toggleInfo(true); }} role="button" tabIndex={0}>
+              Alle
+            </span>
+          )}
+        </button>
+      )}
 
       <div className={c.messages} ref={listRef} onScroll={onScroll}>
         {thread?.hasMore && (
@@ -190,6 +359,12 @@ export default function ChatView({ comm, conv, onBack, onInfo, infoOpen }: Props
                 onJump={jump}
                 onImage={(src, name) => setLightbox({ src, name })}
                 onCopy={(t) => void navigator.clipboard?.writeText(t).then(() => comm.flash("Kopiert."))}
+                onPin={(x, v) => void comm.pinMessage(x, v)}
+                onStar={(x, v) => void comm.starMessage(x, v)}
+                onForward={setForward}
+                onProfile={ui.openProfile}
+                names={names}
+                online={comm.online}
               />
             </div>
           );
@@ -214,9 +389,13 @@ export default function ChatView({ comm, conv, onBack, onInfo, infoOpen }: Props
       <Composer
         key={conv.id}
         ref={composerRef}
-        convId={conv.id}
+        conv={conv}
+        meId={me.id}
         draft={drafts.current[conv.id] ?? ""}
+        team={comm.team}
         teamMap={comm.teamMap}
+        onCommand={runCommand}
+        onHelp={ui.openHelp}
         replyTo={reply}
         editing={editing}
         onDraft={(t) => { drafts.current[conv.id] = t; }}
@@ -240,6 +419,7 @@ export default function ChatView({ comm, conv, onBack, onInfo, infoOpen }: Props
           <span>Dateien hier ablegen zum Senden</span>
         </div>
       )}
+      {forward && <ForwardDialog comm={comm} msg={forward} onClose={() => setForward(null)} />}
       {poll && <PollDialog onClose={() => setPoll(false)} onCreate={sendPoll} />}
       {lightbox && (
         <div className={c.lightbox} onClick={() => setLightbox(null)} role="dialog" aria-modal="true" aria-label={lightbox.name}>

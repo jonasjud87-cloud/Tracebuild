@@ -5,6 +5,8 @@ import { COMM_EMOJIS, type CommMember } from "@/lib/comm/types";
 import Avatar from "./Avatar";
 import CommIcon from "./CommIcons";
 import PollCard from "./PollCard";
+import RichText from "./RichText";
+import { presenceOf } from "./presence";
 import { fmtSize, fmtTime } from "./format";
 import type { LocalMessage } from "./useComm";
 import c from "./comm.module.css";
@@ -26,6 +28,12 @@ type Props = {
   onJump: (id: string) => void;
   onImage: (src: string, name: string) => void;
   onCopy: (text: string) => void;
+  onPin: (m: LocalMessage, value: boolean) => void;
+  onStar: (m: LocalMessage, value: boolean) => void;
+  onForward: (m: LocalMessage) => void;
+  onProfile: (userId: string) => void;
+  names: string[];
+  online: Set<string>;
 };
 
 const isImage = (mime: string) => mime.startsWith("image/") && mime !== "image/svg+xml";
@@ -33,19 +41,23 @@ const isImage = (mime: string) => mime.startsWith("image/") && mime !== "image/s
 export default function MessageItem(p: Props) {
   const { msg, me, teamMap, isGroup, isAdmin, showHead } = p;
   const [picker, setPicker] = useState(false);
+  const [menu, setMenu] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const own = msg.senderId === me.id;
   const sender = msg.senderId ? teamMap.get(msg.senderId) : undefined;
   const gone = msg.deletedAt !== null;
 
   useEffect(() => {
-    if (!picker) return;
+    if (!picker && !menu) return;
     const off = (e: MouseEvent) => {
-      if (barRef.current && !barRef.current.contains(e.target as Node)) setPicker(false);
+      if (barRef.current && !barRef.current.contains(e.target as Node)) {
+        setPicker(false);
+        setMenu(false);
+      }
     };
     document.addEventListener("mousedown", off);
     return () => document.removeEventListener("mousedown", off);
-  }, [picker]);
+  }, [picker, menu]);
 
   if (msg.kind === "system") {
     return (
@@ -60,7 +72,7 @@ export default function MessageItem(p: Props) {
 
   return (
     <div className={c.row} data-own={own ? "true" : "false"} data-head={showHead ? "true" : "false"} data-hl={p.highlighted ? "true" : "false"} id={`m-${msg.id}`}>
-      {!own && isGroup && <div className={c.rowAvatar}>{showHead ? <Avatar member={sender} label={sender?.name ?? "?"} size={32} /> : <span style={{ width: 32 }} />}</div>}
+      {!own && isGroup && <div className={c.rowAvatar}>{showHead ? <button type="button" className={c.avatarBtn} onClick={() => sender && p.onProfile(sender.id)} aria-label={`Profil von ${sender?.name ?? "?"}`}><Avatar member={sender} label={sender?.name ?? "?"} size={32} presence={presenceOf(sender, p.online)} /></button> : <span style={{ width: 32 }} />}</div>}
       <div className={c.bubbleWrap}>
         {!own && isGroup && showHead && <span className={c.senderName} style={{ color: sender?.color }}>{sender?.name ?? "Ehemalige:r"}</span>}
         <div className={c.bubble} data-own={own ? "true" : "false"} data-gone={gone ? "true" : "false"} data-status={msg.status ?? "ok"}>
@@ -105,10 +117,16 @@ export default function MessageItem(p: Props) {
                   })}
                 </div>
               )}
-              {msg.kind === "text" && msg.body && <p className={c.text}>{msg.body}</p>}
+              {msg.kind === "text" && msg.body && (
+                <p className={c.text}>
+                  <RichText text={msg.body} names={p.names} meName={me.name} />
+                </p>
+              )}
             </>
           )}
           <span className={c.meta}>
+            {msg.pinnedAt && !gone && <CommIcon name="pin" className={c.metaIcon} />}
+            {msg.starred && !gone && <CommIcon name="star" className={`${c.metaIcon} ${c.metaStar}`} />}
             {msg.editedAt && !gone && <em>bearbeitet</em>}
             <time>{fmtTime(msg.createdAt)}</time>
             {own && !gone && <CommIcon name={msg.status === "sending" ? "check" : "checks"} className={c.tick} />}
@@ -140,28 +158,19 @@ export default function MessageItem(p: Props) {
         )}
 
         {!gone && !msg.status && (
-          <div className={c.actions} ref={barRef} data-open={picker ? "true" : "false"}>
-            <button type="button" className={c.actionBtn} onClick={() => setPicker((v) => !v)} aria-label="Reagieren" title="Reagieren">
+          <div className={c.actions} ref={barRef} data-open={picker || menu ? "true" : "false"}>
+            <button type="button" className={c.actionBtn} onClick={() => { setMenu(false); setPicker((v) => !v); }} aria-label="Reagieren" title="Reagieren">
               <CommIcon name="smile" />
             </button>
             <button type="button" className={c.actionBtn} onClick={() => p.onReply(msg)} aria-label="Antworten" title="Antworten">
               <CommIcon name="reply" />
             </button>
-            {msg.kind === "text" && msg.body && (
-              <button type="button" className={c.actionBtn} onClick={() => p.onCopy(msg.body)} aria-label="Kopieren" title="Kopieren">
-                <CommIcon name="copy" />
-              </button>
-            )}
-            {canEdit && (
-              <button type="button" className={c.actionBtn} onClick={() => p.onEdit(msg)} aria-label="Bearbeiten" title="Bearbeiten">
-                <CommIcon name="edit" />
-              </button>
-            )}
-            {canDelete && (
-              <button type="button" className={c.actionBtn} data-danger="true" onClick={() => p.onDelete(msg)} aria-label="Löschen" title="Löschen">
-                <CommIcon name="trash" />
-              </button>
-            )}
+            <button type="button" className={c.actionBtn} data-on={msg.starred ? "true" : "false"} onClick={() => p.onStar(msg, !msg.starred)} aria-label={msg.starred ? "Nicht mehr speichern" : "Speichern"} title={msg.starred ? "Aus Gespeichert entfernen" : "Speichern"}>
+              <CommIcon name="star" />
+            </button>
+            <button type="button" className={c.actionBtn} onClick={() => { setPicker(false); setMenu((v) => !v); }} aria-label="Mehr" title="Mehr">
+              <CommIcon name="more" />
+            </button>
             {picker && (
               <div className={c.emojiPop}>
                 {COMM_EMOJIS.map((e) => (
@@ -177,6 +186,43 @@ export default function MessageItem(p: Props) {
                   </button>
                 ))}
               </div>
+            )}
+            {menu && (
+              <ul className={c.menu} role="menu">
+                {msg.kind === "text" && msg.body && (
+                  <li>
+                    <button type="button" role="menuitem" onClick={() => { p.onCopy(msg.body); setMenu(false); }}>
+                      <CommIcon name="copy" /> Kopieren
+                    </button>
+                  </li>
+                )}
+                {msg.kind === "text" && msg.body && (
+                  <li>
+                    <button type="button" role="menuitem" onClick={() => { p.onForward(msg); setMenu(false); }}>
+                      <CommIcon name="forward" /> Weiterleiten
+                    </button>
+                  </li>
+                )}
+                <li>
+                  <button type="button" role="menuitem" onClick={() => { p.onPin(msg, !msg.pinnedAt); setMenu(false); }}>
+                    <CommIcon name="pin" /> {msg.pinnedAt ? "Nicht mehr anheften" : "Im Chat anheften"}
+                  </button>
+                </li>
+                {canEdit && (
+                  <li>
+                    <button type="button" role="menuitem" onClick={() => { p.onEdit(msg); setMenu(false); }}>
+                      <CommIcon name="edit" /> Bearbeiten
+                    </button>
+                  </li>
+                )}
+                {canDelete && (
+                  <li>
+                    <button type="button" role="menuitem" data-danger="true" onClick={() => { p.onDelete(msg); setMenu(false); }}>
+                      <CommIcon name="trash" /> Löschen
+                    </button>
+                  </li>
+                )}
+              </ul>
             )}
           </div>
         )}
