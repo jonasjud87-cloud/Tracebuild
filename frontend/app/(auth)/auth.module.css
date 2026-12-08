@@ -503,7 +503,7 @@
   }
 }
 
-@media (max-height: 720px) {
+@media (max-height: 720px) and (max-width: 959px) {
   .brand {
     position: absolute;
   }

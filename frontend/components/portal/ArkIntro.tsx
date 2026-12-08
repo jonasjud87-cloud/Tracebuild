@@ -7,11 +7,11 @@ import { HUB_INTRO_KEY } from "./portal-data";
 import styles from "./portal.module.css";
 
 const T_BIG = 3.4;
-const T_FLY = 5.2;
-const T_VEIL_FROM = 3.3;
-const T_VEIL_TO = 4.6;
-const T_DONE = 6.8;
-const T_SKIP = 4.7;
+const T_FLY = 4.8;
+const T_VEIL_FROM = 5.5;
+const T_VEIL_TO = 6.5;
+const T_DONE = 7.1;
+const T_SKIP = 4.2;
 
 type Particle = LogoPoint & {
   x: number;
