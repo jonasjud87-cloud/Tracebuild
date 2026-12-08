@@ -111,7 +111,7 @@ export default function AnalysisDetail({ row, stale, now, orphanMinutes, busy, e
         role="dialog"
         aria-modal="true"
         aria-labelledby="analysis-detail-title"
-        className="tbb-slide fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col rounded-l-[20px] rounded-r-none tba-glass tba-glass--modal"
+        className="tbb-slide fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col rounded-l-[var(--radius)] rounded-r-none tba-glass tba-glass--modal"
       >
         <header className="flex items-start justify-between gap-3 border-b border-[rgba(21,20,20,.08)] p-5">
           <div className="min-w-0 space-y-2">

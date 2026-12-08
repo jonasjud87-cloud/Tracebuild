@@ -93,9 +93,10 @@ select option:focus {
   --tb-warn-bright: #7a4f00;
   --tb-ok-bright: #136a40;
 
-  --tb-r-chip: 8px;
-  --tb-r-btn: 12px;
-  --tb-r-container: 24px;
+  --radius: 28px;
+  --tb-r-chip: 999px;
+  --tb-r-btn: 999px;
+  --tb-r-container: var(--radius);
   --tb-r-pill: 999px;
 
   --tb-lift: 0 1px 2px rgba(21, 20, 20, 0.04), 0 10px 30px rgba(21, 20, 20, 0.07);

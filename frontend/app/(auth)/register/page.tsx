@@ -56,7 +56,7 @@ export default function RegisterPage() {
         <Image
           className={styles.mark}
           src="/landing/logo-tb-dark.svg"
-          alt="TraceBuild"
+          alt="TRACEBUILD"
           width={40}
           height={61}
           unoptimized

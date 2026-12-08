@@ -134,7 +134,7 @@ export default function NewProjectModal({ onClose, onCreated }: Props) {
           )}
           {identityDropped && (
             <p className={css.warn}>
-              Von Hand geändert: Das Grundstück aus der Suche gilt nicht mehr. TraceBuild sucht es anhand Ihrer Angaben.
+              Von Hand geändert: Das Grundstück aus der Suche gilt nicht mehr. Tracebuild sucht es anhand Ihrer Angaben.
             </p>
           )}
 
@@ -177,7 +177,7 @@ export default function NewProjectModal({ onClose, onCreated }: Props) {
           <Field label="Bauzone" hint="(optional)">
             <TextInput value={bauzone} onChange={setBauzone} placeholder="z.B. W2" />
             <p className={css.note}>
-              TraceBuild ermittelt die Zone nach dem Anlegen aus dem ÖREB-Kataster. Ihre Angabe gilt nur, wenn der Kataster keine sichere Zone liefert.
+              Tracebuild ermittelt die Zone nach dem Anlegen aus dem ÖREB-Kataster. Ihre Angabe gilt nur, wenn der Kataster keine sichere Zone liefert.
             </p>
           </Field>
 

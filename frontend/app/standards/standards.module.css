@@ -61,7 +61,7 @@
   isolation: isolate;
   overflow: hidden;
   background: #151414;
-  border-radius: 0 0 28px 28px;
+  border-radius: 0 0 var(--radius, 28px) var(--radius, 28px);
   padding: 26px 0 124px;
 }
 
@@ -127,7 +127,7 @@
   font-weight: 500;
   color: #ffffff;
   text-decoration: none;
-  border-radius: 10px;
+  border-radius: 999px;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -220,7 +220,7 @@
 
 .glass {
   position: relative;
-  border-radius: 20px;
+  border-radius: var(--radius, 28px);
   background: #ffffff;
   border: 1px solid var(--line);
   box-shadow: var(--card-shadow);
@@ -241,7 +241,7 @@
   gap: 18px;
   min-width: 0;
   padding: 22px 24px;
-  border-radius: 20px;
+  border-radius: var(--radius, 28px);
   animation: rise 0.55s var(--ease) backwards;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -295,7 +295,7 @@
   min-height: 52px;
   padding: 0 24px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 999px;
   font: inherit;
   font-size: 16px;
   font-weight: 700;
@@ -321,7 +321,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  border-radius: 14px;
+  border-radius: var(--radius, 28px);
   background: #ffffff;
   border: 1px solid #8c8b8e;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -363,7 +363,7 @@
   min-height: 52px;
   padding: 0 16px 0 46px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--radius, 28px);
   background: transparent;
   font: inherit;
   font-size: 16px;
@@ -423,7 +423,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(21, 20, 20, 0.35);
-  border-radius: 12px;
+  border-radius: 999px;
   color: #151414;
   background: #ffffff;
   cursor: pointer;
@@ -458,7 +458,7 @@
   min-height: 200px;
   padding: 20px;
   border: 2px dashed #7d7261;
-  border-radius: 20px;
+  border-radius: var(--radius, 28px);
   font: inherit;
   text-align: center;
   color: #151414;
@@ -525,7 +525,7 @@
   width: 100%;
   min-height: 46px;
   padding: 0 14px;
-  border-radius: 12px;
+  border-radius: var(--radius, 28px);
   border: 1px solid #8c8b8e;
   background: #ffffff;
   font: inherit;
@@ -563,7 +563,7 @@ select.input {
 .notice {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius, 28px);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.45;
@@ -588,7 +588,7 @@ select.input {
   min-height: 48px;
   padding: 0 28px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 999px;
   font: inherit;
   font-size: 16px;
   font-weight: 700;
@@ -616,7 +616,7 @@ select.input {
   min-height: 40px;
   padding: 0 16px;
   border: 1.5px solid #151414;
-  border-radius: 10px;
+  border-radius: 999px;
   font: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -667,7 +667,7 @@ select.input {
 
 .row {
   position: relative;
-  border-radius: 18px;
+  border-radius: var(--radius, 28px);
   padding: 12px 18px 12px 12px;
   background: #ffffff;
   border: 1px solid var(--line);
@@ -786,7 +786,7 @@ select.input {
   height: 560px;
   margin-top: 14px;
   border: 1px solid rgba(21, 20, 20, 0.2);
-  border-radius: 12px;
+  border-radius: var(--radius, 28px);
   background: #f6f3ee;
 }
 
@@ -806,7 +806,7 @@ select.input {
 .hint {
   margin: 12px 0 0 66px;
   padding: 12px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius, 28px);
 }
 
 .hintInfo {
@@ -852,7 +852,7 @@ select.input {
 
 .skel {
   height: 74px;
-  border-radius: 18px;
+  border-radius: var(--radius, 28px);
   background: #ffffff;
   border: 1px solid var(--line);
   animation: pulse 1.4s ease-in-out infinite;
@@ -861,7 +861,7 @@ select.input {
 .skelBar {
   display: block;
   height: 12px;
-  border-radius: 6px;
+  border-radius: var(--radius, 28px);
   background: rgba(21, 20, 20, 0.07);
 }
 
@@ -876,7 +876,7 @@ select.input {
 .empty {
   padding: 56px 24px;
   text-align: center;
-  border-radius: 22px;
+  border-radius: var(--radius, 28px);
 }
 
 .emptyMain {
@@ -930,7 +930,7 @@ select.input {
 
   .hero {
     padding: 14px 0 100px;
-    border-radius: 0 0 22px 22px;
+    border-radius: 0 0 var(--radius, 28px) var(--radius, 28px);
   }
 
   .kpis {
@@ -979,7 +979,7 @@ select.input {
   .iconBox {
     width: 44px;
     height: 44px;
-    border-radius: 13px;
+    border-radius: var(--radius, 28px);
   }
 
   .kpiValue {
@@ -1035,7 +1035,7 @@ select.input {
   .fileIcon {
     width: 40px;
     height: 40px;
-    border-radius: 12px;
+    border-radius: var(--radius, 28px);
   }
 
   .actions {
@@ -1236,7 +1236,7 @@ select.input {
 .intro {
   margin: 0 0 22px;
   padding: 18px 22px;
-  border-radius: 18px;
+  border-radius: var(--radius, 28px);
   background: #ffffff;
   border: 1px solid var(--line);
   box-shadow: var(--card-shadow);
@@ -1349,7 +1349,7 @@ select.input {
   gap: 8px;
   padding: 8px 12px;
   border: 1px solid #8c8b8e;
-  border-radius: 10px;
+  border-radius: var(--radius, 28px);
   background: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -1385,7 +1385,7 @@ select.input {
 .company {
   margin: 12px 0 0 66px;
   padding: 14px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius, 28px);
   background: #f6f3ee;
   border-left: 4px solid #151414;
 }

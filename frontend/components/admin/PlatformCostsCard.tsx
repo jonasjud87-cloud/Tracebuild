@@ -53,7 +53,7 @@ export default function PlatformCostsCard() {
         <div className="max-w-2xl">
           <h3 className="text-base font-semibold text-[#151414]">Plattformkosten</h3>
           <p className="mt-1 text-sm text-[#5f5f64]">
-            Kosten, die TraceBuild selbst trägt und keiner Organisation zugeordnet sind. Sie stehen nicht in der Kostenübersicht der Kunden oben.
+            Kosten, die Tracebuild selbst trägt und keiner Organisation zugeordnet sind. Sie stehen nicht in der Kostenübersicht der Kunden oben.
           </p>
         </div>
         <p className="text-right text-sm text-[#46464a]">

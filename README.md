@@ -1,4 +1,4 @@
-﻿# TraceBuild
+﻿# Tracebuild
 
 KI-Prüfung von Bauplänen gegen die Vorschriften, die für eine Parzelle gelten (ÖREB-Kataster, Bundes-, Kantons- und
 Gemeindenormen, Unternehmensnormen). Markt: Schweiz und Liechtenstein.

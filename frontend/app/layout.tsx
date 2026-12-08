@@ -3,19 +3,19 @@ import { inter, archivo } from "@/lib/fonts";
 import "./globals.css";
 
 const SITE_URL = "https://www.tracebuild.ch";
-const TITLE = "TRACEBUILD - Softwarelösungen für Fachbereiche";
+const TITLE = "Tracebuild - Softwarelösungen für Fachbereiche";
 const DESCRIPTION =
-  "TRACEBUILD entwickelt Softwarelösungen für Fachbereiche mit hohen Ansprüchen an Genauigkeit und Nachvollziehbarkeit. Erste Lösung: TRACEBUILD Architect.";
+  "Tracebuild entwickelt Softwarelösungen für Fachbereiche mit hohen Ansprüchen an Genauigkeit und Nachvollziehbarkeit. Erste Lösung: Tracebuild Architect.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
-  applicationName: "TRACEBUILD",
+  applicationName: "Tracebuild",
   openGraph: {
     type: "website",
     locale: "de_CH",
-    siteName: "TRACEBUILD",
+    siteName: "Tracebuild",
     title: TITLE,
     description: DESCRIPTION,
     url: SITE_URL,

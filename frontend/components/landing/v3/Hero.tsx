@@ -22,7 +22,7 @@ export default function Hero() {
           Normen einhalten.
         </h1>
         <p className={styles.lead}>
-          TRACEBUILD prüft Ihre Zeichnungen, gleicht sie mit geltenden Normen und Vorschriften ab und macht
+          Tracebuild prüft Ihre Zeichnungen, gleicht sie mit geltenden Normen und Vorschriften ab und macht
           Abweichungen sichtbar – präzise, verständlich und nachvollziehbar.
         </p>
         <div className={styles.actions}>

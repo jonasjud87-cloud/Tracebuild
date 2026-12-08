@@ -34,7 +34,7 @@
   --tba-nav-active: #cbbfae;
   --tba-shadow: 0 1px 2px rgba(21, 20, 20, .04), 0 10px 30px rgba(21, 20, 20, .07);
   --tba-shadow-hover: 0 18px 44px rgba(21, 20, 20, .14);
-  --tba-radius-card: 20px;
+  --tba-radius-card: var(--radius, 28px);
   --tba-radius-pill: 999px;
   --tba-font: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   color: var(--tba-text);
@@ -172,7 +172,7 @@
   background: #ffffff;
   color: #151414;
   border: 1px solid #8c8b8e;
-  border-radius: 12px;
+  border-radius: var(--radius, 28px);
   padding: .625rem .875rem;
   font-size: .9375rem;
   transition: border-color .2s ease, box-shadow .2s ease;
@@ -248,7 +248,7 @@
 
 .tba-skel {
   background: rgba(21, 20, 20, .07);
-  border-radius: 8px;
+  border-radius: var(--radius, 28px);
 }
 
 .tba-scroll-x {
@@ -310,7 +310,7 @@ html:has(.tba)::-webkit-scrollbar-corner,
 }
 
 :where(.tba-glass) {
-  border-radius: var(--tba-radius-card, 20px);
+  border-radius: var(--tba-radius-card, var(--radius, 28px));
 }
 
 :where(.tba-glass:not(.fixed):not(.absolute):not(.sticky)) {
@@ -425,7 +425,7 @@ html:has(.tba)::-webkit-scrollbar-corner,
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  border-radius: 12px;
+  border-radius: 999px;
   background: #151414;
   color: #ffffff;
   padding: .625rem 1.125rem;
@@ -453,7 +453,7 @@ html:has(.tba)::-webkit-scrollbar-corner,
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  border-radius: 12px;
+  border-radius: 999px;
   background: #ffffff;
   border: 1.5px solid #151414;
   color: #151414;
@@ -479,7 +479,7 @@ html:has(.tba)::-webkit-scrollbar-corner,
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  border-radius: 12px;
+  border-radius: 999px;
   background: #b42318;
   color: #ffffff;
   padding: .625rem 1.125rem;
@@ -507,7 +507,7 @@ html:has(.tba)::-webkit-scrollbar-corner,
   overflow: hidden;
   background: #151414;
   color: #ffffff;
-  border-radius: 28px;
+  border-radius: var(--radius, 28px);
 }
 
 .tba-hero__photo {
@@ -536,7 +536,7 @@ html:has(.tba)::-webkit-scrollbar-corner,
 }
 
 .tba-hero--compact {
-  border-radius: 24px;
+  border-radius: var(--radius, 28px);
 }
 
 @keyframes tba-hero-zoom {

@@ -12,16 +12,16 @@ import Product from "@/components/landing/v3/Product";
 import Quality from "@/components/landing/v3/Quality";
 import Footer from "@/components/landing/v3/Footer";
 
-const TITLE = "TRACEBUILD Architect - Zeichnungen prüfen, Normen einhalten";
+const TITLE = "Tracebuild Architect - Zeichnungen prüfen, Normen einhalten";
 const DESCRIPTION =
-  "Pläne als PDF hochladen, KI-Prüfung gegen geltende Normen, eine klare Übersicht der Befunde. TRACEBUILD Architect prüft - ändern und freigeben bleibt bei Ihrem Team.";
+  "Pläne als PDF hochladen, KI-Prüfung gegen geltende Normen, eine klare Übersicht der Befunde. Tracebuild Architect prüft - ändern und freigeben bleibt bei Ihrem Team.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://architect.tracebuild.ch"),
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "https://architect.tracebuild.ch" },
-  openGraph: { type: "website", locale: "de_CH", siteName: "TRACEBUILD", title: TITLE, description: DESCRIPTION, url: "https://architect.tracebuild.ch" },
+  openGraph: { type: "website", locale: "de_CH", siteName: "Tracebuild", title: TITLE, description: DESCRIPTION, url: "https://architect.tracebuild.ch" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

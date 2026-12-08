@@ -290,7 +290,7 @@ function MembersPanel({
       className="fixed inset-0 z-50 flex items-start justify-end tba-scrim tbb-fade"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="rounded-l-[20px] rounded-r-none tba-glass tba-glass--modal h-full tbb-slide w-full max-w-sm p-6 overflow-y-auto flex flex-col gap-5">
+      <div className="rounded-l-[var(--radius)] rounded-r-none tba-glass tba-glass--modal h-full tbb-slide w-full max-w-sm p-6 overflow-y-auto flex flex-col gap-5">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[13px] font-semibold text-[#46464a] uppercase tracking-widest">Mitglieder</p>
@@ -548,7 +548,7 @@ export default function OrgAdminPage() {
               </svg>
             </button>
             <LogoMark className="h-7 w-[18px] flex-shrink-0" />
-            <span className="tba-brand">TraceBuild</span>
+            <span className="tba-brand">TRACEBUILD</span>
             <span className="hidden text-sm font-semibold text-white/70 sm:inline">· Organisation verwalten</span>
           </div>
           <div className="flex items-center gap-2">

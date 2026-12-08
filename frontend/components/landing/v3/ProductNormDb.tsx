@@ -189,7 +189,7 @@ export default function ProductNormDb({
                       fontVariantNumeric: "tabular-nums",
                       color: "var(--tb-accent)",
                       border: "1px solid var(--tb-border)",
-                      borderRadius: 6,
+                      borderRadius: "var(--radius, 28px)",
                       padding: "1px 6px",
                     }}
                   >
@@ -235,7 +235,7 @@ export default function ProductNormDb({
                 </div>
                 <div style={{ flex: 1, overflowY: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                    <span style={{ fontSize: 11, fontWeight: 600, color: "var(--tb-accent)", border: "1px solid var(--tb-border)", borderRadius: 6, padding: "2px 7px", fontVariantNumeric: "tabular-nums" }}>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: "var(--tb-accent)", border: "1px solid var(--tb-border)", borderRadius: "var(--radius, 28px)", padding: "2px 7px", fontVariantNumeric: "tabular-nums" }}>
                       {norm.code}
                     </span>
                     <span style={{ fontSize: 10, color: "var(--tb-info)" }}>aktualisiert {norm.updated}</span>

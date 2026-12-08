@@ -2,7 +2,7 @@ import Image from "next/image";
 import styles from "./Approach.module.css";
 
 const STEPS = [
-  { n: "01", t: "PDF hochladen", d: "TRACEBUILD prüft den Plan gegen relevante Normen und Vorschriften." },
+  { n: "01", t: "PDF hochladen", d: "Tracebuild prüft den Plan gegen relevante Normen und Vorschriften." },
   { n: "02", t: "Klare Übersicht", d: "Erkennen Sie sofort, was passt, kritisch ist oder geprüft werden sollte." },
   { n: "03", t: "Volle Kontrolle", d: "Ihre Zeichnung bleibt unverändert. Die Freigabe liegt bei Ihnen." },
 ];

@@ -33,7 +33,7 @@
   min-height: 48px;
   padding: 8px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius, 28px);
   text-align: left;
   font: inherit;
   color: var(--ink);
@@ -231,7 +231,7 @@
   max-width: min(80%, 760px);
   min-width: 0;
   padding: 12px 16px;
-  border-radius: 18px;
+  border-radius: var(--radius, 28px);
   overflow-wrap: anywhere;
 }
 
@@ -301,7 +301,7 @@
   align-items: flex-start;
   gap: 8px;
   padding: 11px 14px;
-  border-radius: 14px;
+  border-radius: var(--radius, 28px);
   font-size: 14px;
   font-weight: 600;
   color: var(--err-text);
@@ -326,7 +326,7 @@
   align-items: flex-end;
   gap: 10px;
   padding: 6px 6px 6px 16px;
-  border-radius: 18px;
+  border-radius: var(--radius, 28px);
   background: var(--field);
   box-shadow: inset 0 0 0 1px #8c8b8e;
   transition: box-shadow 0.2s ease, background-color 0.2s ease;
@@ -367,7 +367,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border-radius: 14px;
+  border-radius: 999px;
 }
 
 .footnote {

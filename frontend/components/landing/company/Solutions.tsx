@@ -7,9 +7,9 @@ const SOLUTIONS: Solution[] = [
     name: "TRACEBUILD Architect",
     tag: "Normenauskunft und Planprüfung",
     status: "Verfügbar",
-    accent: "#d9a273",
+    accent: "#8ab4e8",
     description:
-      "Von der ersten Abklärung bis zum fertigen Plan: TRACEBUILD Architect zeigt, welche Richtlinien auf Ihrer Parzelle gelten, beantwortet Fragen dazu im KI-Chat und prüft danach Ihre Pläne gegen die Normen. Die Freigabe liegt bei Ihnen.",
+      "Von der ersten Abklärung bis zum fertigen Plan: Tracebuild Architect zeigt, welche Richtlinien auf Ihrer Parzelle gelten, beantwortet Fragen dazu im KI-Chat und prüft danach Ihre Pläne gegen die Normen. Die Freigabe liegt bei Ihnen.",
     points: [
       { label: "Vorab:", text: "Normenblatt mit den geltenden Richtlinien pro Parzelle" },
       { label: "Im Gespräch:", text: "KI-Chat für Fragen zu Vorschriften" },

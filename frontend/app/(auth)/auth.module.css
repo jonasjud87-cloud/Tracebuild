@@ -61,7 +61,7 @@
   gap: 10px;
   text-decoration: none;
   color: #151414;
-  border-radius: 10px;
+  border-radius: var(--radius, 28px);
   padding: 4px 6px;
   margin: -4px -6px;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -122,7 +122,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 30px 40px 34px;
-  border-radius: 24px;
+  border-radius: var(--radius, 28px);
 }
 
 .head {
@@ -213,7 +213,7 @@
   color: #151414;
   background: #ffffff;
   border: 1px solid #8c8b8e;
-  border-radius: 12px;
+  border-radius: var(--radius, 28px);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
@@ -270,7 +270,7 @@
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 999px;
   background: transparent;
   color: #46464a;
   cursor: pointer;
@@ -298,7 +298,7 @@
   padding: 12px 16px;
   font-size: 15px;
   line-height: 1.45;
-  border-radius: 12px;
+  border-radius: var(--radius, 28px);
   animation: riseIn 0.3s ease both;
 }
 
@@ -326,7 +326,7 @@
   letter-spacing: 0.005em;
   color: #ffffff;
   border: 0;
-  border-radius: 12px;
+  border-radius: 999px;
   cursor: pointer;
   background: #151414;
   box-shadow: 0 10px 24px -10px rgba(21, 20, 20, 0.45);
@@ -409,7 +409,7 @@
   }
   .card {
     padding: 32px 24px 36px;
-    border-radius: 20px;
+    border-radius: var(--radius, 28px);
   }
   .title {
     font-size: 26px;
@@ -458,7 +458,7 @@
     height: 100dvh;
     overflow: hidden;
     background: #151414;
-    border-radius: 0 32px 32px 0;
+    border-radius: 0 var(--radius, 28px) var(--radius, 28px) 0;
   }
   .photoImg {
     position: absolute;

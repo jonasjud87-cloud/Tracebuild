@@ -16,7 +16,7 @@ export default function CompanyFooter() {
             Fragen zu unseren Lösungen oder eine Idee für eine Zusammenarbeit? Wir freuen uns auf Ihre Nachricht.
           </p>
           <div className={styles.actions}>
-            <a href={`mailto:${MAIL}?subject=TRACEBUILD%20-%20Kontakt`} className={styles.primary}>
+            <a href={`mailto:${MAIL}?subject=Tracebuild%20-%20Kontakt`} className={styles.primary}>
               Kontakt aufnehmen →
             </a>
           </div>
@@ -33,7 +33,7 @@ export default function CompanyFooter() {
             <h3 className={styles.heading}>Lösungen</h3>
             <div className={styles.links}>
               <Link href="/architekt?intro=1" className={styles.link}>
-                TRACEBUILD Architect
+                Tracebuild Architect
               </Link>
             </div>
           </div>
@@ -59,7 +59,7 @@ export default function CompanyFooter() {
           </div>
         </div>
         <div className={styles.legal}>
-          © 2026 TRACEBUILD · Mels SG ·{" "}
+          © 2026 Tracebuild · Mels SG ·{" "}
           <Link href="/impressum" className={styles.legalLink}>
             Impressum
           </Link>{" "}

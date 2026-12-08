@@ -187,7 +187,7 @@ export default function OrgModal({ org, onSave, onClose }: Props) {
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-sm font-medium text-[#46464a]">Tarif</label>
               <span className="text-[13px] font-semibold text-[#6b6153] bg-[#cbbfae]/30 px-2 py-0.5 rounded uppercase tracking-wider">
-                Nur TraceBuild-Intern
+                Nur Tracebuild-Intern
               </span>
             </div>
             <select
@@ -200,7 +200,7 @@ export default function OrgModal({ org, onSave, onClose }: Props) {
               <option value="enterprise">Enterprise</option>
             </select>
             <p className="text-[13px] text-[#46464a] mt-1">
-              Abos werden ausschliesslich durch TraceBuild eingerichtet — keine Selbstverwaltung für Kunden.
+              Abos werden ausschliesslich durch Tracebuild eingerichtet — keine Selbstverwaltung für Kunden.
             </p>
           </div>
 

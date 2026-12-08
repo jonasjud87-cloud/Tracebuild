@@ -68,7 +68,7 @@ export default function LoginForm({ redirectTo, title = "Willkommen zurück", su
       <AuthBackButton />
       <div className={`${styles.glass} ${styles.card}`}>
         <div className={styles.head}>
-          <Image className={styles.mark} style={{ width: 40, height: "auto" }} src="/landing/logo-tb-dark.svg" alt="TraceBuild" width={40} height={61} unoptimized priority />
+          <Image className={styles.mark} style={{ width: 40, height: "auto" }} src="/landing/logo-tb-dark.svg" alt="TRACEBUILD" width={40} height={61} unoptimized priority />
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.subtitle}>{subtitle}</p>
         </div>

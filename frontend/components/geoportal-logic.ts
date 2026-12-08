@@ -461,7 +461,7 @@ export function extractStatusInfo(status: ExtractStatus, canton: string | null |
     case "ambiguous":
       return {
         title: "Mehrere Grundstücke passen",
-        text: "Die Nummer ist in dieser Gemeinde nicht eindeutig. TraceBuild wählt nicht selbst. Bitte das richtige Grundstück wählen.",
+        text: "Die Nummer ist in dieser Gemeinde nicht eindeutig. Tracebuild wählt nicht selbst. Bitte das richtige Grundstück wählen.",
         tone: "warn", choose: true, offerPdf: false, showDetail: false,
       };
     case "unreachable":
@@ -479,7 +479,7 @@ export function extractStatusInfo(status: ExtractStatus, canton: string | null |
     case "parse_error":
       return {
         title: "Antwort des ÖREB-Dienstes nicht lesbar",
-        text: "Der kantonale Dienst hat etwas geliefert, das TraceBuild nicht auswerten kann. Bitte später neu laden oder den amtlichen PDF-Auszug verwenden. Die Bauzone können Sie von Hand eintragen.",
+        text: "Der kantonale Dienst hat etwas geliefert, das Tracebuild nicht auswerten kann. Bitte später neu laden oder den amtlichen PDF-Auszug verwenden. Die Bauzone können Sie von Hand eintragen.",
         tone: "error", choose: false, offerPdf: true, showDetail: true,
       };
     case "no_cadastre":

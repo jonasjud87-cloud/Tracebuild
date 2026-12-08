@@ -39,7 +39,7 @@
   padding: 28px 32px;
   background: #fff;
   border: 2px solid var(--bronze);
-  border-radius: 24px;
+  border-radius: var(--radius, 28px);
   box-shadow: 0 16px 40px rgba(21, 20, 20, 0.16);
   flex-wrap: wrap;
   gap: 32px 56px;
@@ -54,7 +54,7 @@
   width: 200px;
   height: 190px;
   border: 1.5px solid var(--bronze);
-  border-radius: 22px;
+  border-radius: var(--radius, 28px);
   position: relative;
   overflow: hidden;
 }

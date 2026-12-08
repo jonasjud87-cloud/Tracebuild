@@ -200,7 +200,7 @@ export default function ProjectGeoPanel({ projectId, defaultOpen = false, showZo
                   <p className={g.attentionText}>
                     {lowZone
                       ? "Der Auszug lässt keinen sicheren Schluss zu. Die Zone gilt nicht als gesichert, bis sie bestätigt oder korrigiert ist; sie bestimmt, welche Normen geladen werden."
-                      : "TraceBuild konnte keine sichere Zone ermitteln. Bitte von Hand eintragen; die Zone bestimmt, welche Normen geladen werden."}
+                      : "Tracebuild konnte keine sichere Zone ermitteln. Bitte von Hand eintragen; die Zone bestimmt, welche Normen geladen werden."}
                   </p>
                   {!showZoneEditor ? null : isAdmin ? (
                     <ZoneEditor projectId={projectId} initial={zone?.bauzone ?? ""} onSaved={handleZoneSaved} accent="rgba(251,191,36,0.3)" proposal={lowZone} />

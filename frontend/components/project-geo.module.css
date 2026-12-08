@@ -111,7 +111,7 @@
 .attention {
   margin-top: 12px;
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: var(--radius, 28px);
   border: 1px solid rgba(217, 154, 31, 0.6);
   background: #fff1d6;
 }
@@ -138,7 +138,7 @@
   margin-top: 12px;
   padding: 4px 6px 4px 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius, 28px);
   background: none;
   font: inherit;
   font-size: 16px;
@@ -232,7 +232,7 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 14px 18px;
-  border-radius: 16px;
+  border-radius: var(--radius, 28px);
   border: 1px solid transparent;
 }
 
@@ -452,7 +452,7 @@ button.cancelBtn:hover:not(:disabled) {
 
 .alert {
   padding: 12px 16px;
-  border-radius: 16px;
+  border-radius: var(--radius, 28px);
   border: 1px solid transparent;
   font-size: 14px;
   line-height: 1.5;
@@ -507,7 +507,7 @@ button.cancelBtn:hover:not(:disabled) {
   .geoLayout .geoTile {
     width: 40px;
     height: 40px;
-    border-radius: 13px;
+    border-radius: var(--radius, 28px);
   }
 
   .geoPlan {

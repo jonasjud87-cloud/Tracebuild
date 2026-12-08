@@ -207,7 +207,7 @@ export default function AnnouncementsManager() {
       />
 
       {items.length > 0 && (
-        <div className="tba-glass tba-glass--dark tba-card tba-card--static grid grid-cols-3 gap-4 rounded-[20px] p-5">
+        <div className="tba-glass tba-glass--dark tba-card tba-card--static grid grid-cols-3 gap-4 rounded-[var(--radius)] p-5">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-wider text-white/70">Gesamt</p>
             <p className="mt-1 text-2xl font-bold tabular-nums text-white">{items.length}</p>

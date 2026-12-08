@@ -8,13 +8,13 @@ zum Wirksamwerden müssen sie manuell eingefügt werden:
 
 1. Supabase-Dashboard → Projekt → **Authentication → Email Templates**
 2. **Invite user** → Message body → Inhalt von [`invite.html`](invite.html) einfügen,
-   Subject z. B. `Willkommen bei TraceBuild`
+   Subject z. B. `Willkommen bei Tracebuild`
 3. **Reset password** → Message body → Inhalt von [`reset-password.html`](reset-password.html) einfügen,
-   Subject z. B. `Ihr TraceBuild-Passwort zurücksetzen`
+   Subject z. B. `Ihr Tracebuild-Passwort zurücksetzen`
 4. **Change Email Address** → Message body → Inhalt von [`change-email.html`](change-email.html) einfügen,
-   Subject z. B. `Neue E-Mail-Adresse für TraceBuild bestätigen` (wird beim Ändern der Adresse im Profil verschickt)
+   Subject z. B. `Neue E-Mail-Adresse für Tracebuild bestätigen` (wird beim Ändern der Adresse im Profil verschickt)
 5. **Confirm sign up** → Message body → Inhalt von [`confirm-signup.html`](confirm-signup.html) einfügen,
-   Subject z. B. `Bestätigen Sie Ihre E-Mail-Adresse für TraceBuild` (Selbstregistrierung über /register)
+   Subject z. B. `Bestätigen Sie Ihre E-Mail-Adresse für Tracebuild` (Selbstregistrierung über /register)
 6. Speichern.
 
 Stand 1. November 2026: alle vier Vorlagen samt deutschen Betreffzeilen sind im Dashboard eingespielt.
@@ -36,7 +36,7 @@ In Vercel muss `NEXT_PUBLIC_SITE_URL=https://architect.tracebuild.ch` gesetzt se
 ## Absender
 
 Ohne eigenen SMTP-Server verschickt Supabase die Mails von seiner Standardadresse und nur
-wenige pro Stunde. Für einen Absender wie `TraceBuild <noreply@tracebuild.ch>`:
+wenige pro Stunde. Für einen Absender wie `Tracebuild <noreply@tracebuild.ch>`:
 Dashboard → **Authentication → SMTP Settings** → Custom SMTP mit den Zugangsdaten eines
 Mail-Anbieters (z. B. Resend, Postmark); die Domain `tracebuild.ch` muss dort mit den
 angegebenen DNS-Einträgen (SPF/DKIM) verifiziert sein.

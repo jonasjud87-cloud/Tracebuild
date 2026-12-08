@@ -43,7 +43,7 @@ function Trend({ pct, lowerIsBetter }: { pct: number | null | undefined; lowerIs
 
 export default function KpiTile({ label, value, icon, changePct, hideTrend, lowerIsBetter }: Props) {
   return (
-    <div className="tba-glass tba-card flex min-w-0 items-center overflow-hidden gap-4 rounded-[20px] p-5">
+    <div className="tba-glass tba-card flex min-w-0 items-center overflow-hidden gap-4 rounded-[var(--radius)] p-5">
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[rgba(21,20,20,.1)] bg-[#f6f3ee] text-[#151414]" aria-hidden="true">
         {icon}
       </div>

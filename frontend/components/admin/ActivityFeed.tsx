@@ -35,7 +35,7 @@ interface Props { activities: Activity[] }
 
 export default function ActivityFeed({ activities }: Props) {
   return (
-    <div className="tba-glass tba-glass--flat rounded-[20px] overflow-hidden">
+    <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
       <div className="px-5 py-4 border-b border-[rgba(21,20,20,.1)] flex items-center justify-between">
         <h3 className="text-sm font-semibold text-[var(--tba-text,#151414)]">Letzte Aktivitäten</h3>
         {activities.length > 0 && (

@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "TRACEBUILD Architect - Zeichnungen prüfen, Normen einhalten";
+export const alt = "Tracebuild Architect - Zeichnungen prüfen, Normen einhalten";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
               color: "#151414",
               fontSize: 34,
               fontWeight: 800,
-              borderRadius: 14,
+              borderRadius: 28,
             }}
           >
             T

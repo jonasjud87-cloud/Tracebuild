@@ -46,7 +46,7 @@ const INTRO: Record<StandardsTab, { title: string; text: string; bullets?: strin
   },
   legal: {
     title: "Gesetzliche Grundlagen",
-    text: "Von TraceBuild gepflegte Normen für alle Organisationen. Sie sind hier nur lesbar und gelten je nach Bund, Kanton und Gemeinde Ihres Projekts.",
+    text: "Von Tracebuild gepflegte Normen für alle Organisationen. Sie sind hier nur lesbar und gelten je nach Bund, Kanton und Gemeinde Ihres Projekts.",
   },
 };
 

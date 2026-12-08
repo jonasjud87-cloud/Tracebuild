@@ -501,7 +501,7 @@ export default function SettingsPage({ params }: { params: { id: string } }) {
                 />
                 {project?.egrid && (parcelNumber.trim() !== (project.parcel_number ?? "") || municipality !== (project.location?.municipality ?? "") || canton !== (project.location?.canton ?? "")) && (
                   <p className={s.helpWarn}>
-                    Beim Speichern gilt das Grundstück {project.egrid} nicht mehr. TraceBuild sucht es anhand Ihrer Angaben.
+                    Beim Speichern gilt das Grundstück {project.egrid} nicht mehr. Tracebuild sucht es anhand Ihrer Angaben.
                   </p>
                 )}
               </div>

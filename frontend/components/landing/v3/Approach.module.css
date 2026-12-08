@@ -32,7 +32,7 @@
 :global(.tbl) .image {
   width: min(100%, 520px);
   height: auto;
-  border-radius: 16px;
+  border-radius: var(--radius, 28px);
   display: block;
 }
 :global(.tbl) .steps {
@@ -48,7 +48,7 @@
   padding: 28px 32px;
   background: #fff;
   border: 1px solid rgba(21, 20, 20, 0.1);
-  border-radius: 20px;
+  border-radius: var(--radius, 28px);
 }
 :global(.tbl) .stepHead {
   display: grid;

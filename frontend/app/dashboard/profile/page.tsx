@@ -149,7 +149,7 @@ export default function ProfilePage() {
 
       <form onSubmit={saveName} className={`${s.glass} ${s.glassPad} ${s.pCard}`}>
         <h2 className={s.pTitle}>Name</h2>
-        <p className={s.pText}>So erscheinen Sie in TraceBuild, z. B. in der Mitgliederliste Ihrer Organisation.</p>
+        <p className={s.pText}>So erscheinen Sie in Tracebuild, z. B. in der Mitgliederliste Ihrer Organisation.</p>
         <label htmlFor="profile-name" className={s.label}>Vor- und Nachname</label>
         <input id="profile-name" className={s.input} value={name} onChange={e => setName(e.target.value)} maxLength={120} autoComplete="name" />
         <button type="submit" className={`${s.btn} ${s.formBtn}`} disabled={nameBusy}>
@@ -166,7 +166,7 @@ export default function ProfilePage() {
         </p>
         {isSuperAdmin ? (
           <p className={s.pText} style={{ margin: 0 }}>
-            Für TraceBuild-Administratoren ist die Adresse fest hinterlegt und kann hier nicht geändert werden.
+            Für Tracebuild-Administratoren ist die Adresse fest hinterlegt und kann hier nicht geändert werden.
           </p>
         ) : (
           <>

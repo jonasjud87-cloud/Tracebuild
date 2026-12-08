@@ -7,8 +7,8 @@ import Footer from "@/components/landing/v3/Footer";
 import RevealOnScroll from "@/app/anleitung/RevealOnScroll";
 
 export const metadata: Metadata = {
-  title: "Impressum - TraceBuild",
-  description: "Impressum und Kontaktangaben zu TraceBuild.",
+  title: "Impressum - Tracebuild",
+  description: "Impressum und Kontaktangaben zu Tracebuild.",
 };
 
 const band: React.CSSProperties = {
@@ -23,7 +23,7 @@ const card: React.CSSProperties = {
   background: "#ffffff",
   color: "#46464a",
   border: "1px solid rgba(21,20,20,0.08)",
-  borderRadius: 24,
+  borderRadius: "var(--radius, 28px)",
   boxShadow: "0 1px 2px rgba(21,20,20,0.04), 0 10px 30px rgba(21,20,20,0.07)",
 };
 
@@ -93,7 +93,7 @@ export default function ImpressumPage() {
         <div style={section} data-rv>
           <h2 style={h2}>Anbieter</h2>
           <p style={body}>
-            TraceBuild
+            Tracebuild
             <br />
             Jonas Jud &amp; Livio Thoma
             <br />
@@ -122,7 +122,7 @@ export default function ImpressumPage() {
         <div style={section} data-rv>
           <h2 style={h2}>Zweck und Leistungsumfang</h2>
           <p style={body}>
-            TraceBuild bietet digitale Lösungen zur Unterstützung bei der
+            Tracebuild bietet digitale Lösungen zur Unterstützung bei der
             Prüfung von Planunterlagen. Die auf dieser Website beschriebenen
             Funktionen und Prüfergebnisse dienen der Unterstützung der
             fachlichen Prüfung und ersetzen keine eigenständige fachliche,
@@ -146,11 +146,11 @@ export default function ImpressumPage() {
           <p style={{ ...body, marginTop: 14 }}>
             Insbesondere können automatisiert bzw. softwaregestützt erstellte
             Prüfergebnisse Fehler oder Unvollständigkeiten enthalten.
-            TraceBuild übernimmt keine Gewähr dafür, dass sämtliche relevanten
+            Tracebuild übernimmt keine Gewähr dafür, dass sämtliche relevanten
             Normen, Vorschriften oder Abweichungen erkannt werden.
           </p>
           <p style={{ ...body, marginTop: 14 }}>
-            Die Nutzung der auf dieser Website und innerhalb von TraceBuild
+            Die Nutzung der auf dieser Website und innerhalb von Tracebuild
             bereitgestellten Informationen erfolgt in eigener Verantwortung.
             Eine abschliessende fachliche Prüfung und die Freigabe von Plänen
             obliegen den zuständigen bzw. verantwortlichen Fachpersonen.
@@ -161,7 +161,7 @@ export default function ImpressumPage() {
           <h2 style={h2}>Externe Links</h2>
           <p style={body}>
             Diese Website kann Links zu externen Websites Dritter enthalten.
-            TraceBuild hat keinen Einfluss auf deren Inhalte und übernimmt
+            Tracebuild hat keinen Einfluss auf deren Inhalte und übernimmt
             dafür keine Verantwortung. Für die Inhalte der verlinkten
             Websites sind ausschliesslich deren Betreiber verantwortlich.
           </p>
@@ -177,7 +177,7 @@ export default function ImpressumPage() {
           <p style={{ ...body, marginTop: 14 }}>
             Die Vervielfältigung, Bearbeitung, Verbreitung oder sonstige
             Verwendung von Inhalten bedarf der vorgängigen schriftlichen
-            Zustimmung von TraceBuild, soweit keine gesetzliche Ausnahme
+            Zustimmung von Tracebuild, soweit keine gesetzliche Ausnahme
             besteht.
           </p>
         </div>

@@ -2,9 +2,9 @@ import Image from "next/image";
 import styles from "./Company.module.css";
 
 const FACTS = [
-  { k: "Sitz", v: "Mels SG, Schweiz", img: "/landing/company/sitz.jpg" },
+  { k: "Sitz", v: "Mels SG, Schweiz", img: "/landing/company/sitz-luftbild.jpg" },
   { k: "Gründer", v: "Zwei, mit einer gemeinsamen Vision", img: "/landing/company/gruender.jpg" },
-  { k: "Erste Lösung", v: "TRACEBUILD Architect", img: "/landing/company/loesung.jpg" },
+  { k: "Erste Lösung", v: "Tracebuild Architect", img: "/landing/company/loesung.jpg" },
 ] as const;
 
 export default function About() {
@@ -16,7 +16,7 @@ export default function About() {
         <div className={styles.aboutGrid}>
           <div className={styles.aboutText}>
             <p>
-              TRACEBUILD ist ein Schweizer Softwareunternehmen. Wir entwickeln Lösungen, die Fachpersonen im Alltag
+              Tracebuild ist ein Schweizer Softwareunternehmen. Wir entwickeln Lösungen, die Fachpersonen im Alltag
               konkret entlasten – mit klaren, nachvollziehbaren Ergebnissen statt Black Box.
             </p>
             <p>

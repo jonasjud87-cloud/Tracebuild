@@ -71,10 +71,10 @@ export function buildKenndatenDoc(blatt: KenndatenBlatt, logo: string | null): j
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
   doc.setTextColor(...INK);
-  const wordmarkX = pageWidth - MARGIN - doc.getTextWidth("TraceBuild");
-  doc.text("Trace", wordmarkX, 18.5);
+  const wordmarkX = pageWidth - MARGIN - doc.getTextWidth("TRACEBUILD");
+  doc.text("TRACE", wordmarkX, 18.5);
   doc.setTextColor(...BLUE);
-  doc.text("Build", wordmarkX + doc.getTextWidth("Trace"), 18.5);
+  doc.text("BUILD", wordmarkX + doc.getTextWidth("TRACE"), 18.5);
   doc.setDrawColor(...BLUE);
   doc.setLineWidth(0.5);
   doc.line(MARGIN, 27, pageWidth - MARGIN, 27);
