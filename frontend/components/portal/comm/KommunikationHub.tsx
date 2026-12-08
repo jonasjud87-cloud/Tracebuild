@@ -2,47 +2,86 @@
 
 import { useEffect, useState } from "react";
 import CommApp from "./CommApp";
-import MailPlaceholder from "./MailPlaceholder";
 import CommIcon from "./CommIcons";
+import MailPlaceholder from "./MailPlaceholder";
+import { commApi } from "./api";
+import { COMM_READ_EVENT } from "./useComm";
 import h from "./hub.module.css";
 
-type Tab = "nachrichten" | "mail";
+type View = "choose" | "nachrichten" | "mail";
 
 export default function KommunikationHub() {
-  const [tab, setTab] = useState<Tab>("nachrichten");
+  const [view, setView] = useState<View>("choose");
+  const [unread, setUnread] = useState(0);
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("tab") === "mail") setTab("mail");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") === "mail") setView("mail");
+    else if (params.get("tab") === "nachrichten" || params.get("c")) setView("nachrichten");
   }, []);
 
-  const select = (next: Tab) => {
-    setTab(next);
+  useEffect(() => {
+    if (view !== "choose") return;
+    let alive = true;
+    const load = async () => {
+      const res = await commApi.unread();
+      if (alive && res.ok) setUnread(res.data.total);
+    };
+    void load();
+    window.addEventListener(COMM_READ_EVENT, load);
+    return () => {
+      alive = false;
+      window.removeEventListener(COMM_READ_EVENT, load);
+    };
+  }, [view]);
+
+  const go = (next: View) => {
+    setView(next);
     const url = new URL(window.location.href);
-    if (next === "mail") url.searchParams.set("tab", "mail");
-    else url.searchParams.delete("tab");
+    url.searchParams.delete("c");
+    if (next === "choose") url.searchParams.delete("tab");
+    else url.searchParams.set("tab", next);
     window.history.replaceState(null, "", url);
   };
 
+  if (view === "choose") {
+    return (
+      <div className={h.choose}>
+        <div className={h.chooseInner}>
+          <h1>Kommunikation</h1>
+          <p>Womit möchtest du starten?</p>
+          <div className={h.cards}>
+            <button type="button" className={h.card} onClick={() => go("nachrichten")}>
+              <span className={h.cardIcon}>
+                <CommIcon name="chat" />
+                {unread > 0 && <b>{unread > 99 ? "99+" : unread}</b>}
+              </span>
+              <strong>Nachrichten</strong>
+              <span>Direktnachrichten, Gruppen und Abstimmungen im Team.</span>
+              <em>Öffnen</em>
+            </button>
+            <button type="button" className={h.card} onClick={() => go("mail")}>
+              <span className={h.cardIcon} data-soft="true">
+                <CommIcon name="mail" />
+              </span>
+              <strong>E-Mail</strong>
+              <span>Das gemeinsame Postfach des Teams.</span>
+              <em data-soon="true">Bald verfügbar</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={h.hub}>
-      <div className={h.switch} role="tablist" aria-label="Kommunikationsart">
-        <button type="button" role="tab" aria-selected={tab === "nachrichten"} data-active={tab === "nachrichten" ? "true" : "false"} onClick={() => select("nachrichten")}>
-          <CommIcon name="chat" />
-          Nachrichten
-        </button>
-        <button type="button" role="tab" aria-selected={tab === "mail"} data-active={tab === "mail" ? "true" : "false"} onClick={() => select("mail")}>
-          <CommIcon name="mail" />
-          E-Mail
-        </button>
-      </div>
-      <div className={h.pane} hidden={tab !== "nachrichten"}>
-        <CommApp />
-      </div>
-      {tab === "mail" && (
-        <div className={h.pane}>
-          <MailPlaceholder />
-        </div>
-      )}
+      <button type="button" className={h.back} onClick={() => go("choose")}>
+        <CommIcon name="back" />
+        Kommunikation
+        <span>{view === "mail" ? "E-Mail" : "Nachrichten"}</span>
+      </button>
+      {view === "nachrichten" ? <CommApp /> : <MailPlaceholder />}
     </div>
   );
 }

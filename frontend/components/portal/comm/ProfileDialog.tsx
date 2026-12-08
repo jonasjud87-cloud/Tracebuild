@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { CommAvailability } from "@/lib/comm/types";
 import Avatar from "./Avatar";
 import CommIcon from "./CommIcons";
+import { notificationsSupported, readPrefs, writePrefs } from "./notify-prefs";
 import { PRESENCE_LABEL, lastSeenLabel, presenceOf } from "./presence";
 import type { Comm } from "./useComm";
 import c from "./comm.module.css";
@@ -24,6 +25,13 @@ export default function ProfileDialog({ comm, userId, onClose, onMessage }: Prop
   const [position, setPosition] = useState(m?.position ?? "");
   const [avail, setAvail] = useState<CommAvailability>(m?.availability ?? "available");
   const [busy, setBusy] = useState(false);
+  const [prefs, setPrefs] = useState(() => readPrefs());
+  const [perm, setPerm] = useState<NotificationPermission | "unsupported">(() => (notificationsSupported() ? Notification.permission : "unsupported"));
+
+  const toggleNotify = async (on: boolean) => {
+    if (on && perm === "default") setPerm(await Notification.requestPermission());
+    setPrefs(writePrefs({ notify: on, dismissed: true }));
+  };
 
   if (!m) return null;
   const presence = presenceOf(m, comm.online);
@@ -95,6 +103,21 @@ export default function ProfileDialog({ comm, userId, onClose, onMessage }: Prop
               </div>
             </div>
           </>
+        )}
+        {self && (
+          <div className={c.toggles}>
+            <label>
+              <input type="checkbox" checked={prefs.notify && perm === "granted"} disabled={perm === "unsupported" || perm === "denied"} onChange={(e) => void toggleNotify(e.target.checked)} />
+              Desktop-Benachrichtigungen bei neuen Nachrichten
+            </label>
+            {perm === "denied" && <span className={c.hint}>Im Browser blockiert. Erlaube Benachrichtigungen in den Website-Einstellungen.</span>}
+            {perm === "unsupported" && <span className={c.hint}>Dein Browser unterstützt keine Benachrichtigungen.</span>}
+            <label>
+              <input type="checkbox" checked={prefs.sound} onChange={(e) => setPrefs(writePrefs({ sound: e.target.checked }))} />
+              Signalton
+            </label>
+            <span className={c.hint}>Stumme Chats und der Status «Beschäftigt» unterdrücken beides.</span>
+          </div>
         )}
         {canEditPosition && (
           <label className={c.field}>

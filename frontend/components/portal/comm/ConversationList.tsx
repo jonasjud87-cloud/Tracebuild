@@ -9,6 +9,7 @@ import { fmtListTime } from "./format";
 import { conversationTitle, peerOf } from "./names";
 import { PRESENCE_LABEL, presenceOf } from "./presence";
 import type { CommUi } from "./commands";
+import { notificationsSupported, readPrefs, writePrefs } from "./notify-prefs";
 import type { Comm } from "./useComm";
 import c from "./comm.module.css";
 
@@ -26,6 +27,22 @@ export default function ConversationList({ comm, ui, searchSeed, onOpen, onNew }
   useEffect(() => {
     if (searchSeed) setQuery(searchSeed.q);
   }, [searchSeed]);
+
+  const [perm, setPerm] = useState<"default" | "granted" | "denied" | "off">("off");
+
+  useEffect(() => {
+    if (!notificationsSupported()) return;
+    setPerm(readPrefs().dismissed && Notification.permission === "default" ? "off" : Notification.permission);
+  }, []);
+
+  const enableNotifications = async () => {
+    const res = await Notification.requestPermission();
+    setPerm(res);
+    if (res === "granted") {
+      writePrefs({ notify: true });
+      comm.flash("Benachrichtigungen aktiviert.");
+    }
+  };
 
   const q = query.trim().toLowerCase();
 
@@ -84,6 +101,28 @@ export default function ConversationList({ comm, ui, searchSeed, onOpen, onNew }
           </button>
         )}
       </label>
+      {(perm === "default" || perm === "denied") && (
+        <div className={c.notifyBanner}>
+          <CommIcon name="bell" />
+          <span>
+            {perm === "denied" ? "Benachrichtigungen sind im Browser blockiert. Erlaube sie in den Website-Einstellungen." : "Bei neuen Nachrichten benachrichtigen, auch wenn der Hub im Hintergrund ist."}
+          </span>
+          {perm === "default" ? (
+            <>
+              <button type="button" className={c.notifyOn} onClick={() => void enableNotifications()}>
+                Aktivieren
+              </button>
+              <button type="button" className={c.iconBtn} aria-label="Ausblenden" onClick={() => { writePrefs({ dismissed: true }); setPerm("off"); }}>
+                <CommIcon name="x" />
+              </button>
+            </>
+          ) : (
+            <button type="button" className={c.iconBtn} aria-label="Ausblenden" onClick={() => setPerm("off")}>
+              <CommIcon name="x" />
+            </button>
+          )}
+        </div>
+      )}
       <div className={c.filters} role="tablist">
         {(
           [

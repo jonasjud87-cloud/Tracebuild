@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { PORTAL_SECTIONS, type PortalIconName } from "@/lib/portal-nav";
 import CommandPalette from "./CommandPalette";
 import PortalIcon from "./PortalIcon";
+import CommNotifier from "./comm/CommNotifier";
 import { COMM_READ_EVENT } from "./comm/useComm";
 import { HUB_INTRO_KEY, HUB_OPEN_SEARCH, NOTICES, OPEN_TASKS } from "./portal-data";
 import styles from "./portal.module.css";
@@ -168,7 +169,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={styles.shell} data-open={open ? "true" : "false"} data-collapsed={collapsed ? "true" : "false"}>
+      <div className={styles.shell} data-open={open ? "true" : "false"} data-collapsed={collapsed ? "true" : "false"} data-light={pathname.startsWith("/portal/kommunikation") ? "true" : "false"}>
         <header className={styles.topbar}>
           <button type="button" className={styles.burger} onClick={() => setOpen((v) => !v)} aria-label={open ? "Menü schliessen" : "Menü öffnen"} aria-expanded={open}>
             <PortalIcon name={open ? "close" : "menu"} className={styles.icon} />
@@ -374,6 +375,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
           {children}
         </main>
 
+        <CommNotifier />
         <CommandPalette open={palette} onClose={() => setPalette(false)} />
       </div>
     </MotionConfig>
