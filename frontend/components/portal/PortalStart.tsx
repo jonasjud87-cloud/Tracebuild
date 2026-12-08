@@ -4,16 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
+import ArkCore from "./ArkCore";
+import ArkIntro from "./ArkIntro";
 import CountUp from "./CountUp";
 import PortalIcon from "./PortalIcon";
-import { EVENTS, HUB_MODULES, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
+import { EVENTS, HUB_MODULES, HUB_OPEN_SEARCH, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
 import styles from "./portal.module.css";
 
-const HERO_IMAGE = "/landing/company/hub-bg-warm.png";
+const HERO_IMAGE = "/landing/company/hub-bg-ark.png";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.08 } } };
 const rise: Variants = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } };
+const slide: Variants = {
+  hidden: (side: string) => ({ opacity: 0, x: side === "left" ? -24 : side === "right" ? 24 : 0, y: side === "top" ? -14 : 0 }),
+  show: { opacity: 1, x: 0, y: 0, transition: { duration: 0.5, ease: EASE } },
+};
 const pop: Variants = { hidden: { opacity: 0, scale: 0.9, y: 12 }, show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 240, damping: 24 } } };
 
 type Placed = { m: HubModule; cx: number; cy: number; sx: number; sy: number; path: string };
@@ -21,12 +27,12 @@ type Stage = { w: number; h: number; compact: boolean; cardW: number; cardH: num
 
 function layoutStage(w: number, h: number): Stage {
   const compact = h < 470;
-  const core = { x: w / 2, y: h * 0.56, r: compact ? 52 : 74 };
+  const core = { x: w / 2, y: h * 0.52, r: Math.max(64, Math.min(130, h * 0.27)) };
   const edge = (fx: number, fy: number) => {
     const dx = fx - core.x;
     const dy = fy - core.y;
     const d = Math.hypot(dx, dy) || 1;
-    return { x: core.x + (dx / d) * (core.r + 6), y: core.y + (dy / d) * (core.r + 6) };
+    return { x: core.x + (dx / d) * (core.r * 1.28), y: core.y + (dy / d) * (core.r * 1.28) };
   };
 
   const cardH = compact ? 54 : 76;
@@ -36,9 +42,9 @@ function layoutStage(w: number, h: number): Stage {
   const spread = (from: number, count: number) => {
     const last = bottom - cardH / 2;
     const first = Math.min(from + cardH / 2, last - (count - 1) * (cardH + 10));
-    return (i: number) => first + ((last - first) / (count - 1)) * i;
+    return (i: number) => Math.round(first + ((last - first) / (count - 1)) * i);
   };
-  const leftY = spread(compact ? 188 : 204, 3);
+  const leftY = spread(84, 3);
   const rightY = spread(84, 3);
 
   const items = HUB_MODULES.map((m): Placed => {
@@ -134,31 +140,27 @@ function HeroStage() {
               </g>
             ))}
           </svg>
-          <div className={styles.core} style={{ left: stage.core.x, top: stage.core.y, width: stage.core.r * 2, height: stage.core.r * 2 }} aria-hidden="true">
-            <motion.div className={styles.coreInner} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 160, damping: 20, delay: 0.2 }}>
-              <span className={styles.coreHalo} />
-              <span className={styles.corePulse} />
-              <span className={styles.corePulse} style={{ animationDelay: "-1.6s" }} />
-              <span className={styles.coreOrbit} />
-              <span className={styles.coreOrb}>
-                <PortalIcon name="sparkle" className={styles.coreIcon} />
-              </span>
-            </motion.div>
-          </div>
-          {stage.items.map((it, i) => {
+          <div id="hub-core-anchor" className={styles.core} style={{ left: stage.core.x, top: stage.core.y, width: stage.core.r * 2, height: stage.core.r * 2 }} aria-hidden="true" />
+          <ArkCore x={stage.core.x} y={stage.core.y} r={stage.core.r} w={stage.w} h={stage.h} />
+          <button
+            type="button"
+            className={styles.coreHit}
+            style={{ left: stage.core.x - stage.core.r * 1.15, top: stage.core.y - stage.core.r * 1.15, width: stage.core.r * 2.3, height: stage.core.r * 2.3 }}
+            onClick={() => window.dispatchEvent(new Event(HUB_OPEN_SEARCH))}
+            aria-label="Suchen oder fragen"
+          />
+          {stage.items.map((it) => {
             const pos: React.CSSProperties =
               it.m.side === "left"
                 ? { left: it.cx - stage.cardW / 2, top: it.cy }
                 : it.m.side === "right"
                   ? { right: stage.w - (it.cx + stage.cardW / 2), top: it.cy }
-                  : { left: it.cx, top: it.cy };
+                  : { left: Math.round(it.cx) - 160, top: it.cy, width: 320 };
             return (
               <div key={it.m.slug} className={styles.modPos} data-side={it.m.side} style={pos}>
-                <div className={styles.modFloat} style={{ animationDelay: `${i * -0.9}s` }}>
-                  <motion.div variants={pop} className={styles.modAnim}>
-                    <ModuleCard m={it.m} compact={stage.compact} />
-                  </motion.div>
-                </div>
+                <motion.div variants={slide} custom={it.m.side} className={styles.modAnim}>
+                  <ModuleCard m={it.m} compact={stage.compact} />
+                </motion.div>
               </div>
             );
           })}
@@ -217,6 +219,7 @@ export default function PortalStart() {
 
   return (
     <div className={styles.start}>
+      <ArkIntro />
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden="true">
           <Image src={HERO_IMAGE} alt="" fill sizes="50vw" className={styles.heroAmbient} />
@@ -225,12 +228,6 @@ export default function PortalStart() {
           </div>
           <div className={styles.heroShade} />
         </div>
-
-        <motion.div className={styles.heroHead} variants={stagger} initial="hidden" animate="show">
-          <motion.h1 variants={rise} className={styles.heroTitle}>
-            TRACEBUILD
-          </motion.h1>
-        </motion.div>
 
         <HeroStage />
       </section>
@@ -244,7 +241,7 @@ export default function PortalStart() {
                 <span className={styles.kpiTop}>
                   <span className={styles.kpiLabel}>{k.label}</span>
                   <span className={styles.delta} data-tone={k.tone}>
-                    {k.tone === "up" ? "↗" : "↔"} {k.delta}
+                    {k.tone === "up" ? "↗" : k.tone === "down" ? "↘" : "↔"} {k.delta}
                   </span>
                 </span>
                 <span className={styles.kpiValue}>
@@ -336,7 +333,7 @@ export default function PortalStart() {
             <div className={styles.toolGrid}>
               {TOOLS.map((t) => (
                 <a key={t.label} href={t.href} target="_blank" rel="noopener noreferrer" className={styles.tool}>
-                  <PortalIcon name={t.icon} className={styles.toolIcon} />
+                  <Image src={t.logo} alt="" width={24} height={24} className={styles.toolLogo} />
                   {t.label}
                 </a>
               ))}
