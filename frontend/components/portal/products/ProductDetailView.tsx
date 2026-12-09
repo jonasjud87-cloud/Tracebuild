@@ -7,6 +7,7 @@ import { LINK_KINDS, MILESTONE_STATUS, PHASES, type ProductDetail } from "@/lib/
 import { productsApi } from "./api";
 import { formatDate } from "./format";
 import LiveMetrics from "./LiveMetrics";
+import PhaseSteps from "./PhaseSteps";
 import styles from "./products.module.css";
 
 type TabKey = "roadmap" | "releases" | "team" | "links";
@@ -339,10 +340,10 @@ export default function ProductDetailView({ slug }: { slug: string }) {
   return (
     <div className={styles.wrap}>
       <Link href="/portal/produkte" className={styles.back}>Zurück zu Produkte</Link>
+      <div className={styles.banner}>
       <div className={styles.head}>
         <div>
-          <p className={styles.eyebrow}>Produkt</p>
-          <h1 className={styles.title}>{p.name}</h1>
+                    <h1 className={styles.title}>{p.name}</h1>
           {p.tagline && <p className={styles.lead}>{p.tagline}</p>}
         </div>
         <span className={styles.badge} data-phase={p.phase}>{PHASES.find((x) => x.value === p.phase)?.label}{p.version ? ` · ${p.version}` : ""}</span>
@@ -359,6 +360,8 @@ export default function ProductDetailView({ slug }: { slug: string }) {
         </div>
       )}
       {quick.length === 0 && d.canEdit && <div className={styles.quick}><button type="button" className={styles.btn} onClick={editing ? () => setEditing(false) : startEdit}>{editing ? "Abbrechen" : "Produkt bearbeiten"}</button></div>}
+
+      </div>
 
       {error && <p className={styles.error} style={{ marginTop: 14 }}>{error}</p>}
 
@@ -386,6 +389,8 @@ export default function ProductDetailView({ slug }: { slug: string }) {
           </div>
         </div>
       )}
+
+      <PhaseSteps phase={p.phase} />
 
       {p.metricsSource === "architect" && <div style={{ marginTop: 4 }}><LiveMetrics isAdmin={d.isAdmin} title={`Nutzung ${p.name}`} /></div>}
 

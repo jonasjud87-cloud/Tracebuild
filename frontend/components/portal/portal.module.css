@@ -1903,6 +1903,9 @@
 .shell[data-light="true"] {
   --bg: #f1ede6;
 }
+.shell[data-light="true"][data-surface="white"] {
+  --bg: #ffffff;
+}
 .shell[data-light="true"] .roundBtn {
   background: #ffffff;
   color: #1d1c1b;

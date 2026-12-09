@@ -169,7 +169,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={styles.shell} data-open={open ? "true" : "false"} data-collapsed={collapsed ? "true" : "false"} data-light={(pathname.startsWith("/portal/kommunikation") || pathname.startsWith("/portal/produkte")) ? "true" : "false"}>
+      <div className={styles.shell} data-open={open ? "true" : "false"} data-collapsed={collapsed ? "true" : "false"} data-surface={pathname.startsWith("/portal/produkte") || pathname.startsWith("/portal/team") ? "white" : "cream"} data-light={(pathname.startsWith("/portal/kommunikation") || pathname.startsWith("/portal/produkte") || pathname.startsWith("/portal/team")) ? "true" : "false"}>
         <header className={styles.topbar}>
           <button type="button" className={styles.burger} onClick={() => setOpen((v) => !v)} aria-label={open ? "Menü schliessen" : "Menü öffnen"} aria-expanded={open}>
             <PortalIcon name={open ? "close" : "menu"} className={styles.icon} />

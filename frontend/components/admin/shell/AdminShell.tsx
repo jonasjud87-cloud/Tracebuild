@@ -9,6 +9,8 @@ import AlertBell from "@/components/admin/AlertBell";
 import GlobalSearch from "@/components/admin/GlobalSearch";
 import SidebarNav from "@/components/admin/shell/SidebarNav";
 import LogoMark from "@/components/admin/shell/LogoMark";
+import { ADMIN_EMAILS } from "@/lib/admin-emails";
+import { PORTAL_EXTRA_EMAILS } from "@/lib/portal-access";
 import "@/components/admin/shell/admin-theme.css";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -23,6 +25,8 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
   const skipRestore = useRef(false);
 
   const close = useCallback(() => setOpen(false), []);
+  const mail = userEmail.trim().toLowerCase();
+  const hubAllowed = ADMIN_EMAILS.has(mail) || PORTAL_EXTRA_EMAILS.has(mail);
 
   useEffect(() => {
     if (open) {
@@ -129,6 +133,18 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
         </Link>
 
         <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-3">
+          {hubAllowed && (
+            <Link
+              href="/portal"
+              title="Zurück zum Unternehmens-Hub"
+              className="flex h-9 items-center gap-1.5 rounded-full border border-white/40 px-2.5 text-sm text-white transition-colors hover:border-[#cbbfae] hover:bg-white/10 sm:px-3.5"
+            >
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                <path d="M8 2.5L4 6.5L8 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="hidden sm:inline">Unternehmens-Hub</span>
+            </Link>
+          )}
           <GlobalSearch />
           <AlertBell />
 
