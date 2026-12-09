@@ -262,7 +262,7 @@ function LinksTab({ d, set, report }: { d: ProductDetail; set: Setter; report: R
               <li key={l.id} className={styles.row}>
                 <div className={styles.rowMain}>
                   <div className={styles.rowTitle}>
-                    {internal ? <Link href={l.url} style={{ color: "#8ab4e8" }}>{l.label}</Link> : <a href={l.url} target="_blank" rel="noopener noreferrer" style={{ color: "#8ab4e8" }}>{l.label}</a>}
+                    {internal ? <Link href={l.url} className={styles.link}>{l.label}</Link> : <a href={l.url} target="_blank" rel="noopener noreferrer" className={styles.link}>{l.label}</a>}
                   </div>
                   <div className={styles.rowMeta}>{LINK_KINDS.find((k) => k.value === l.kind)?.label} · {l.url}</div>
                 </div>
@@ -387,7 +387,7 @@ export default function ProductDetailView({ slug }: { slug: string }) {
         </div>
       )}
 
-      {p.metricsSource === "architect" && <div style={{ marginTop: 4 }}><LiveMetrics isAdmin={d.isAdmin} /></div>}
+      {p.metricsSource === "architect" && <div style={{ marginTop: 4 }}><LiveMetrics isAdmin={d.isAdmin} title={`Nutzung ${p.name}`} /></div>}
 
       <div className={styles.tabs} role="tablist">
         {TABS.map((t) => (

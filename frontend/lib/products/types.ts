@@ -49,6 +49,7 @@ export type ProductSummary = Product & {
   milestonesOpen: number;
   milestonesDone: number;
   nextMilestone: { title: string; dueDate: string | null } | null;
+  upcoming: { id: string; title: string; dueDate: string | null; status: MilestoneStatus }[];
   lastRelease: { version: string; releasedAt: string } | null;
   team: { userId: string; name: string; color: string; initials: string; role: string }[];
 };

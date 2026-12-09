@@ -28,7 +28,7 @@ type NavGroup = { label: string; items: NavEntry[] };
 const STORAGE_KEY = "tb-portal-collapsed";
 const BADGES: Record<string, number> = { aufgaben: OPEN_TASKS };
 const GROUP_DEFS: { label: string; slugs: string[] }[] = [
-  { label: "Haupt", slugs: ["", "kommunikation", "aufgaben"] },
+  { label: "Haupt", slugs: ["", "kommunikation", "aufgaben", "kalender"] },
   { label: "Geschäft", slugs: ["projekte", "produkte", "finanzen"] },
   { label: "Team", slugs: ["team", "agents"] },
   { label: "Workspace", slugs: ["ressourcen", "dokumente", "entwicklung"] },
@@ -169,7 +169,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={styles.shell} data-open={open ? "true" : "false"} data-collapsed={collapsed ? "true" : "false"} data-light={pathname.startsWith("/portal/kommunikation") ? "true" : "false"}>
+      <div className={styles.shell} data-open={open ? "true" : "false"} data-collapsed={collapsed ? "true" : "false"} data-light={(pathname.startsWith("/portal/kommunikation") || pathname.startsWith("/portal/produkte")) ? "true" : "false"}>
         <header className={styles.topbar}>
           <button type="button" className={styles.burger} onClick={() => setOpen((v) => !v)} aria-label={open ? "Menü schliessen" : "Menü öffnen"} aria-expanded={open}>
             <PortalIcon name={open ? "close" : "menu"} className={styles.icon} />

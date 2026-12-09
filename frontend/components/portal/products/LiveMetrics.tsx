@@ -20,7 +20,7 @@ function Sparkline({ series }: { series: { date: string; count: number }[] }) {
   );
 }
 
-export default function LiveMetrics({ isAdmin, showLinks = true }: { isAdmin: boolean; showLinks?: boolean }) {
+export default function LiveMetrics({ isAdmin, showLinks = true, title = "Live-Kennzahlen" }: { isAdmin: boolean; showLinks?: boolean; title?: string }) {
   const [m, setM] = useState<ProductMetrics | null>(null);
   const [error, setError] = useState("");
 
@@ -45,7 +45,7 @@ export default function LiveMetrics({ isAdmin, showLinks = true }: { isAdmin: bo
   return (
     <section className={styles.section}>
       <div className={styles.sectionHead}>
-        <h2 className={styles.sectionTitle}>Live-Kennzahlen</h2>
+        <h2 className={styles.sectionTitle}>{title}</h2>
         {m && !m.unavailable && <span className={styles.note}>Stand {new Date(m.generatedAt).toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" })}</span>}
       </div>
       {error && <p className={styles.error}>{error}</p>}

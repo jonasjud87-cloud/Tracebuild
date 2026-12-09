@@ -273,6 +273,7 @@ export function useComm() {
     const presence = sb.channel("comm-presence", { config: { presence: { key: myId } } });
     presence
       .on("presence", { event: "sync" }, () => setOnline(new Set(Object.keys(presence.presenceState()))))
+      .on("presence", { event: "leave" }, () => window.setTimeout(refreshTeam, 1500))
       .subscribe(async (s) => {
         if (s === "SUBSCRIBED") await presence.track({ at: Date.now() });
       });
@@ -291,8 +292,21 @@ export function useComm() {
       });
     }, 1000);
 
+    const SEEN_URL = "/api/portal/comm/seen";
+    const ping = () => {
+      if (!document.hidden) void fetch(SEEN_URL, { method: "POST", keepalive: true }).catch(() => undefined);
+    };
+    const leave = () => {
+      if (typeof navigator.sendBeacon === "function") navigator.sendBeacon(SEEN_URL);
+    };
+    ping();
+    const heartbeat = window.setInterval(ping, 60000);
+    window.addEventListener("pagehide", leave);
+
     const onVisible = () => {
+      if (document.hidden) leave();
       if (!document.hidden) {
+        ping();
         refreshConvs();
         if (activeRef.current) markRead(activeRef.current);
       }
@@ -304,6 +318,9 @@ export function useComm() {
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("focus", onVisible);
       window.clearInterval(tick);
+      window.clearInterval(heartbeat);
+      window.removeEventListener("pagehide", leave);
+      leave();
       typingChannel.current = null;
       void sb.removeChannel(db);
       void sb.removeChannel(typingCh);
