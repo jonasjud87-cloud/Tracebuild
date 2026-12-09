@@ -335,19 +335,6 @@
   box-shadow: inset 0 0 0 1px rgba(203, 191, 174, 0.32), 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.navPill::before {
-  content: "";
-  position: absolute;
-  left: 3px;
-  top: 50%;
-  width: 3px;
-  height: 18px;
-  margin-top: -9px;
-  border-radius: 2px;
-  background: var(--sand);
-  box-shadow: 0 0 12px rgba(203, 191, 174, 0.8);
-}
-
 .navIconWrap {
   position: relative;
   z-index: 1;
@@ -1915,6 +1902,9 @@
 
 .shell[data-light="true"] {
   --bg: #f1ede6;
+}
+.shell[data-light="true"][data-surface="white"] {
+  --bg: #ffffff;
 }
 .shell[data-light="true"] .roundBtn {
   background: #ffffff;

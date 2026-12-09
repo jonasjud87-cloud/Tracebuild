@@ -64,12 +64,12 @@ export async function loadSummaries(ctx: PortalCtx): Promise<ProductSummary[]> {
   if (!rows.length) return [];
   const ids = rows.map((r) => r.id);
   const [ms, rs, mem, team] = await Promise.all([
-    ctx.admin.from("hub_product_milestones").select("product_id, title, status, due_date, sort").in("product_id", ids),
+    ctx.admin.from("hub_product_milestones").select("id, product_id, title, status, due_date, sort").in("product_id", ids),
     ctx.admin.from("hub_product_releases").select("product_id, version, released_at").in("product_id", ids).order("released_at", { ascending: false }),
     ctx.admin.from("hub_product_members").select("product_id, user_id, role").in("product_id", ids),
     teamIndex(ctx),
   ]);
-  const milestones = (ms.data ?? []) as { product_id: string; title: string; status: Milestone["status"]; due_date: string | null; sort: number }[];
+  const milestones = (ms.data ?? []) as { id: string; product_id: string; title: string; status: Milestone["status"]; due_date: string | null; sort: number }[];
   const releases = (rs.data ?? []) as { product_id: string; version: string; released_at: string }[];
   const members = (mem.data ?? []) as { product_id: string; user_id: string; role: string }[];
 
@@ -84,6 +84,7 @@ export async function loadSummaries(ctx: PortalCtx): Promise<ProductSummary[]> {
       milestonesOpen: open.length,
       milestonesDone: own.length - open.length,
       nextMilestone: open[0] ? { title: open[0].title, dueDate: open[0].due_date } : null,
+      upcoming: open.slice(0, 5).map((m) => ({ id: m.id, title: m.title, dueDate: m.due_date, status: m.status })),
       lastRelease: last ? { version: last.version, releasedAt: last.released_at } : null,
       team: members
         .filter((m) => m.product_id === r.id)

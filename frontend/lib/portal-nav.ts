@@ -42,6 +42,7 @@ export type PortalSection = {
 export const PORTAL_SECTIONS: PortalSection[] = [
   { slug: "kommunikation", label: "Kommunikation", icon: "mail", hint: "Mail, Austausch und Updates an einem Ort." },
   { slug: "aufgaben", label: "Aufgaben", icon: "check", hint: "Aufgaben für das Team, mit Zuständigkeit und Fälligkeit." },
+  { slug: "kalender", label: "Kalender", icon: "calendar", hint: "Termine, Fristen und Meilensteine des Teams." },
   { slug: "projekte", label: "Projekte", icon: "folder", hint: "Planung, Umsetzung und Kontrolle aller Projekte." },
   { slug: "produkte", label: "Produkte", icon: "box", hint: "Tracebuild Architect und die kommenden Lösungen." },
   { slug: "agents", label: "Agents", icon: "sparkle", hint: "KI-Agents verwalten und steuern." },
@@ -56,6 +57,7 @@ export const PORTAL_SECTIONS: PortalSection[] = [
 export const PORTAL_MAIN_NAV = [
   "kommunikation",
   "aufgaben",
+  "kalender",
   "projekte",
   "produkte",
   "agents",

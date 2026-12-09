@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { ADMIN_EMAILS } from "./admin-emails";
 
 export type UserRole = "super_admin" | "org_admin" | "project_manager" | "member";
 
@@ -12,12 +13,7 @@ export interface AuthUser {
   role:   UserRole;
 }
 
-export const ADMIN_EMAILS = new Set([
-  "tracebuild.info@gmail.com",
-  "livio.thoma07@gmail.com",
-  "jonasjud87@gmail.com",
-  "liviocyrill.thomamanser@gmail.com",
-]);
+export { ADMIN_EMAILS };
 
 export const ACTIVE_ORG_COOKIE = "tb_active_org_id";
 
