@@ -23,6 +23,16 @@ Am 10. November 2026 (Commit «Neues Logo, … PDFs und E-Mails auf Schwarz/Grap
 HTML-Dateien und `email-logo.png` auf das neue Farbkonzept umgestellt. Ob die neuen Fassungen im Dashboard
 eingespielt sind, ist hier nicht vermerkt: im Dashboard prüfen und bei Bedarf die Schritte 2 bis 6 wiederholen.
 
+## Links in den Vorlagen (Stand 10. Dezember 2026)
+
+Die Buttons nutzen nicht mehr `{{ .ConfirmationURL }}`, sondern
+`{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=…`. Der Einmal-Link
+wird dadurch erst verbraucht, wenn die Seite im Browser läuft und die Prüfung auslöst.
+Mail-Scanner (Safe Links, Virenscanner, Vorschau) rufen den Link nur ab, führen aber kein
+JavaScript aus und machen ihn deshalb nicht mehr ungültig. `/auth/callback` verarbeitet
+`token_hash` bereits. Nach dem Ändern müssen alle vier Vorlagen im Dashboard neu eingefügt
+werden (Schritte 2 bis 6 oben). `{{ .SiteURL }}` muss `https://architect.tracebuild.ch` sein.
+
 ## URL-Konfiguration
 
 Supabase-Dashboard → **Authentication → URL Configuration**:

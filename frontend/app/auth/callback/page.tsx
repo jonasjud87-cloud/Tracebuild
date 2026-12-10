@@ -49,6 +49,24 @@ async function waitForAuthCookie(timeoutMs = 2000): Promise<void> {
 
 export default function AuthCallbackPage() {
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState<{ tokenHash: string; type: string; next: string } | null>(null);
+  const [confirming, setConfirming] = useState(false);
+
+  async function confirmPending() {
+    if (!pending || confirming) return;
+    setConfirming(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.verifyOtp({ type: pending.type as EmailOtpType, token_hash: pending.tokenHash });
+      if (error) throw error;
+      await waitForAuthCookie();
+      window.location.replace(pending.next);
+    } catch (e) {
+      setPending(null);
+      setConfirming(false);
+      setError(e instanceof Error ? e.message : "Der Link konnte nicht verarbeitet werden.");
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -71,6 +89,12 @@ export default function AuthCallbackPage() {
       const next =
         safeNext(url.searchParams.get("next")) ||
         (PASSWORD_TYPES.has(type) ? "/set-password" : "/dashboard");
+
+      const pendingHash = url.searchParams.get("token_hash");
+      if (pendingHash && type && !hash.get("access_token") && !url.searchParams.get("code")) {
+        if (!cancelled) setPending({ tokenHash: pendingHash, type, next });
+        return;
+      }
 
       try {
         const accessToken  = hash.get("access_token");
@@ -120,9 +144,29 @@ export default function AuthCallbackPage() {
           {error}
         </p>
         <p style={{ fontSize: 15, color: "#46464a", margin: 0, maxWidth: 440 }}>
-          Bitte fordere bei deinem Administrator eine neue Einladung an.
+          Fordere einen neuen Link an. Bei einer Einladung bitte deinen Administrator um eine neue.
         </p>
+        <a href="/forgot-password" style={{ fontSize: 15, fontWeight: 600, color: "#f6f3ee", background: "#151414", borderRadius: 999, padding: "11px 22px", textDecoration: "none" }}>Neuen Link anfordern</a>
         <a href="/login" style={{ fontSize: 15, fontWeight: 600, color: "#151414", textDecoration: "underline", textUnderlineOffset: 3 }}>Zur Anmeldung →</a>
+      </div>
+    );
+  }
+
+  if (pending) {
+    const label = pending.type === "recovery" ? "Neues Passwort festlegen" : pending.type === "invite" ? "Einladung annehmen" : "Weiter";
+    return (
+      <div style={{ minHeight: "100vh", background: "#f6f3ee", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, padding: 24, textAlign: "center" }}>
+        <p style={{ fontSize: 15, color: "#46464a", margin: 0, maxWidth: 420 }}>
+          Bestätige mit einem Klick, dass du fortfahren möchtest.
+        </p>
+        <button
+          type="button"
+          onClick={confirmPending}
+          disabled={confirming}
+          style={{ fontSize: 15, fontWeight: 600, color: "#f6f3ee", background: "#151414", border: 0, borderRadius: 999, padding: "13px 30px", cursor: confirming ? "default" : "pointer", opacity: confirming ? 0.7 : 1 }}
+        >
+          {confirming ? "Einen Moment..." : label}
+        </button>
       </div>
     );
   }
