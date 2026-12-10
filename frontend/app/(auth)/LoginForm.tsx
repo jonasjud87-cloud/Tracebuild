@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import AuthBackButton from "./AuthBackButton";
 import styles from "./auth.module.css";
@@ -118,6 +119,10 @@ export default function LoginForm({ redirectTo, title = "Willkommen zurück", su
               </button>
             </div>
           </div>
+
+          <p className={styles.footnote} style={{ margin: 0, textAlign: "right", fontSize: 14 }}>
+            <Link href="/forgot-password" className={styles.link}>Passwort vergessen?</Link>
+          </p>
 
           <div role="alert">
             {error && <p className={styles.error}>{error}</p>}

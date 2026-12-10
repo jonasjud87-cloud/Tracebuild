@@ -27,6 +27,7 @@ const isAuthPath = (p: string) =>
   p === "/register" ||
   p.startsWith("/login/") ||
   p.startsWith("/register/") ||
+  p === "/forgot-password" ||
   p.startsWith("/auth/callback");
 
 export async function middleware(request: NextRequest) {

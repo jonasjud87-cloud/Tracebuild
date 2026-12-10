@@ -120,8 +120,9 @@ export default function AuthCallbackPage() {
           {error}
         </p>
         <p style={{ fontSize: 15, color: "#46464a", margin: 0, maxWidth: 440 }}>
-          Bitte fordere bei deinem Administrator eine neue Einladung an.
+          Fordere einen neuen Link an. Bei einer Einladung bitte deinen Administrator um eine neue.
         </p>
+        <a href="/forgot-password" style={{ fontSize: 15, fontWeight: 600, color: "#f6f3ee", background: "#151414", borderRadius: 999, padding: "11px 22px", textDecoration: "none" }}>Neuen Link anfordern</a>
         <a href="/login" style={{ fontSize: 15, fontWeight: 600, color: "#151414", textDecoration: "underline", textUnderlineOffset: 3 }}>Zur Anmeldung →</a>
       </div>
     );
