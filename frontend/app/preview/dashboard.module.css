@@ -1,0 +1,53 @@
+/* Alle Masse in em: 1em = 1/100 der Breite, so skaliert das ganze Fenster mit */
+.frame { container-type: inline-size; min-width: 0; transform: perspective(1400px) rotateY(-9deg) rotateX(4deg); }
+.app { position: relative; display: flex; overflow: hidden; aspect-ratio: 100 / 66; font-size: 1cqw; line-height: 1.3; border-radius: 1.8em; background: #f5f2ed; color: #171815; border: 1px solid rgba(244,239,230,.22); box-shadow: 0 3em 6em rgba(0,0,0,.55), 0 0 5em rgba(204,195,179,.18); }
+.side { display: flex; flex-direction: column; gap: .8em; width: 19em; flex: none; padding: 2em 1.2em; background: #151515; color: #e9e4da; }
+.side img { width: 13em; margin: 0 0 2.4em .6em; }
+.side span { padding: .9em 1.2em; border-radius: 99px; font-size: 1.35em; }
+.side .active { background: #ccc0ae; color: #171815; font-weight: 700; }
+.main { flex: 1; min-width: 0; padding: 0 2.4em; }
+.head { display: flex; justify-content: space-between; align-items: center; height: 19em; margin: 0 -2.4em; padding: 0 2.4em 4em; border-radius: 0 0 0 1.8em; color: #fff; background: linear-gradient(152deg, transparent 52%, #3a2d22 52.3%, #221b16 74%, #626a74 74.3%, #8b93a0), linear-gradient(100deg, #1b1b1b, #444448); }
+.head small { display: block; font-size: 1.1em; letter-spacing: .2em; opacity: .7; }
+.head b { font-size: 3.6em; letter-spacing: -.03em; }
+.add { padding: .9em 1.5em; border-radius: 99px; background: #ccc0ae; color: #171815; font-size: 1.3em; font-weight: 700; animation: press 10s infinite; }
+.stats { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em; margin-top: -5em; }
+.stats > div { display: grid; grid-template-columns: auto 1fr; column-gap: 1em; align-items: center; min-height: 8.4em; padding: 0 1.3em; border-radius: 1.6em; background: #fff; box-shadow: 0 .6em 1.8em rgba(0,0,0,.08); font-size: 1em; color: #6a665e; }
+.stats i { grid-row: span 2; width: 3.6em; height: 3.6em; border-radius: 50%; background: #ccc0ae radial-gradient(circle, transparent 26%, #171815 28% 36%, transparent 38%); }
+.stats b { align-self: end; font-size: 2.4em; color: #171815; line-height: 1; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; margin-top: 2em; }
+.project { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .5em; padding: 5.4em 1.6em 1.6em; border-radius: 1.8em; background: linear-gradient(160deg, #e9e8e6, #fff); box-shadow: 0 .6em 1.8em rgba(0,0,0,.07); }
+.project b { font-size: 1.55em; letter-spacing: -.02em; white-space: nowrap; }
+.project small { font-size: 1.1em; color: #6a665e; }
+.project em { margin-top: .8em; padding: .4em 1em; border-radius: 99px; background: #e8e4de; font-style: normal; font-size: 1em; }
+.badge { position: absolute; display: grid; top: 1.6em; right: 1.4em; padding: .4em 1em; border-radius: 99px; background: #151515; color: #fff; font-size: 1em; white-space: nowrap; }
+.badge > span, .swap > span { grid-area: 1 / 1; }
+.swap { display: inline-grid; }
+
+/* Aufbau beim Scrollen (--p kommt von der Produktsektion) */
+.side span { opacity: clamp(0, calc((var(--p, 1) - .22) * 9), 1); }
+.stats > div { opacity: clamp(0, calc((var(--p, 1) - .3 - var(--i) * .04) * 10), 1); transform: translateY(calc((1 - clamp(0, (var(--p, 1) - .3 - var(--i) * .04) * 10, 1)) * 4em)); }
+.project { opacity: clamp(0, calc((var(--p, 1) - .44 - var(--i) * .04) * 10), 1); transform: translateY(calc((1 - clamp(0, (var(--p, 1) - .44 - var(--i) * .04) * 10, 1)) * 5em)); }
+.project.fresh { opacity: 1; transform: none; animation: appear 10s infinite; }
+
+/* Demo-Schleife 10s: Klick auf "Neues Projekt" -> Karte erscheint -> Pruefung -> Hinweise */
+.cursor { position: absolute; width: 3.4em; height: 3.4em; fill: #fff; stroke: #171815; stroke-width: 1.5; animation: move 10s infinite; }
+.swap > span:first-child { animation: before 10s infinite; }
+.swap > span:last-child, .done { animation: after 10s infinite; }
+.swap.late > span:first-child, .checking { animation-name: beforeLate; }
+.swap.late > span:last-child, .done { animation-name: afterLate; }
+.checking { animation: beforeLate 10s infinite; }
+.done { color: #ddc9a4; font-weight: 700; }
+.project u { position: absolute; left: 1.6em; bottom: .7em; height: .35em; border-radius: 9px; background: #a8865f; animation: load 10s infinite; }
+@keyframes move { 0%, 8% { left: 58%; top: 80%; } 24%, 34% { left: 90%; top: 13%; } 55%, 100% { left: 93%; top: 92%; } }
+@keyframes press { 0%, 26%, 33%, 100% { transform: scale(1); } 29% { transform: scale(.9); } }
+@keyframes appear { 0%, 30% { opacity: 0; transform: scale(.85); } 37%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.95); } }
+@keyframes before { 0%, 34% { opacity: 1; } 38%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes after { 0%, 34% { opacity: 0; } 38%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes beforeLate { 0%, 65% { opacity: 1; } 69%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes afterLate { 0%, 65% { opacity: 0; } 69%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes load { 0%, 38% { width: 0; opacity: 1; } 65% { width: calc(100% - 3.2em); opacity: 1; } 69%, 100% { width: calc(100% - 3.2em); opacity: 0; } }
+@media (max-width: 800px) { .frame { transform: none; width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .app * { animation: none !important; }
+  .swap > span:first-child, .checking, .cursor { opacity: 0; }
+}

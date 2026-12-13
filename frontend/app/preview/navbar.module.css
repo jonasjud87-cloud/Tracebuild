@@ -1,0 +1,19 @@
+.bar { position: fixed; z-index: 60; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 4vw, 56px); pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.logo { display: block; width: clamp(120px, 11vw, 160px); height: auto; }
+.toggle { position: relative; width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.toggle span { position: absolute; left: 6px; width: 28px; height: 2px; background: #fff; transition: transform .3s ease, top .3s ease; }
+.toggle span:first-child { top: 15px; }
+.toggle span:last-child { top: 23px; }
+.toggle:hover span { background: #ccc3b3; }
+.open span:first-child { top: 19px; transform: rotate(45deg); }
+.open span:last-child { top: 19px; transform: rotate(-45deg); }
+.menu { position: fixed; z-index: 55; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 12px; padding: 96px clamp(20px, 8vw, 120px); overflow-y: auto; background: rgba(20, 20, 20, .97); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+.show { opacity: 1; visibility: visible; }
+.menu a { font-size: clamp(28px, 4vw, 52px); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; color: #fff; text-decoration: none; }
+.menu a:hover { color: #ccc3b3; }
+.menu a:nth-last-child(-n + 2) { font-size: 16px; font-weight: 400; color: #ccc3b3; }
+.menu a:nth-last-child(2) { margin-top: 32px; }
+/* globaler Fokusrahmen weg; Tastaturfokus zeigt sich durch die Sandfarbe */
+.toggle:focus, .toggle:focus-visible { outline: none; box-shadow: none; }
+.toggle:focus-visible span { background: #ccc3b3; }

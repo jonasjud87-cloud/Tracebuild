@@ -1,0 +1,32 @@
+.team { width: min(100%, 880px); margin: 0 auto; height: 280svh; color: #f4efe6; text-align: center; }
+.stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100svh; padding: 0 clamp(12px, 2vw, 24px); box-sizing: border-box; }
+.label { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #ccc3b3; }
+.title { margin: 0 0 40px; font-size: clamp(32px, 4.5vw, 56px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+/* 1: Satz leuchtet Wort fuer Wort auf */
+.title span { opacity: clamp(.12, calc((var(--t, 1) - .08 - var(--i) * .07) * 10), 1); }
+.list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: calc((100svh - 260px) * 1.6 + 12px); margin: 0 auto; }
+/* 2: beide Karten steigen als Stapel auf (--up), 3: und faechern auseinander (--out) */
+.list { --up: clamp(0, (var(--t, 1) - .3) * 4, 1); --out: clamp(0, (var(--t, 1) - .58) * 3.6, 1); }
+.person { --dir: 1; position: relative; overflow: hidden; margin: 0; aspect-ratio: 4 / 5; border-radius: 28px; background: #1c1d1a; border: 1px solid rgba(244,239,230,.08); text-align: left; opacity: clamp(0, var(--up) * 3, 1);
+  transform: translate(calc((1 - var(--out)) * (50% + 6px) * var(--dir)), calc((1 - var(--up)) * 60svh)) rotate(calc((1 - var(--out)) * -6deg * var(--dir))); }
+.person + .person { --dir: -1; }
+.person svg { display: block; width: 36%; margin: 20% auto 0; fill: none; stroke: #ccc3b3; stroke-width: 1; stroke-linecap: round; }
+.person figcaption { position: absolute; inset: auto 0 0; padding: 24px 28px; opacity: var(--out); }
+.person h3 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.person span { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #ccc3b3; }
+.person p { margin: 10px 0 0; font-size: 14px; line-height: 1.5; opacity: .8; }
+@media (max-width: 800px), (max-height: 639px) {
+  .team { height: auto; }
+  .stage { position: static; height: auto; padding-block: 72px; }
+  .list { grid-template-columns: 1fr; max-width: 420px; }
+  .person { transform: translateY(calc((1 - var(--up)) * 48px)); }
+  .person figcaption { opacity: 1; }
+  .title span { opacity: 1; }
+  .list { --up: clamp(0, var(--t, 1) * 4, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .team { height: auto; } .stage { position: static; height: auto; padding-block: 72px; } }
+/* Team -> Kontakt: Bereich tritt zurueck, waehrend sich die Kontaktkarte oeffnet */
+@media (min-width: 801px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .stage > * { opacity: calc(1 - var(--x, 0) * 1.3); }
+  .stage { transform: scale(calc(1 - var(--x, 0) * .16)); }
+}

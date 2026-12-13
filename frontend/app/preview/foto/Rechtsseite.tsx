@@ -1,0 +1,36 @@
+import type { ReactNode } from "react";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import Navbar from "../Navbar";
+import Zeiger from "../Zeiger";
+import Abschluss from "./Abschluss";
+import base from "../preview.module.css";
+import styles from "./rechtsseite.module.css";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700"] });
+
+type Props = { title: string; intro?: string; sections: [string, ReactNode][]; note?: string };
+
+// Gemeinsames Geruest fuer Datenschutz und Impressum
+export default function Rechtsseite({ title, intro, sections, note }: Props) {
+  return (
+    <main className={`${base.page} ${jakarta.className}`}>
+      <Navbar />
+      <Zeiger />
+      <header className={styles.head}>
+        <a href="/preview/foto">← Zur Startseite</a>
+        <h1>{title}</h1>
+        {intro && <p>{intro}</p>}
+      </header>
+      <div className={styles.list}>
+        {sections.map(([heading, content]) => (
+          <section key={heading} className={styles.card}>
+            <h2>{heading}</h2>
+            <div>{content}</div>
+          </section>
+        ))}
+        {note && <p className={styles.note}>{note}</p>}
+      </div>
+      <Abschluss />
+    </main>
+  );
+}
