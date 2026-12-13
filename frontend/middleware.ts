@@ -14,7 +14,7 @@ const MOBILE_UA_REGEX = /Android.*Mobile|iPhone|iPod|BlackBerry|IEMobile|Opera M
 
 // Pages that stay reachable without a session. Exact match (+ optional trailing
 // slash) so a future "/impressum-intern" style route can't ride the prefix.
-const PUBLIC_PATHS = new Set(["/", "/architekt", "/impressum", "/datenschutz", "/anleitung", "/portal/login", "/preview", "/preview/foto", "/preview/foto/datenschutz", "/preview/foto/impressum", "/preview/foto/login"]);
+const PUBLIC_PATHS = new Set(["/", "/architekt", "/impressum", "/datenschutz", "/anleitung", "/portal/login", "/preview", "/preview/foto", "/preview/foto/datenschutz", "/preview/foto/impressum", "/preview/foto/login", "/preview/foto/architect"]);
 const isPublicPath = (p: string) => PUBLIC_PATHS.has(p.replace(/\/$/, "") || "/");
 const ARCHITECT_HOST = "architect.tracebuild.ch";
 const MAIN_HOSTS = new Set(["tracebuild.ch", "www.tracebuild.ch"]);

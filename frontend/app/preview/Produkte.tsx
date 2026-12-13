@@ -10,7 +10,7 @@ const PRODUCTS = [
     tag: "Tracebuild",
     text: "Baupläne gegen Normen und Vorgaben prüfen. Die Fachperson entscheidet.",
     chips: ["Plan als PDF hochladen", "Hinweise mit Normbezug", "Selbst beurteilen"],
-    href: "/architekt",
+    href: "/preview/foto/architect",
     visual: <Dashboard />,
   },
 ];

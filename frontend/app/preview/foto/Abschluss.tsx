@@ -3,7 +3,7 @@ import FootLogo from "./FootLogo";
 import styles from "./foto.module.css";
 
 const COLUMNS = [
-  { title: "Produkte", links: [["Tracebuild Architect", "/architekt"], ["Anleitung", "/anleitung"]] },
+  { title: "Produkte", links: [["Tracebuild Architect", "/preview/foto/architect"], ["Anleitung", "/anleitung"]] },
   { title: "Zugang", links: [["Login", "/preview/foto/login"], ["Firmenportal", "/portal/login"]] },
   { title: "Kontakt", links: [["livio.thoma@tracebuild.ch", "mailto:livio.thoma@tracebuild.ch"], ["jonas.jud@tracebuild.ch", "mailto:jonas.jud@tracebuild.ch"]] },
   { title: "Rechtliches", links: [["Impressum", "/preview/foto/impressum"], ["Datenschutz", "/preview/foto/datenschutz"]] },
