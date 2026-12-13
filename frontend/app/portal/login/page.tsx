@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import LoginForm from "@/app/(auth)/LoginForm";
+import LoginKarte from "@/components/site/LoginKarte";
 
 export const metadata: Metadata = {
   title: "Unternehmens-Login - Tracebuild",
@@ -7,11 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function PortalLoginPage() {
-  return (
-    <LoginForm
-      redirectTo="/portal"
-      title="Unternehmens-Login"
-      subtitle="Interner Zugang für das Tracebuild-Team"
-    />
-  );
+  return <LoginKarte redirectTo="/portal" title="Unternehmens-Login" homeHref="/" />;
 }

@@ -1,0 +1,20 @@
+.page { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; min-height: 100svh; padding: 12px; box-sizing: border-box; background: #141414; color: #f4efe6; }
+.photo { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 40px; border-radius: 32px; overflow: hidden; }
+.photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(20,20,20,.85), rgba(20,20,20,.1) 60%), url(/landing/company/portal-login.jpg) 30% center / cover; }
+.software::before { background: linear-gradient(to top, rgba(20,20,20,.85), rgba(20,20,20,.1) 60%), url(/landing/hero.png) center / cover; }
+.photo img { display: block; width: 170px; height: auto; }
+.photo p { margin: 0; font-size: clamp(32px, 4vw, 56px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.side { display: flex; flex-direction: column; align-items: center; padding: 28px 20px; border-radius: 32px; background: #1c1d1a; }
+.form { display: flex; flex-direction: column; width: min(100%, 360px); margin: auto 0; }
+.form h1 { margin: 0 0 28px; font-size: clamp(32px, 3.4vw, 44px); letter-spacing: -.035em; }
+.form label { margin-bottom: 8px; font-size: 14px; color: #ccc3b3; }
+.form input { width: 100%; box-sizing: border-box; margin-bottom: 18px; padding: 14px 16px; border: 1px solid #3a3a35; border-radius: 14px; background: #141414; color: inherit; font: inherit; }
+.form input:focus { outline: none; border-color: #ccc3b3; }
+.pw { position: relative; }
+.pw input { padding-right: 100px; }
+.pw button { position: absolute; top: 0; right: 6px; height: 50px; padding: 0 10px; border: 0; background: none; color: #ccc3b3; font: inherit; font-size: 13px; }
+.forgot { align-self: flex-end; margin-top: -6px; color: #ccc3b3; font-size: 14px; text-underline-offset: 3px; }
+.error { min-height: 22px; margin: 14px 0; font-size: 14px; color: #f0a48c; }
+.submit { padding: 15px; border: 0; border-radius: 999px; background: #f4efe6; color: #141414; font: inherit; font-weight: 600; }
+.submit:disabled { opacity: .6; }
+@media (max-width: 800px) { .page { grid-template-columns: 1fr; } .photo { min-height: 220px; padding: 24px; gap: 48px; } }

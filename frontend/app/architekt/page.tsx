@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import "@/components/landing/v3/landing.css";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import Navbar from "@/components/site/Navbar";
+import Zeiger from "@/components/site/Zeiger";
+import Kontakt from "@/components/site/Kontakt";
+import Abschluss from "@/components/site/Abschluss";
+import Aufgang from "@/components/site/Aufgang";
+import base from "@/components/site/page.module.css";
+import blatt from "@/components/site/foto.module.css";
 import AuthHashRedirect from "@/components/auth/AuthHashRedirect";
-import SmoothScrollProvider from "@/components/landing/v3/SmoothScrollProvider";
-import LandingShell from "@/components/landing/v3/LandingShell";
-import IntroOverlay from "@/components/landing/v3/IntroOverlay";
-import Navbar from "@/components/landing/v3/Navbar";
-import Hero from "@/components/landing/v3/Hero";
-import Problem from "@/components/landing/v3/Problem";
-import Approach from "@/components/landing/v3/Approach";
-import Product from "@/components/landing/v3/Product";
-import Quality from "@/components/landing/v3/Quality";
-import Footer from "@/components/landing/v3/Footer";
+import Szenen from "./Szenen";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
 const TITLE = "Tracebuild Architect - Zeichnungen prüfen, Normen einhalten";
 const DESCRIPTION =
@@ -25,25 +25,17 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-export default function ArchitektPage({ searchParams }: { searchParams: { intro?: string } }) {
+export default function ArchitectPage() {
   return (
-    <SmoothScrollProvider>
+    <main className={`${base.page} ${jakarta.className}`}>
       <AuthHashRedirect />
-      <LandingShell theme="architect">
-        {searchParams.intro !== undefined && <IntroOverlay product="Architect" />}
-        <a href="#tb-main" className="tbl-skip">
-          Zum Inhalt springen
-        </a>
-        <Navbar />
-        <main id="tb-main">
-          <Hero />
-          <Problem />
-          <Approach />
-          <Product />
-          <Quality />
-        </main>
-        <Footer />
-      </LandingShell>
-    </SmoothScrollProvider>
+      <Navbar architect />
+      <Zeiger />
+      <div className={blatt.sheet}>
+        <Szenen />
+        <Kontakt />
+      </div>
+      <Aufgang><Abschluss architect /></Aufgang>
+    </main>
   );
 }

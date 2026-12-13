@@ -1,0 +1,13 @@
+.head { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 16px; min-height: 52svh; padding: 120px max(20px, calc((100% - 880px) / 2)) 56px; box-sizing: border-box; color: #f4efe6; }
+.head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #141414, rgba(20,20,20,.35)), url(/landing/site/foto2.jpg) center 55% / cover; }
+.head a { color: #ccc3b3; font-size: 14px; text-decoration: none; }
+.head h1 { margin: 0; font-size: clamp(40px, 7vw, 76px); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; }
+.head p { max-width: 52ch; margin: 0; font-size: 17px; line-height: 1.6; opacity: .85; }
+.list { width: min(100%, 920px); margin: 0 auto; padding: 24px 20px 96px; box-sizing: border-box; color: #f4efe6; }
+.card { display: grid; grid-template-columns: 240px 1fr; gap: 24px; margin-bottom: 12px; padding: 32px; border-radius: 24px; background: #1c1d1a; }
+.card h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; color: #ccc3b3; }
+.card p { margin: 0 0 14px; font-size: 16px; line-height: 1.7; opacity: .85; }
+.card p:last-child { margin-bottom: 0; }
+.card a { color: #f4efe6; text-underline-offset: 3px; }
+.note { margin: 24px 4px 0; font-size: 14px; opacity: .6; }
+@media (max-width: 700px) { .card { grid-template-columns: 1fr; gap: 12px; padding: 24px; } }
