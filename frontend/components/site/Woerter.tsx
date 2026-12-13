@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
-import base from "../preview.module.css";
-import styles from "./foto.module.css";
+import base from "@/components/site/page.module.css";
+import styles from "@/components/site/foto.module.css";
 
 const WORDS = ["Vision.", "Technologie.", "Fortschritt."];
 const TOTAL = WORDS.join("").length;

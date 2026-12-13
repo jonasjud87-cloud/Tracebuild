@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import "@/components/landing/v3/landing.css";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import Abschluss from "@/components/site/Abschluss";
+import Aufgang from "@/components/site/Aufgang";
+import Woerter from "@/components/site/Woerter";
+import Navbar from "@/components/site/Navbar";
+import Zeiger from "@/components/site/Zeiger";
+import Unternehmen from "@/components/site/Unternehmen";
+import Produkte from "@/components/site/Produkte";
+import Team from "@/components/site/Team";
+import Kontakt from "@/components/site/Kontakt";
+import FotoHero from "@/components/site/FotoHero";
 import AuthHashRedirect from "@/components/auth/AuthHashRedirect";
-import SmoothScrollProvider from "@/components/landing/v3/SmoothScrollProvider";
-import LandingShell from "@/components/landing/v3/LandingShell";
-import IntroOverlay from "@/components/landing/v3/IntroOverlay";
-import ScrollText from "@/components/landing/v3/ScrollText";
-import Team from "@/components/landing/v3/Team";
-import CompanyNavbar from "@/components/landing/company/CompanyNavbar";
-import CompanyHero from "@/components/landing/company/CompanyHero";
-import About from "@/components/landing/company/About";
-import Solutions from "@/components/landing/company/Solutions";
-import Values from "@/components/landing/company/Values";
-import CompanyFooter from "@/components/landing/company/CompanyFooter";
+import styles from "@/components/site/page.module.css";
+import blatt from "@/components/site/foto.module.css";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
 const TITLE = "Tracebuild - Softwarelösungen für Fachbereiche";
 const DESCRIPTION =
@@ -52,25 +55,22 @@ export const metadata: Metadata = {
 
 export default function CompanyPage() {
   return (
-    <SmoothScrollProvider>
+    <main className={`${styles.page} ${jakarta.className}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
       <AuthHashRedirect />
-      <LandingShell>
-        <IntroOverlay />
-        <a href="#tb-main" className="tbl-skip">
-          Zum Inhalt springen
-        </a>
-        <CompanyNavbar />
-        <main id="tb-main">
-          <CompanyHero />
-          <ScrollText />
-          <About />
-          <Solutions />
-          <Values />
-          <Team />
-        </main>
-        <CompanyFooter />
-      </LandingShell>
-    </SmoothScrollProvider>
+      <Navbar />
+      <Zeiger />
+      <div className={blatt.sheet}>
+      <FotoHero />
+      <Woerter />
+      <Unternehmen />
+      <Produkte />
+      <Team />
+      <Kontakt />
+      </div>
+      <Aufgang>
+        <Abschluss />
+      </Aufgang>
+    </main>
   );
 }

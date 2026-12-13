@@ -12,5 +12,5 @@
 .send:hover { transform: translateY(-2px); }
 /* eigenes Bergfoto, in die Markenfarben getont */
 .card::before, .card::after { content: ""; position: absolute; inset: 0; z-index: -1; }
-.card::before { background: url(/preview/foto.jpg) center 60% / cover; filter: grayscale(1) sepia(.45) brightness(.8); transform: scale(calc(1.35 - var(--k, 1) * .35)); }
+.card::before { background: url(/landing/site/foto.jpg) center 60% / cover; filter: grayscale(1) sepia(.45) brightness(.8); transform: scale(calc(1.35 - var(--k, 1) * .35)); }
 .card::after { background: linear-gradient(to top, rgba(120,88,56,.45), rgba(23,24,21,.55) 45%, rgba(23,24,21,.82)); }

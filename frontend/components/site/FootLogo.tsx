@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import styles from "./foto.module.css";
+import styles from "@/components/site/foto.module.css";
 
 /* Schriftlogo zerfaellt in Partikel, diese bilden das grosse Bildzeichen mit Schrift darunter, und zurueck. */
 
@@ -176,7 +176,7 @@ export default function FootLogo() {
     <div ref={host} className={styles.mark}>
       <canvas ref={ref} aria-hidden="true" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={word} src="/preview/logo-white.png" alt="Tracebuild" />
+      <img ref={word} src="/landing/site/logo-white.png" alt="Tracebuild" />
       <p ref={name} aria-hidden="true">TRACEBUILD</p>
     </div>
   );

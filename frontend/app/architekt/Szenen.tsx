@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, type CSSProperties } from "react";
-import Dashboard from "../../Dashboard";
+import Dashboard from "@/components/site/Dashboard";
+import { HomeLink } from "@/components/site/Company";
 import s from "./architect.module.css";
 
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -63,7 +64,7 @@ export default function Szenen() {
       });
       // ueber dem hellen Blatt Logo und Menue dunkel faerben (nicht bei offenem Menue)
       const header = document.querySelector<HTMLElement>("header")!;
-      const light = [...scenes].some((el) => {
+      const light = Array.from(scenes).some((el) => {
         if (!el.classList.contains(s.steps)) return false;
         const box = el.getBoundingClientRect();
         return box.top < 40 && box.bottom > 40;
@@ -85,12 +86,12 @@ export default function Szenen() {
             <h1>Normen einhalten.</h1>
             <p>Tracebuild prüft eure Zeichnungen, gleicht sie mit geltenden Normen und Vorschriften ab und macht Abweichungen sichtbar.</p>
             <a href="mailto:info@tracebuild.ch?subject=Demo%20Tracebuild%20Architect" className={s.button}>Demo anfragen</a>
-            <a href="/preview/foto" className={s.back}>Zur Unternehmensseite</a>
+            <HomeLink className={s.back}>Zur Unternehmensseite</HomeLink>
           </div>
         </div>
       </section>
 
-      <section className={s.problem}>
+      <section id="problem" className={s.problem}>
         <div className={s.pin}>
           <div className={s.split}>
             <div>
@@ -107,7 +108,7 @@ export default function Szenen() {
         </div>
       </section>
 
-      <section className={s.steps}>
+      <section id="ansatz" className={s.steps}>
         <div className={s.pin}>
           <p className={s.label}>Der Ansatz</p>
           <h2>Planprüfung, die mitdenkt</h2>
@@ -126,7 +127,7 @@ export default function Szenen() {
         </div>
       </section>
 
-      <section className={s.product}>
+      <section id="produkt" className={s.product}>
         <div className={s.pin}>
           <h2>Seht jeden Konflikt,<br />bevor die Behörde ihn sieht.</h2>
           <div className={s.screen}><Dashboard /></div>
@@ -134,7 +135,7 @@ export default function Szenen() {
         </div>
       </section>
 
-      <section className={s.quality}>
+      <section id="qualitaet" className={s.quality}>
         <div className={s.pin}>
           <p className={s.label}>Qualität</p>
           <h2>Unser Anspruch</h2>

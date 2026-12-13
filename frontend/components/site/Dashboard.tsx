@@ -23,7 +23,7 @@ export default function Dashboard() {
     <div className={s.frame} aria-hidden="true">
       <div className={s.app}>
         <aside className={s.side}>
-          <img src="/preview/logo-white.png" alt="" />
+          <img src="/landing/site/logo-white.png" alt="" />
           {NAV.map((n) => <span key={n} className={n === "Projekte" ? s.active : ""}>{n}</span>)}
         </aside>
         <div className={s.main}>

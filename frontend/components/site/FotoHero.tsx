@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import styles from "./foto.module.css";
+import styles from "@/components/site/foto.module.css";
 
 /* Fotohintergrund, der sich beim Scrollen aufloest; darunter sammeln sich schon die Partikel. */
 export default function FotoHero() {
@@ -28,7 +28,7 @@ export default function FotoHero() {
     <>
       <div ref={ref} className={styles.stage}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/preview/foto2.jpg" alt="Verschneite Berge über dem Tal im Abendrot" className={styles.photo} />
+        <img src="/landing/site/foto2.jpg" alt="Verschneite Berge über dem Tal im Abendrot" className={styles.photo} />
         <div className={styles.base} />
         <h1 className={styles.claim}>Weniger Aufwand.<br />Mehr Überblick.</h1>
       </div>

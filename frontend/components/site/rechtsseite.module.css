@@ -1,5 +1,5 @@
 .head { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 16px; min-height: 52svh; padding: 120px max(20px, calc((100% - 880px) / 2)) 56px; box-sizing: border-box; color: #f4efe6; }
-.head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #141414, rgba(20,20,20,.35)), url(/preview/foto2.jpg) center 55% / cover; }
+.head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #141414, rgba(20,20,20,.35)), url(/landing/site/foto2.jpg) center 55% / cover; }
 .head a { color: #ccc3b3; font-size: 14px; text-decoration: none; }
 .head h1 { margin: 0; font-size: clamp(40px, 7vw, 76px); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; }
 .head p { max-width: 52ch; margin: 0; font-size: 17px; line-height: 1.6; opacity: .85; }

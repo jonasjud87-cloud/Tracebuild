@@ -11,7 +11,7 @@
 .circle { position: relative; flex: 1; min-height: 62svh; }
 /* weiches Licht, das von unten hochschimmert */
 /* Bild mit feinem Korn statt CSS-Verlauf, sonst entstehen sichtbare Streifen */
-.light { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; pointer-events: none; transform-origin: 50% 100%; background: url(/preview/glow.png) repeat-x left bottom / 256px 100%; animation: shimmer 7s ease-in-out infinite alternate; }
+.light { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; pointer-events: none; transform-origin: 50% 100%; background: url(/landing/site/glow.png) repeat-x left bottom / 256px 100%; animation: shimmer 7s ease-in-out infinite alternate; }
 @keyframes shimmer { from { opacity: .75; transform: scaleY(.88); } to { opacity: 1; transform: scaleY(1.08); } }
 .columns, .legal { box-sizing: border-box; position: relative; width: min(100%, 1040px); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
 .columns { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px; padding-top: 32px; padding-bottom: 32px; border-top: 1px solid rgba(244,239,230,.18); }

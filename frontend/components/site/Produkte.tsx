@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, type CSSProperties } from "react";
 import styles from "./produkte.module.css";
-import Dashboard from "./Dashboard";
+import Dashboard from "@/components/site/Dashboard";
 
 // Neues Produkt = neuer Eintrag; es bekommt automatisch eine eigene grosse Karte
 const PRODUCTS = [
@@ -10,7 +10,7 @@ const PRODUCTS = [
     tag: "Tracebuild",
     text: "Baupläne gegen Normen und Vorgaben prüfen. Die Fachperson entscheidet.",
     chips: ["Plan als PDF hochladen", "Hinweise mit Normbezug", "Selbst beurteilen"],
-    href: "/preview/foto/architect",
+    href: "/architekt",
     visual: <Dashboard />,
   },
 ];

@@ -1,20 +1,22 @@
 "use client";
 import { useEffect, useState, type MouseEvent } from "react";
 import styles from "./navbar.module.css";
+import { HomeLink, useCompanyOrigin } from "./Company";
 
 const LINKS = [
   { href: "#unternehmen", label: "Unternehmen" },
   { href: "#produkte", label: "Produkte" },
   { href: "#team", label: "Team" },
   { href: "#kontakt", label: "Kontakt" },
-  { href: "/preview/foto/login", label: "Login" },
-  { href: "/preview/foto/impressum", label: "Impressum" },
-  { href: "/preview/foto/datenschutz", label: "Datenschutz" },
+  { href: "/login", label: "Login" },
+  { href: "/impressum", label: "Impressum" },
+  { href: "/datenschutz", label: "Datenschutz" },
 ];
 
 /* Logo links, rechts ein Menue-Symbol, das alle Links oeffnet. */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const origin = useCompanyOrigin();
 
   useEffect(() => {
     if (!open) return;
@@ -32,7 +34,7 @@ export default function Navbar() {
     if (!href.startsWith("#")) return;
     e.preventDefault();
     const section = document.querySelector(href)?.closest("section");
-    if (!section) return window.location.assign(`/preview/foto${href}`);
+    if (!section) return window.location.assign(`${origin}/${href}`);
     // Haltepunkt im Hero aufheben und dorthin springen, wo der Text ganz sichtbar ist
     document.querySelector<HTMLElement>("[data-hero]")!.dataset.formed = "1";
     document.documentElement.style.overflow = "";
@@ -45,10 +47,10 @@ export default function Navbar() {
   return (
     <>
       <header className={styles.bar}>
-        <a href="/preview/foto" aria-label="Tracebuild Startseite">
+        <HomeLink aria-label="Tracebuild Startseite">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/preview/logo-white.png" alt="Tracebuild" className={styles.logo} />
-        </a>
+          <img src="/landing/site/logo-white.png" alt="Tracebuild" className={styles.logo} />
+        </HomeLink>
         <button
           type="button"
           className={`${styles.toggle}${open ? ` ${styles.open}` : ""}`}

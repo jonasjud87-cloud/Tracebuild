@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
-import styles from "./foto.module.css";
+import styles from "@/components/site/foto.module.css";
 
 // Vorhang: die Seite hebt sich wie ein Blatt, darunter liegt der Footer. --f: 0 bis 1
 export default function Aufgang({ children }: { children: ReactNode }) {

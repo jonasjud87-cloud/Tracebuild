@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { createClient } from "@/lib/supabase/client";
-import Zeiger from "../../Zeiger";
+import Zeiger from "@/components/site/Zeiger";
+import { HomeLink } from "@/components/site/Company";
 import styles from "./login.module.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700"] });
@@ -37,9 +38,9 @@ export default function LoginKarte() {
     <main className={`${styles.page} ${jakarta.className}`}>
       <Zeiger />
       <section className={styles.photo}>
-        <Link href="/preview/foto" aria-label="Tracebuild Startseite">
-          <img src="/preview/logo-white.png" alt="Tracebuild" />
-        </Link>
+        <HomeLink aria-label="Tracebuild Startseite">
+          <img src="/landing/site/logo-white.png" alt="Tracebuild" />
+        </HomeLink>
         <p>Schön, bist du<br />wieder da.</p>
       </section>
 
