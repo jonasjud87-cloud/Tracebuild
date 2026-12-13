@@ -91,7 +91,7 @@ export default function Szenen() {
         </div>
       </section>
 
-      <section id="problem" className={s.problem}>
+      <section id="problem" data-stop="1" className={s.problem}>
         <div className={s.pin}>
           <div className={s.split}>
             <div>

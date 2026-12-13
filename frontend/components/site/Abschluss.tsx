@@ -2,15 +2,15 @@
 import FootLogo from "./FootLogo";
 import styles from "@/components/site/foto.module.css";
 
-const COLUMNS = [
+const columns = (architect: boolean) => [
   { title: "Produkte", links: [["Tracebuild Architect", "/architekt"], ["Anleitung", "/anleitung"]] },
-  { title: "Zugang", links: [["Login", "/login"], ["Firmenportal", "/portal/login"]] },
+  { title: "Zugang", links: [architect ? ["Software-Login", "/login"] : ["Unternehmens-Login", "/portal/login"]] },
   { title: "Kontakt", links: [["livio.thoma@tracebuild.ch", "mailto:livio.thoma@tracebuild.ch"], ["jonas.jud@tracebuild.ch", "mailto:jonas.jud@tracebuild.ch"]] },
   { title: "Rechtliches", links: [["Impressum", "/impressum"], ["Datenschutz", "/datenschutz"]] },
 ];
 
 /* Fussbereich: das animierte Partikellogo, darunter Links und das Licht von unten. */
-export default function Abschluss() {
+export default function Abschluss({ architect = false }: { architect?: boolean }) {
   return (
     <footer className={styles.footer}>
       <div className={styles.light} aria-hidden="true" />
@@ -21,7 +21,7 @@ export default function Abschluss() {
         </div>
       </div>
       <div className={styles.columns}>
-        {COLUMNS.map((c) => (
+        {columns(architect).map((c) => (
           <div key={c.title}>
             <h3>{c.title}</h3>
             {c.links.map(([label, href]) => (

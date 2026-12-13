@@ -29,13 +29,13 @@ export default function ArchitectPage() {
   return (
     <main className={`${base.page} ${jakarta.className}`}>
       <AuthHashRedirect />
-      <Navbar />
+      <Navbar architect />
       <Zeiger />
       <div className={blatt.sheet}>
         <Szenen />
         <Kontakt />
       </div>
-      <Aufgang><Abschluss /></Aufgang>
+      <Aufgang><Abschluss architect /></Aufgang>
     </main>
   );
 }

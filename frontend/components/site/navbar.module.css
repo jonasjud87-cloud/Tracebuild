@@ -1,5 +1,8 @@
 .bar { position: fixed; z-index: 60; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 4vw, 56px); pointer-events: none; }
 .bar > * { pointer-events: auto; }
+.brand { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; }
+.brand span { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.4); font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+.menu a.brand { font-size: inherit; }
 .logo { display: block; width: clamp(120px, 11vw, 160px); height: auto; }
 .toggle { position: relative; width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
 .toggle span { position: absolute; left: 6px; width: 28px; height: 2px; background: #fff; transition: transform .3s ease, top .3s ease; }
