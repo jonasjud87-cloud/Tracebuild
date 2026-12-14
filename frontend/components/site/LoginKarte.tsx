@@ -36,7 +36,7 @@ export default function LoginKarte({ redirectTo, homeHref, software = false }: P
         return;
       }
     } catch {
-      setError("Anmeldung nicht möglich. Die Verbindung zur Datenbank fehlt.");
+      setError("Anmeldung gerade nicht möglich. Bitte versuche es später erneut.");
       setLoading(false);
       return;
     }
