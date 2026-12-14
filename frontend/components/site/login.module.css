@@ -11,8 +11,11 @@
 .form input { width: 100%; box-sizing: border-box; margin-bottom: 18px; padding: 14px 16px; border: 1px solid #3a3a35; border-radius: 14px; background: #141414; color: inherit; font: inherit; }
 .form input:focus { outline: none; border-color: #ccc3b3; }
 .pw { position: relative; }
-.pw input { padding-right: 100px; }
-.pw button { position: absolute; top: 0; right: 6px; height: 50px; padding: 0 10px; border: 0; background: none; color: #ccc3b3; font: inherit; font-size: 13px; }
+.pw input { padding-right: 56px; }
+/* eingebautes Auge von Edge ausblenden, sonst doppelt und kaum sichtbar */
+.pw input::-ms-reveal { display: none; }
+.pw button { position: absolute; top: 0; right: 6px; display: grid; place-items: center; width: 44px; height: 50px; padding: 0; border: 0; background: none; color: #ccc3b3; }
+.pw button:hover { color: #f4efe6; }
 .forgot { align-self: flex-end; margin-top: -6px; color: #ccc3b3; font-size: 14px; text-underline-offset: 3px; }
 .error { min-height: 22px; margin: 14px 0; font-size: 14px; color: #f0a48c; }
 .submit { padding: 15px; border: 0; border-radius: 999px; background: #f4efe6; color: #141414; font: inherit; font-weight: 600; }

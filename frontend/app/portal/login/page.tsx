@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function PortalLoginPage() {
-  return <LoginKarte redirectTo="/portal" title="Unternehmens-Login" homeHref="/" />;
+  return <LoginKarte redirectTo="/portal" homeHref="/" />;
 }
