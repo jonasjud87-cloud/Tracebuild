@@ -8,8 +8,8 @@ const PRODUCTS = [
   {
     name: "Architect",
     tag: "Tracebuild",
-    text: "Baupläne gegen Normen und Vorgaben prüfen. Die Fachperson entscheidet.",
-    chips: ["Plan als PDF hochladen", "Hinweise mit Normbezug", "Selbst beurteilen"],
+    text: "Normen und Vorgaben zum Projekt, an einem Ort.",
+    chips: ["Informieren", "Prüfen", "Entscheiden"],
     href: "/architekt",
     visual: <Dashboard />,
   },
@@ -32,6 +32,7 @@ export default function Produkte() {
     const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
     let frame = 0;
     const draw = () => {
+      if (!scenes.current || !row.current) return; // Seite schon verlassen
       const vh = window.innerHeight;
       scenes.current!.querySelectorAll<HTMLElement>("section").forEach((el) => {
         const box = el.getBoundingClientRect();
@@ -71,7 +72,7 @@ export default function Produkte() {
       <div ref={row} className={styles.row}>
         <article className={`${styles.card} ${styles.sand}`}>
           <h3 className={styles.name}>Du entscheidest.</h3>
-          <p className={styles.text}>Tracebuild gibt Hinweise. Am Plan wird nichts geändert, das bleibt bei dir.</p>
+          <p className={styles.text}>Tracebuild Architect zeigt auf, du wägst ab.</p>
           <div className={styles.review} aria-hidden="true">
             {HINTS.map(([title, detail], i) => (
               <div key={title} className={styles.hint}>
@@ -88,7 +89,7 @@ export default function Produkte() {
           <div className={styles.bottom}>
             <h3 className={styles.name}>Was als<br />Nächstes?</h3>
             <p className={styles.text}>Wir entwickeln weitere Lösungen. Erzählt uns, wo es bei euch klemmt.</p>
-            <a href="mailto:livio.thoma@tracebuild.ch" className={styles.button}>Kontakt →</a>
+            <a href="mailto:info@tracebuild.ch" className={styles.button}>Kontakt →</a>
           </div>
         </article>
       </div>

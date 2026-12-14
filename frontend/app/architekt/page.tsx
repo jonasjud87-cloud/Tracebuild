@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Intro from "@/components/site/Intro";
 import Navbar from "@/components/site/Navbar";
 import Zeiger from "@/components/site/Zeiger";
 import Kontakt from "@/components/site/Kontakt";
@@ -29,6 +30,7 @@ export default function ArchitectPage() {
   return (
     <main className={`${base.page} ${jakarta.className}`}>
       <AuthHashRedirect />
+      <Intro />
       <Navbar architect />
       <Zeiger />
       <div className={blatt.sheet}>

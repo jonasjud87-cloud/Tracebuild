@@ -18,6 +18,7 @@ const ARCHITECT_LINKS = [
   { href: "#problem", label: "Problem" },
   { href: "#ansatz", label: "Ansatz" },
   { href: "#produkt", label: "Produkt" },
+  { href: "#funktionen", label: "Funktionen" },
   { href: "#qualitaet", label: "Qualität" },
   { href: "#kontakt", label: "Kontakt" },
   { href: "/login", label: "Login" },
@@ -48,7 +49,7 @@ export default function Navbar({ architect = false }: { architect?: boolean }) {
     const section = document.querySelector(href)?.closest("section");
     if (!section) return window.location.assign(`${origin}/${href}`);
     // Haltepunkt im Hero aufheben und dorthin springen, wo der Text ganz sichtbar ist
-    document.querySelector<HTMLElement>("[data-hero]")!.dataset.formed = "1";
+    document.querySelector<HTMLElement>("[data-hero]")?.setAttribute("data-formed", "1");
     document.documentElement.style.overflow = "";
     const top = section.getBoundingClientRect().top + window.scrollY;
     // statische Abschnitte an den Anfang, Scroll-Abschnitte fast ans Ende

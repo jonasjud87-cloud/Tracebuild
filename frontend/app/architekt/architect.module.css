@@ -1,13 +1,14 @@
 .pin { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100svh; overflow: hidden; padding: 80px 24px 32px; box-sizing: border-box; color: #f4efe6; text-align: center; }
-.pin h2 { max-width: 20ch; margin: 0 0 20px; font-size: clamp(32px, 4.4vw, 62px); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; }
+.pin h2 { max-width: 20ch; margin: 0 0 20px; font-size: clamp(32px, 4.4vw, 62px); font-weight: 700; letter-spacing: -.015em; word-spacing: .06em; line-height: 1.2; }
 .label { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #ccc3b3; }
 
 /* Hero bleibt stehen, das Problem schiebt sich als Blatt darueber */
 .hero { height: 200svh; }
 .hero .pin { justify-content: flex-end; align-items: flex-start; text-align: left; padding: 24px clamp(24px, 6vw, 96px) 10svh; }
-.photo { position: absolute; inset: 0; background: linear-gradient(to top, #141414, rgba(20,20,20,.15) 65%), url(/landing/hero.png) center / cover; filter: sepia(.25); transform: scale(calc(1 + var(--p, 0) * .18)); }
+.photo { position: absolute; inset: 0; background: linear-gradient(to top, #141414, rgba(20,20,20,.68) 45%, rgba(20,20,20,.1) 78%), url(/landing/hero.png) center / cover; filter: sepia(.25); transform: scale(calc(1 + var(--p, 0) * .18)); }
 .heroText { position: relative; transform: translateY(calc(var(--p, 0) * -120px)); opacity: calc(1 - var(--p, 0) * 1.2); }
-.heroText h1 { margin: 0 0 16px; font-size: clamp(44px, 8vw, 112px); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.heroText .label { color: #fff; text-shadow: 0 1px 14px rgba(20,20,20,.75); }
+.heroText h1 { margin: 0 0 16px; font-size: clamp(44px, 8vw, 112px); font-weight: 700; letter-spacing: -.04em; line-height: 1.2; }
 .heroText p:not(.label) { max-width: 52ch; margin: 0 0 28px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.55; }
 .button { display: inline-block; padding: 13px 28px; border-radius: 99px; background: #f4efe6; color: #171815; font-weight: 600; text-decoration: none; }
 .back { display: inline-block; margin-left: 12px; padding: 12px 24px; border: 1px solid rgba(244,239,230,.45); border-radius: 99px; color: #f4efe6; font-weight: 600; text-decoration: none; }
@@ -56,7 +57,8 @@
 .note { margin: 20px 0 0; font-size: 13px; opacity: .55; }
 
 /* Karten faechern sich auf */
-.quality { height: 240svh; }
+.quality { height: 240svh; background: #e9e3d8; }
+.quality .pin { border-radius: 48px 48px 0 0; background: #141414; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: min(100%, 1100px); margin-top: 24px; }
 .cards article { display: flex; flex-direction: column; overflow: hidden; padding: 0 0 28px; border-radius: 28px; background: #1c1d1a; text-align: left;
   --o: clamp(0, calc(var(--p, 1) * 2.4), 1); transform: translateX(calc((1 - var(--o)) * (1 - var(--i)) * 100%)) translateY(calc((1 - clamp(0, var(--in, 1), 1)) * 120px)) rotate(calc((1 - var(--o)) * (var(--i) - 1) * 9deg)); }
@@ -75,6 +77,8 @@
   .deck { gap: 12px; }
   .deck article { grid-area: auto; transform: none; }
   .plan { --z: 0; clip-path: none; }
+  .plan img { transform: scale(1.5); }
+  .screen { --p: 1; }
   .scan { display: none; }
   .tag { opacity: 1; }
   .deck article { --d: 1; grid-template-columns: 1fr; }
