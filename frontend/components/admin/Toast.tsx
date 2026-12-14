@@ -9,10 +9,10 @@ interface Props {
 }
 
 const toastConfig = {
-  success: { bg: "shadow-[inset_5px_0_0_#3f9a6d,0_10px_30px_rgba(21,20,20,.18)]", icon: "text-[#136a40]", text: "text-[#151414]" },
-  error: { bg: "shadow-[inset_5px_0_0_#b42318,0_10px_30px_rgba(21,20,20,.18)]", icon: "text-[#a3201a]", text: "text-[#151414]" },
-  warning: { bg: "shadow-[inset_5px_0_0_#d6a45f,0_10px_30px_rgba(21,20,20,.18)]", icon: "text-[#7a4f00]", text: "text-[#151414]" },
-  info: { bg: "shadow-[inset_5px_0_0_#9c8f7b,0_10px_30px_rgba(21,20,20,.18)]", icon: "text-[#6b6153]", text: "text-[#151414]" },
+  success: { bg: "shadow-[inset_5px_0_0_#007a3d,0_10px_30px_rgba(21,20,20,.18)]", icon: "text-[#007a3d]", text: "text-[#151414]" },
+  error: { bg: "shadow-[inset_5px_0_0_#d90000,0_10px_30px_rgba(21,20,20,.18)]", icon: "text-[#d90000]", text: "text-[#151414]" },
+  warning: { bg: "shadow-[inset_5px_0_0_#ff9500,0_10px_30px_rgba(21,20,20,.18)]", icon: "text-[#b34700]", text: "text-[#151414]" },
+  info: { bg: "shadow-[inset_5px_0_0_#cbbfae,0_10px_30px_rgba(21,20,20,.18)]", icon: "text-[#5f5f64]", text: "text-[#151414]" },
 } as const;
 
 function ToastIcon({ type }: { type: ToastMessage["type"] }) {

@@ -83,7 +83,7 @@ function Initials({ name, size = "sm" }: { name: string; size?: "sm" | "md" }) {
   const init = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
   const cls = size === "md" ? "w-9 h-9 text-sm" : "w-7 h-7 text-[13px]";
   return (
-    <div className={`${cls} rounded-lg bg-[#cbbfae]/30 flex items-center justify-center flex-shrink-0 font-bold text-[#6b6153]`}>
+    <div className={`${cls} rounded-lg bg-[#cbbfae]/30 flex items-center justify-center flex-shrink-0 font-bold text-[#5f5f64]`}>
       {init}
     </div>
   );
@@ -93,14 +93,14 @@ const planLabel: Record<PlanTier, string> = { starter: "Starter", business: "Bus
 const planCls: Record<PlanTier, string> = {
   starter:    "bg-[rgba(21,20,20,0.08)] text-[#46464a]",
   business:   "bg-[#cbbfae]/30 text-[#46464a]",
-  enterprise: "bg-[#cbbfae]/30 text-[#6b6153]",
+  enterprise: "bg-[#cbbfae]/30 text-[#5f5f64]",
 };
 type StatusMeta = { dot: string; text: string; label: string };
 const statusMeta: Record<OrgStatus, StatusMeta> = {
-  active:   { dot: "bg-[#65A88A]", text: "text-[#136a40]", label: "Aktiv"       },
-  paused:   { dot: "bg-[#D6A45F]",   text: "text-[#7a4f00]",   label: "Pausiert"    },
-  closed:   { dot: "bg-[#8a8a8a]",   text: "text-[#46464a]",   label: "Geschlossen" },
-  archived: { dot: "bg-[#5f5e5e]",   text: "text-[#5f5f64]",   label: "Archiviert"  },
+  active:   { dot: "bg-[#00a651]", text: "text-[#007a3d]", label: "Aktiv"       },
+  paused:   { dot: "bg-[#ff9500]",   text: "text-[#b34700]",   label: "Pausiert"    },
+  closed:   { dot: "bg-[#8c8b8e]",   text: "text-[#46464a]",   label: "Geschlossen" },
+  archived: { dot: "bg-[#5f5f64]",   text: "text-[#5f5f64]",   label: "Archiviert"  },
 };
 
 function chf(n: number): string { return `CHF ${n.toFixed(2)}`; }
@@ -128,7 +128,7 @@ function UebersichtTab({ org, costs }: { org: Organization; costs: OrgCost[] }) 
           {planLabel[org.planTier]}
         </span>
         {org.isDefault && (
-          <span className="text-[13px] font-bold text-[#6b6153] bg-[#cbbfae]/30 px-1.5 py-0.5 rounded uppercase tracking-wider">
+          <span className="text-[13px] font-bold text-[#5f5f64] bg-[#cbbfae]/30 px-1.5 py-0.5 rounded uppercase tracking-wider">
             Default
           </span>
         )}
@@ -197,13 +197,13 @@ function ConfirmModal({
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 border border-[rgba(21,20,20,0.08)] rounded-xl py-2.5 text-sm font-medium text-[#46464a] hover:bg-[#f6f3ee] transition-colors"
+            className="flex-1 border border-[rgba(21,20,20,0.08)] rounded-xl py-2.5 text-sm font-medium text-[#46464a] hover:bg-[#f4efe6] transition-colors"
           >
             Abbrechen
           </button>
           <button
             onClick={onConfirm}
-            className="flex-1 rounded-xl py-2.5 text-sm font-semibold bg-[#b42318] text-white hover:bg-[#8f1c12] active:scale-[0.97] transition-all"
+            className="flex-1 rounded-xl py-2.5 text-sm font-semibold bg-[#d90000] text-white hover:bg-[#d90000] active:scale-[0.97] transition-all"
           >
             {confirmLabel}
           </button>
@@ -317,7 +317,7 @@ function MitgliederTab({
   const iCls = [
     "rounded-xl px-3 py-2 text-sm text-[#151414]",
     "bg-white border border-[#8c8b8e]",
-    "placeholder:text-[#6e6e73] focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414]",
+    "placeholder:text-[#5f5f64] focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414]",
     "transition-colors",
   ].join(" ");
 
@@ -373,7 +373,7 @@ function MitgliederTab({
                   disabled={savingRoleId === m.id}
                   className={`text-[13px] font-semibold pl-2 pr-1 py-0.5 rounded-full border-0 focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 transition-colors disabled:opacity-50 ${
                     m.role === "org_admin" || m.role === "super_admin"
-                      ? "bg-[#cbbfae]/30 text-[#6b6153]"
+                      ? "bg-[#cbbfae]/30 text-[#5f5f64]"
                       : "bg-[rgba(21,20,20,0.08)] text-[#46464a]"
                   }`}
                 >
@@ -384,7 +384,7 @@ function MitgliederTab({
                 <button
                   onClick={() => setConfirmRemove(m)}
                   disabled={removingId === m.id}
-                  className="w-6 h-6 flex items-center justify-center text-[#5f5f64] hover:text-[#a3201a] hover:bg-[#fde7e5] rounded-lg transition-colors disabled:opacity-40"
+                  className="w-6 h-6 flex items-center justify-center text-[#5f5f64] hover:text-[#d90000] hover:bg-[#ffdcd9] rounded-lg transition-colors disabled:opacity-40"
                   title="Entfernen"
                 >
                   <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
@@ -532,14 +532,14 @@ function AuditLogTab({ org }: { org: Organization }) {
       {loading ? (
         <div className="py-8 text-center text-[#5f5f64] text-sm">Lade Einträge…</div>
       ) : loadError ? (
-        <div className="py-8 text-center text-sm text-[#a3201a]">{loadError}</div>
+        <div className="py-8 text-center text-sm text-[#d90000]">{loadError}</div>
       ) : entries.length === 0 ? (
         <div className="py-8 text-center text-[#5f5f64] text-sm">Noch keine Einträge.</div>
       ) : (
         <div className="overflow-x-auto scrollbar-light">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="bg-[#f6f3ee] border-b border-[rgba(21,20,20,0.08)]">
+              <tr className="bg-[#f4efe6] border-b border-[rgba(21,20,20,0.08)]">
                 <th className={thCls} onClick={() => toggleSort("created_at")}>
                   Zeitpunkt<SortIndicator active={sort.key === "created_at"} dir={sort.dir} />
                 </th>
@@ -580,14 +580,14 @@ function ProjekteTab({ org }: { org: Organization }) {
       <p className="text-sm text-[#5f5f64] mb-3">{projects.length} Projekte</p>
       {projects.map(p => (
         <div key={p.name} className="flex items-start gap-3 py-2.5 border-b border-[rgba(21,20,20,0.08)] last:border-0">
-          <div className={`mt-0.5 w-2 h-2 rounded-full flex-shrink-0 ${p.status === "active" ? "bg-[#65A88A]" : "bg-[rgba(21,20,20,0.08)]"}`} />
+          <div className={`mt-0.5 w-2 h-2 rounded-full flex-shrink-0 ${p.status === "active" ? "bg-[#00a651]" : "bg-[rgba(21,20,20,0.08)]"}`} />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-[#151414] truncate">{p.name}</p>
             <p className="text-sm text-[#5f5f64]">Erstellt: {new Date(p.created).toLocaleDateString("de-CH")}</p>
           </div>
           <div className="text-right flex-shrink-0">
             <p className="text-sm font-medium text-[#46464a]">{p.analyses} Analysen</p>
-            <p className={`text-[13px] ${p.status === "active" ? "text-[#136a40]" : "text-[#5f5f64]"}`}>
+            <p className={`text-[13px] ${p.status === "active" ? "text-[#007a3d]" : "text-[#5f5f64]"}`}>
               {p.status === "active" ? "Aktiv" : "Archiviert"}
             </p>
           </div>
@@ -655,7 +655,7 @@ function NutzungTab({ org, costs }: { org: Organization; costs: OrgCost[] }) {
             <div className="h-3 bg-[#cbbfae]/30 rounded-full overflow-hidden">
               <div
                 className="h-full rounded-full transition-all"
-                style={{ width: `${storagePct}%`, backgroundColor: storagePct >= 85 ? "#D87979" : "#151414" }}
+                style={{ width: `${storagePct}%`, backgroundColor: storagePct >= 85 ? "#d90000" : "#151414" }}
               />
             </div>
             <p className="text-[13px] text-[#5f5f64] mt-1">{storagePct.toFixed(0)} % genutzt</p>
@@ -681,7 +681,7 @@ function KostenTab({ org, costs }: { org: Organization; costs: OrgCost[] }) {
             <span className="text-sm font-semibold text-[#5f5f64] uppercase tracking-widest">
               Budget {fmtMonth(latestCost.month)}
             </span>
-            <span className={`text-sm font-semibold ${budgetPct >= 90 ? "text-[#a3201a]" : budgetPct >= 70 ? "text-[#7a4f00]" : "text-[#6b6153]"}`}>
+            <span className={`text-sm font-semibold ${budgetPct >= 90 ? "text-[#d90000]" : budgetPct >= 70 ? "text-[#b34700]" : "text-[#5f5f64]"}`}>
               {chf(latestCost.totalCost)} / {chf(org.monthlyBudget)}
             </span>
           </div>
@@ -690,7 +690,7 @@ function KostenTab({ org, costs }: { org: Organization; costs: OrgCost[] }) {
               className="h-full rounded-full"
               style={{
                 width: `${budgetPct}%`,
-                backgroundColor: budgetPct >= 90 ? "#D87979" : budgetPct >= 70 ? "#D6A45F" : "#151414",
+                backgroundColor: budgetPct >= 90 ? "#d90000" : budgetPct >= 70 ? "#ff9500" : "#151414",
               }}
             />
           </div>
@@ -710,7 +710,7 @@ function KostenTab({ org, costs }: { org: Organization; costs: OrgCost[] }) {
                   <span className="text-sm font-medium text-[#151414]">{fmtMonth(c.month)}</span>
                   <div className="flex items-center gap-2">
                     <span className={`text-[13px] font-semibold px-1.5 py-0.5 rounded ${
-                      c.status === "laufend" ? "bg-[#fff1d6] text-[#7a4f00]" : "bg-[#e4f3ea] text-[#136a40]"
+                      c.status === "laufend" ? "bg-[#ff9500] text-[#151414]" : "bg-[#00a651] text-[#151414]"
                     }`}>
                       {c.status === "laufend" ? "Laufend" : "Final"}
                     </span>
@@ -759,7 +759,7 @@ function EinstellungenTab({
   const iCls = [
     "w-full rounded-xl px-3.5 py-2.5 text-sm text-[#151414]",
     "bg-white border border-[#8c8b8e]",
-    "placeholder:text-[#6e6e73]",
+    "placeholder:text-[#5f5f64]",
     "focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414]",
     "transition-colors",
   ].join(" ");
@@ -808,7 +808,7 @@ function EinstellungenTab({
           <p className="text-[13px] font-semibold text-[#5f5f64] uppercase tracking-widest mb-2">Gefahrenzone</p>
           <button
             onClick={() => onToast("Bitte nutze die Aktionsmenü-Optionen zum Löschen.", "warning")}
-            className="w-full border border-[#D87979]/30 text-[#a3201a] rounded-xl py-2 text-sm font-medium hover:bg-[#fde7e5] transition-colors"
+            className="w-full border border-[#d90000]/30 text-[#d90000] rounded-xl py-2 text-sm font-medium hover:bg-[#ffdcd9] transition-colors"
           >
             Organisation löschen
           </button>
@@ -909,7 +909,7 @@ export default function OrgDetailPanel({ org, costs, onClose, onEdit, onToast, i
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-[#cbbfae]/30 flex items-center justify-center flex-shrink-0">
-                    <span className="text-sm font-bold text-[#6b6153]">
+                    <span className="text-sm font-bold text-[#5f5f64]">
                       {org.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase()}
                     </span>
                   </div>
@@ -921,13 +921,13 @@ export default function OrgDetailPanel({ org, costs, onClose, onEdit, onToast, i
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <button
                     onClick={onEdit}
-                    className="text-sm font-semibold text-[#6b6153] bg-[#cbbfae]/30 hover:bg-[#cbbfae] hover:text-[#151414] px-3 py-1.5 rounded-lg transition-all"
+                    className="text-sm font-semibold text-[#5f5f64] bg-[#cbbfae]/30 hover:bg-[#cbbfae] hover:text-[#151414] px-3 py-1.5 rounded-lg transition-all"
                   >
                     Bearbeiten
                   </button>
                   <button
                     onClick={onClose}
-                    className="w-7 h-7 flex items-center justify-center text-[#5f5f64] hover:text-[#151414] hover:bg-[#f6f3ee] rounded-lg transition-colors"
+                    className="w-7 h-7 flex items-center justify-center text-[#5f5f64] hover:text-[#151414] hover:bg-[#f4efe6] rounded-lg transition-colors"
                   >
                     <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
                       <path d="M1.5 1.5L9.5 9.5M9.5 1.5L1.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -943,8 +943,8 @@ export default function OrgDetailPanel({ org, costs, onClose, onEdit, onToast, i
                     onClick={() => setActiveTab(t.id)}
                     className={`flex-shrink-0 px-3 py-1.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
                       activeTab === t.id
-                        ? "bg-[linear-gradient(135deg,#cbbfae,#b5a893)] text-[#151414]"
-                        : "text-[#5f5f64] hover:text-[#151414] hover:bg-[#f6f3ee]"
+                        ? "bg-[linear-gradient(135deg,#cbbfae,#cbbfae)] text-[#151414]"
+                        : "text-[#5f5f64] hover:text-[#151414] hover:bg-[#f4efe6]"
                     }`}
                   >
                     {t.label}

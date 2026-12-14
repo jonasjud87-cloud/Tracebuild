@@ -31,7 +31,7 @@ interface Props {
   onClose: () => void;
 }
 
-const FIELD = "w-full rounded-xl border border-[#8c8b8e] bg-white px-3 py-2.5 text-sm text-[#151414] placeholder:text-[#6e6e73] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414] disabled:opacity-60";
+const FIELD = "w-full rounded-xl border border-[#8c8b8e] bg-white px-3 py-2.5 text-sm text-[#151414] placeholder:text-[#5f5f64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414] disabled:opacity-60";
 const LABEL = "mb-1.5 block text-[13px] font-semibold uppercase tracking-wider text-[#5f5f64]";
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -162,8 +162,8 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
               className={FIELD}
             />
             <div id="ann-title-help" className="mt-1 flex justify-between text-[13px]">
-              <span className="text-[#a3201a]">{showErr("title")}</span>
-              <span className={title.length > TITLE_MAX ? "text-[#a3201a]" : "text-[#5f5f64]"}>{title.length}/{TITLE_MAX}</span>
+              <span className="text-[#d90000]">{showErr("title")}</span>
+              <span className={title.length > TITLE_MAX ? "text-[#d90000]" : "text-[#5f5f64]"}>{title.length}/{TITLE_MAX}</span>
             </div>
           </div>
 
@@ -180,8 +180,8 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
               className={`${FIELD} resize-y`}
             />
             <div id="ann-message-help" className="mt-1 flex justify-between text-[13px]">
-              <span className="text-[#a3201a]">{showErr("message")}</span>
-              <span className={message.length > MESSAGE_MAX ? "text-[#a3201a]" : "text-[#5f5f64]"}>{message.length}/{MESSAGE_MAX}</span>
+              <span className="text-[#d90000]">{showErr("message")}</span>
+              <span className={message.length > MESSAGE_MAX ? "text-[#d90000]" : "text-[#5f5f64]"}>{message.length}/{MESSAGE_MAX}</span>
             </div>
           </div>
 
@@ -232,7 +232,7 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
                   Sofort
                 </label>
               )}
-              {showErr("startsAt") && <p className="mt-1 text-[13px] text-[#a3201a]">{showErr("startsAt")}</p>}
+              {showErr("startsAt") && <p className="mt-1 text-[13px] text-[#d90000]">{showErr("startsAt")}</p>}
             </div>
             <div>
               <label htmlFor="ann-end" className={LABEL}>Ende (optional, Zürich)</label>
@@ -245,7 +245,7 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
                 aria-invalid={!!showErr("endsAt")}
                 className={FIELD}
               />
-              {showErr("endsAt") && <p className="mt-1 text-[13px] text-[#a3201a]">{showErr("endsAt")}</p>}
+              {showErr("endsAt") && <p className="mt-1 text-[13px] text-[#d90000]">{showErr("endsAt")}</p>}
             </div>
           </div>
 
@@ -268,7 +268,7 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
           </div>
 
           {serverError && (
-            <p role="alert" className="rounded-xl border border-[#D87979]/30 bg-[#D87979]/10 px-3 py-2.5 text-sm text-[#a3201a]">{serverError}</p>
+            <p role="alert" className="rounded-xl border border-[#d90000]/30 bg-[#d90000]/10 px-3 py-2.5 text-sm text-[#d90000]">{serverError}</p>
           )}
 
           <div className="flex gap-3 pt-1">

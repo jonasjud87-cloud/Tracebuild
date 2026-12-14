@@ -125,8 +125,7 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
           aria-label="Zum Admin-Dashboard"
           className="flex min-w-0 items-center gap-2.5 rounded-lg px-1 lg:ml-1"
         >
-          <LogoMark className="h-8 w-[21px] flex-shrink-0" />
-          <span className="tba-brand truncate">TRACEBUILD</span>
+          <img src="/landing/site/logo-white.png" alt="Tracebuild" className="tba-wordmark flex-shrink-0" />
           <span className="tba-admin-pill hidden items-center rounded-full px-2.5 py-0.5 text-[13px] font-bold uppercase tracking-wider sm:inline-flex">
             Admin
           </span>
@@ -218,7 +217,7 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
           tabIndex={-1}
           className="tba-panel min-h-[calc(100vh-3.5rem)] px-[clamp(16px,3vw,40px)] py-6 focus:outline-none lg:py-6"
         >
-          <div className="mx-auto w-full max-w-[1680px]">{children}</div>
+          <div className="tba-enter mx-auto w-full max-w-[1680px]">{children}</div>
         </main>
       </div>
     </div>

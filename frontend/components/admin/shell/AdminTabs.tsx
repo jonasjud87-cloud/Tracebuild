@@ -65,7 +65,7 @@ export default function AdminTabs<T extends string>({ tabs, active, onChange, pr
             {badge > 0 && (
               <span
                 className={`min-w-[20px] rounded-full px-1.5 text-center text-[13px] font-bold leading-5 ${
-                  selected ? "bg-[#D6A45F] text-[#151414]" : "bg-[#D6A45F]/30 text-[#7a4f00]"
+                  selected ? "bg-[#ff9500] text-[#151414]" : "bg-[#ff9500] text-[#151414]"
                 }`}
               >
                 {badge}

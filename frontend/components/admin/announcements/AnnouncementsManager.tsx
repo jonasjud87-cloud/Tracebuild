@@ -14,23 +14,24 @@ import { EMPTY_FILTER, audienceOptions, filterAnnouncements, isFiltered, type An
 const API = "/api/v1/admin/announcements";
 
 const TYPE_BADGE: Record<AnnouncementType, string> = {
-  info: "border-[#CBBFAE]/30 bg-[#CBBFAE]/10 text-[#6b6153]",
-  warning: "border-[#D6A45F]/30 bg-[#D6A45F]/10 text-[#7a4f00]",
-  maintenance: "border-[#D6A45F]/35 bg-[#D6A45F]/10 text-[#7a4f00]",
-  critical: "border-[#D87979]/40 bg-[#D87979]/10 text-[#a3201a]",
+  info: "border-[#CBBFAE]/30 bg-[#CBBFAE]/10 text-[#5f5f64]",
+  warning: "border-transparent bg-[#ff9500] text-[#151414]",
+  maintenance: "border-transparent bg-[#ff9500] text-[#151414]",
+  critical: "border-transparent bg-[#d90000] text-[#ffffff]",
 };
 
 const STATE_BADGE: Record<AnnouncementState, { label: string; cls: string }> = {
-  scheduled: { label: "Geplant", cls: "border-[#CBBFAE]/30 bg-[#CBBFAE]/10 text-[#6b6153]" },
-  live: { label: "Live", cls: "border-[#65A88A]/30 bg-[#65A88A]/10 text-[#136a40]" },
+  scheduled: { label: "Geplant", cls: "border-[#CBBFAE]/30 bg-[#CBBFAE]/10 text-[#5f5f64]" },
+  live: { label: "Live", cls: "border-transparent bg-[#00a651] text-[#151414]" },
   expired: { label: "Abgelaufen", cls: "border-[#8c8b8e] bg-[rgba(21,20,20,.05)] text-[#5f5f64]" },
   disabled: { label: "Deaktiviert", cls: "border-[#8c8b8e] bg-[rgba(21,20,20,.05)] text-[#5f5f64]" },
 };
 
 const FIELD = "rounded-xl border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#151414] focus:outline-none focus:ring-2 focus:ring-[rgba(203,191,174,.55)] focus:border-[#151414]";
-const LABEL = "mb-1.5 block text-[13px] font-semibold uppercase tracking-widest text-[#46464a]";
+const LABEL = "mb-1 block text-sm text-[#5f5f64]";
 
-const ACTION_BTN = "rounded-lg border border-[#151414] px-3 py-1.5 text-[13px] font-medium text-[#151414] transition-colors hover:bg-[#151414] hover:text-white disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]";
+const ACTION_BTN = "rounded-lg border border-[rgba(21,20,20,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#151414] transition-colors hover:border-[#151414] hover:bg-[#151414] hover:text-white disabled:pointer-events-none disabled:opacity-35";
+const PANEL = "rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white";
 
 function typeLabel(t: AnnouncementType) {
   return TYPE_OPTIONS.find(o => o.value === t)?.label ?? t;
@@ -197,6 +198,7 @@ export default function AnnouncementsManager() {
         variant="hero"
         photo="haus3"
         overlap={false}
+        eyebrow="Kommunikation"
         title="Ankündigungen"
         subtitle="Wartungs- und Hinweisbanner für alle Nutzer oder eine einzelne Organisation."
         actions={
@@ -207,27 +209,24 @@ export default function AnnouncementsManager() {
       />
 
       {items.length > 0 && (
-        <div className="tba-glass tba-glass--dark tba-card tba-card--static grid grid-cols-3 gap-4 rounded-[var(--radius)] p-5">
-          <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider text-white/70">Gesamt</p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-white">{items.length}</p>
-          </div>
-          <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider text-white/70">Live</p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-white">{items.filter(a => a.state === "live").length}</p>
-          </div>
-          <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider text-white/70">Geplant</p>
-            <p className="mt-1 text-2xl font-bold tabular-nums text-white">{items.filter(a => a.state === "scheduled").length}</p>
-          </div>
+        <div role="group" aria-label="Nach Status filtern" className={`${PANEL} grid grid-cols-2 gap-px overflow-hidden bg-[rgba(21,20,20,.09)] min-[900px]:grid-cols-5`}>
+          {([["all", "Gesamt"], ["live", "Live"], ["scheduled", "Geplant"], ["expired", "Abgelaufen"], ["disabled", "Deaktiviert"]] as const).map(([key, label]) => {
+            const active = filter.state === key;
+            return (
+              <button key={key} type="button" aria-pressed={active} onClick={() => setFilter(f => ({ ...f, state: key }))} className={`px-5 py-4 text-left transition-colors max-[899px]:first:col-span-2 ${active ? "bg-[#151414] text-white" : "bg-white text-[#151414] hover:bg-[#faf7f1]"}`}>
+                <span className="block text-[28px] font-extrabold leading-none tabular-nums">{key === "all" ? items.length : items.filter(a => a.state === key).length}</span>
+                <span className={`mt-1.5 block text-sm ${active ? "text-white/75" : "text-[#46464a]"}`}>{label}</span>
+              </button>
+            );
+          })}
         </div>
       )}
 
       {loading && items.length === 0 ? (
         <Skeleton />
       ) : loadError ? (
-        <div role="alert" className="rounded-2xl border border-[#D87979]/30 bg-[#D87979]/10 p-6 text-center">
-          <p className="mb-4 text-sm text-[#a3201a]">{loadError}</p>
+        <div role="alert" className="rounded-2xl border border-[#d90000]/30 bg-[#d90000]/10 p-6 text-center">
+          <p className="mb-4 text-sm text-[#d90000]">{loadError}</p>
           <button type="button" onClick={load} className={ACTION_BTN}>Erneut versuchen</button>
         </div>
       ) : items.length === 0 ? (
@@ -244,82 +243,72 @@ export default function AnnouncementsManager() {
         </div>
       ) : (
         <>
-        <div className="tba-glass rounded-2xl p-3 sm:p-4">
-          <div className="flex flex-wrap items-end gap-3">
-            <label className="min-w-[200px] flex-1">
+        <div className={`${PANEL} p-4`}>
+          <div className="grid gap-3 min-[900px]:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">
+            <label className="min-w-0">
               <span className={LABEL}>Suche</span>
-              <input
-                type="search"
-                value={filter.query}
-                onChange={e => setFilter(f => ({ ...f, query: e.target.value }))}
-                placeholder="Titel, Text, Organisation oder Autor"
-                className={`${FIELD} w-full`}
-              />
+              <input type="search" value={filter.query} onChange={e => setFilter(f => ({ ...f, query: e.target.value }))} placeholder="Titel, Text, Organisation oder Autor" className={`${FIELD} h-[42px] w-full`} />
             </label>
-            <label>
-              <span className={LABEL}>Status</span>
-              <select value={filter.state} onChange={e => setFilter(f => ({ ...f, state: e.target.value as AnnouncementFilter["state"] }))} className={FIELD}>
-                <option value="all">Alle</option>
-                {(Object.keys(STATE_BADGE) as AnnouncementState[]).map(k => <option key={k} value={k}>{STATE_BADGE[k].label}</option>)}
-              </select>
-            </label>
-            <label>
+            <label className="min-w-0">
               <span className={LABEL}>Art</span>
-              <select value={filter.type} onChange={e => setFilter(f => ({ ...f, type: e.target.value as AnnouncementFilter["type"] }))} className={FIELD}>
-                <option value="all">Alle</option>
+              <select value={filter.type} onChange={e => setFilter(f => ({ ...f, type: e.target.value as AnnouncementFilter["type"] }))} className={`${FIELD} h-[42px] w-full`}>
+                <option value="all">Alle Arten</option>
                 {TYPE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </label>
-            <label>
+            <label className="min-w-0">
               <span className={LABEL}>Zielgruppe</span>
-              <select value={filter.audience} onChange={e => setFilter(f => ({ ...f, audience: e.target.value }))} className={FIELD}>
-                <option value="all">Alle</option>
+              <select value={filter.audience} onChange={e => setFilter(f => ({ ...f, audience: e.target.value }))} className={`${FIELD} h-[42px] w-full`}>
+                <option value="all">Alle Zielgruppen</option>
                 {audiences.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </label>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px]">
+            <p className="text-[#5f5f64]" aria-live="polite">{visible.length} von {items.length} Ankündigungen</p>
             {isFiltered(filter) && (
-              <button type="button" onClick={() => setFilter(EMPTY_FILTER)} className="px-2 py-2 text-sm font-medium text-[#46464a] hover:text-[#151414]">
-                Zurücksetzen
-              </button>
+              <button type="button" onClick={() => setFilter(EMPTY_FILTER)} className="font-semibold text-[#151414] underline underline-offset-4">Filter zurücksetzen</button>
             )}
           </div>
-          <p className="mt-2 text-[13px] text-[#5f5f64]" aria-live="polite">{visible.length} von {items.length} Ankündigungen</p>
         </div>
         {visible.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-[#8c8b8e] bg-[rgba(21,20,20,.05)] p-8 text-center text-sm text-[#46464a]">
             Keine Ankündigung passt zu diesen Filtern.
           </div>
         ) : (
-        <ul className="tba-stagger space-y-3" aria-busy={loading}>
+        <ul className={`${PANEL} divide-y divide-[rgba(21,20,20,.09)] overflow-hidden`} aria-busy={loading}>
           {visible.map(a => {
             const st = STATE_BADGE[a.state];
             const busy = busyId === a.id;
             return (
-              <li key={a.id} className="tba-card tba-card--static rounded-2xl border border-[rgba(21,20,20,.08)] bg-white p-4 sm:p-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={`rounded-md border px-2 py-0.5 text-[13px] font-bold uppercase tracking-wider ${TYPE_BADGE[a.type]}`}>{typeLabel(a.type)}</span>
-                  <span className={`rounded-md border px-2 py-0.5 text-[13px] font-bold uppercase tracking-wider ${st.cls}`}>{st.label}</span>
-                  <span className="text-[13px] text-[#5f5f64]">{a.orgId ? (a.orgName ?? "Organisation") : "Alle Nutzer"}</span>
+              <li key={a.id} className="grid gap-x-6 gap-y-3 px-5 py-4 min-[1100px]:grid-cols-[minmax(0,1fr)_auto] min-[1100px]:items-center">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="mr-1 text-[15px] font-bold text-[#151414]" style={{ overflowWrap: "anywhere" }}>{a.title}</h2>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${st.cls}`}>{st.label}</span>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${TYPE_BADGE[a.type]}`}>{typeLabel(a.type)}</span>
+                  </div>
+                  <p className="mt-1 text-sm text-[#46464a]" style={{ overflowWrap: "anywhere" }}>{excerpt(a.message)}</p>
+                  <dl className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
+                    {[
+                      ["Für", a.orgId ? (a.orgName ?? "Organisation") : "Alle Nutzer"],
+                      ["Von", formatDateTime(a.startsAt)],
+                      ["Bis", a.endsAt ? formatDateTime(a.endsAt) : "ohne Ende"],
+                      ...(a.createdByEmail ? [["Erstellt von", a.createdByEmail]] : []),
+                    ].map(([label, value]) => (
+                      <div key={label} className="flex gap-1.5">
+                        <dt className="text-[#5f5f64]">{label}</dt>
+                        <dd className="font-medium text-[#151414]" style={{ overflowWrap: "anywhere" }}>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
-                <h2 className="mt-2 text-base font-semibold text-[#151414]" style={{ overflowWrap: "anywhere" }}>{a.title}</h2>
-                <p className="mt-1 text-sm text-[#46464a]" style={{ overflowWrap: "anywhere" }}>{excerpt(a.message)}</p>
-                <p className="mt-2 text-[13px] text-[#5f5f64]">
-                  {formatDateTime(a.startsAt)} {a.endsAt ? `bis ${formatDateTime(a.endsAt)}` : "· ohne Ende"}
-                  {a.createdByEmail ? ` · von ${a.createdByEmail}` : ""}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   <button type="button" onClick={() => openEdit(a)} disabled={busy} className={ACTION_BTN}>Bearbeiten</button>
                   <button type="button" onClick={() => toggleActive(a)} disabled={busy} className={ACTION_BTN}>
                     {busy ? "Bitte warten …" : a.active ? "Deaktivieren" : "Aktivieren"}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setDeleting(a)}
-                    disabled={busy}
-                    className="rounded-lg border border-[#a3201a] px-3 py-1.5 text-[13px] font-medium text-[#a3201a] transition-colors hover:bg-[#D87979]/15 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D87979]"
-                  >
-                    Löschen
-                  </button>
+                  <button type="button" onClick={() => setDeleting(a)} disabled={busy} className="rounded-lg border border-[rgba(163,32,26,.35)] px-3 py-1.5 text-[13px] font-semibold text-[#d90000] transition-colors hover:bg-[#ffdcd9] disabled:pointer-events-none disabled:opacity-35">Löschen</button>
                 </div>
               </li>
             );

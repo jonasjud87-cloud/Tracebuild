@@ -89,7 +89,7 @@ export default function AnalysesChart({ series }: { series: OverviewSeriesPoint[
                     >
                       <div
                         className={`w-full rounded-t-[4px] motion-safe:transition-[height,background-color] motion-safe:duration-300 ${
-                          active === i ? "bg-[#b5a893]" : "bg-[#151414]"
+                          active === i ? "bg-[#cbbfae]" : "bg-[#151414]"
                         } ${p.count === 0 ? "opacity-20" : ""}`}
                         style={{ height: p.count === 0 ? 2 : `${(p.count / scale.top) * 100}%` }}
                       />

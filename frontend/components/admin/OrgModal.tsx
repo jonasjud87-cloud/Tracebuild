@@ -25,7 +25,7 @@ interface Props {
 const inputCls = [
   "w-full rounded-xl px-3.5 py-2.5 text-sm text-[#151414]",
   "bg-white border border-[#8c8b8e]",
-  "placeholder:text-[#6e6e73]",
+  "placeholder:text-[#5f5f64]",
   "focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414]",
   "transition-colors",
 ].join(" ");
@@ -103,10 +103,10 @@ export default function OrgModal({ org, onSave, onClose }: Props) {
   }
 
   const statusOptions: { value: OrgStatus; label: string; dot: string; active: string }[] = [
-    { value: "active",   label: "Aktiv",       dot: "bg-[#65A88A]", active: "bg-[#e4f3ea] border-[#65A88A]/40 text-[#136a40]" },
-    { value: "paused",   label: "Pausiert",    dot: "bg-[#D6A45F]",   active: "bg-[#fff1d6] border-[#D6A45F]/40 text-[#7a4f00]"       },
-    { value: "closed",   label: "Geschlossen", dot: "bg-[#8a8a8a]",   active: "bg-[rgba(21,20,20,0.08)] border-[rgba(21,20,20,0.15)] text-[#46464a]" },
-    { value: "archived", label: "Archiviert",  dot: "bg-[#5f5e5e]",   active: "bg-[rgba(21,20,20,0.08)] border-[rgba(21,20,20,0.08)] text-[#5f5f64]"   },
+    { value: "active",   label: "Aktiv",       dot: "bg-[#00a651]", active: "bg-[#00a651] border-transparent text-[#151414]" },
+    { value: "paused",   label: "Pausiert",    dot: "bg-[#ff9500]",   active: "bg-[#ff9500] border-transparent text-[#151414]"       },
+    { value: "closed",   label: "Geschlossen", dot: "bg-[#8c8b8e]",   active: "bg-[rgba(21,20,20,0.08)] border-[rgba(21,20,20,0.15)] text-[#46464a]" },
+    { value: "archived", label: "Archiviert",  dot: "bg-[#5f5f64]",   active: "bg-[rgba(21,20,20,0.08)] border-[rgba(21,20,20,0.08)] text-[#5f5f64]"   },
   ];
 
   return (
@@ -127,7 +127,7 @@ export default function OrgModal({ org, onSave, onClose }: Props) {
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 flex items-center justify-center text-[#5f5f64] hover:text-[#151414] hover:bg-[#f6f3ee] rounded-lg transition-colors ml-4 flex-shrink-0"
+            className="w-7 h-7 flex items-center justify-center text-[#5f5f64] hover:text-[#151414] hover:bg-[#f4efe6] rounded-lg transition-colors ml-4 flex-shrink-0"
           >
             <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
               <path d="M1.5 1.5L9.5 9.5M9.5 1.5L1.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -139,7 +139,7 @@ export default function OrgModal({ org, onSave, onClose }: Props) {
 
           <div>
             <label className="block text-sm font-medium text-[#46464a] mb-1.5">
-              Organisationsname <span className="text-[#a3201a]">*</span>
+              Organisationsname <span className="text-[#d90000]">*</span>
             </label>
             <input
               value={name}
@@ -186,7 +186,7 @@ export default function OrgModal({ org, onSave, onClose }: Props) {
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-sm font-medium text-[#46464a]">Tarif</label>
-              <span className="text-[13px] font-semibold text-[#6b6153] bg-[#cbbfae]/30 px-2 py-0.5 rounded uppercase tracking-wider">
+              <span className="text-[13px] font-semibold text-[#5f5f64] bg-[#cbbfae]/30 px-2 py-0.5 rounded uppercase tracking-wider">
                 Nur Tracebuild-Intern
               </span>
             </div>
@@ -216,7 +216,7 @@ export default function OrgModal({ org, onSave, onClose }: Props) {
                     className={`flex items-center gap-2 py-2 px-3 rounded-xl border text-sm font-medium transition-all ${
                       status === opt.value
                         ? opt.active
-                        : "border-[rgba(21,20,20,0.08)] text-[#5f5f64] hover:border-[rgba(21,20,20,0.15)] hover:bg-[#f6f3ee]"
+                        : "border-[rgba(21,20,20,0.08)] text-[#5f5f64] hover:border-[rgba(21,20,20,0.15)] hover:bg-[#f4efe6]"
                     }`}
                   >
                     <span className={`w-2 h-2 rounded-full flex-shrink-0 ${status === opt.value ? opt.dot : "bg-[rgba(21,20,20,0.08)]"}`} />
@@ -241,7 +241,7 @@ export default function OrgModal({ org, onSave, onClose }: Props) {
         <div className="px-7 py-5 border-t border-[rgba(21,20,20,0.08)] flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 border border-[rgba(21,20,20,0.08)] rounded-xl py-2.5 text-sm font-medium text-[#46464a] hover:bg-[#f6f3ee] transition-colors"
+            className="flex-1 border border-[rgba(21,20,20,0.08)] rounded-xl py-2.5 text-sm font-medium text-[#46464a] hover:bg-[#f4efe6] transition-colors"
           >
             Abbrechen
           </button>

@@ -11,7 +11,7 @@ type Format = "csv" | "pdf";
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const CARD = "tba-glass rounded-2xl";
 const FOCUS = "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]";
-const SMALL_BTN = `text-sm font-semibold text-[#6b6153] bg-[#cbbfae]/30 hover:bg-[#cbbfae] hover:text-[#151414] px-2.5 py-1 rounded-lg transition-colors disabled:opacity-40 disabled:pointer-events-none ${FOCUS}`;
+const SMALL_BTN = `text-sm font-semibold text-[#5f5f64] bg-[#cbbfae]/30 hover:bg-[#cbbfae] hover:text-[#151414] px-2.5 py-1 rounded-lg transition-colors disabled:opacity-40 disabled:pointer-events-none ${FOCUS}`;
 
 function chf(n: number): string {
   return `CHF ${n.toLocaleString("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -48,8 +48,8 @@ function fileNameFrom(res: Response, fallback: string): string {
 
 function StatusBadge({ status }: { status: Invoice["status"] }) {
   const cls = status === "final"
-    ? "bg-[#e4f3ea] text-[#136a40] border-[#65A88A]/30"
-    : "bg-[#fff1d6] text-[#7a4f00] border-[#D6A45F]/30";
+    ? "bg-[#00a651] text-[#151414] border-transparent"
+    : "bg-[#ff9500] text-[#151414] border-transparent";
   return (
     <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[13px] font-semibold ${cls}`}>
       {status === "final" ? "Final" : "Laufend"}
@@ -165,7 +165,7 @@ export default function InvoicesSection({ onToast }: Props) {
               type="button"
               onClick={() => void download("csv", year)}
               disabled={busy !== null || loading || invoices.length === 0}
-              className={`text-sm font-semibold text-[#6b6153] bg-[#cbbfae]/30 hover:bg-[#cbbfae] hover:text-[#151414] px-3 py-1.5 rounded-lg transition-colors disabled:opacity-40 disabled:pointer-events-none ${FOCUS}`}
+              className={`text-sm font-semibold text-[#5f5f64] bg-[#cbbfae]/30 hover:bg-[#cbbfae] hover:text-[#151414] px-3 py-1.5 rounded-lg transition-colors disabled:opacity-40 disabled:pointer-events-none ${FOCUS}`}
             >
               {isBusy("csv", year) ? "Wird exportiert …" : "Alle exportieren"}
             </button>
@@ -197,7 +197,7 @@ export default function InvoicesSection({ onToast }: Props) {
         ) : groups.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
             <div className="w-10 h-10 rounded-xl bg-[#cbbfae]/30 flex items-center justify-center mb-3">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" className="text-[#6b6153]" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" className="text-[#5f5f64]" aria-hidden="true">
                 <path d="M4 14V4a1 1 0 011-1h6l3 3v8a1 1 0 01-1 1H5a1 1 0 01-1-1Z" stroke="currentColor" strokeWidth="1.3" />
                 <path d="M11 3v3h3M7 9h4M7 12h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
               </svg>
@@ -221,7 +221,7 @@ export default function InvoicesSection({ onToast }: Props) {
               <tbody>
                 {groups.map(g => (
                   <Fragment key={g.month}>
-                    <tr className="bg-[#f6f3ee] border-y border-[rgba(21,20,20,0.08)]">
+                    <tr className="bg-[#f4efe6] border-y border-[rgba(21,20,20,0.08)]">
                       <th scope="colgroup" colSpan={3} className="px-4 py-2.5 text-left text-sm font-semibold text-[#151414]">
                         {monthLabel(g.month)}
                         <span className="ml-3 font-normal text-[#5f5f64] tabular-nums">{chf(g.total)}</span>
@@ -263,7 +263,7 @@ export default function InvoicesSection({ onToast }: Props) {
                             <td className="px-4 py-3 text-[#46464a] whitespace-nowrap tabular-nums">{formatDate(inv.issuedAt)}</td>
                           </tr>
                           {expanded && (
-                            <tr id={`inv-lines-${inv.id}`} className="border-b border-[rgba(21,20,20,0.08)] bg-[#f6f3ee]">
+                            <tr id={`inv-lines-${inv.id}`} className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
                               <td colSpan={6} className="px-4 py-3">
                                 <table className="w-full text-sm">
                                   <thead>
@@ -313,7 +313,7 @@ export default function InvoicesSection({ onToast }: Props) {
                 type="button"
                 onClick={() => void download(format, period)}
                 disabled={busy !== null}
-                className={`w-full text-left text-sm font-medium text-[#46464a] hover:text-[#151414] hover:bg-[#f6f3ee] py-2.5 px-3.5 rounded-xl border border-[rgba(21,20,20,0.08)] transition-colors disabled:opacity-50 disabled:pointer-events-none ${FOCUS}`}
+                className={`w-full text-left text-sm font-medium text-[#46464a] hover:text-[#151414] hover:bg-[#f4efe6] py-2.5 px-3.5 rounded-xl border border-[rgba(21,20,20,0.08)] transition-colors disabled:opacity-50 disabled:pointer-events-none ${FOCUS}`}
               >
                 {isBusy(format, period) ? "Wird exportiert …" : label}
               </button>

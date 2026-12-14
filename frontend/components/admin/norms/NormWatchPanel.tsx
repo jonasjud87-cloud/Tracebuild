@@ -61,7 +61,7 @@ function DraftBox({
   onReject: () => void;
 }) {
   if (state.status === "loading") return <CardSkeleton rows={2} />;
-  if (state.status === "error") return <p role="alert" className="text-sm text-[#a3201a]">{state.message}</p>;
+  if (state.status === "error") return <p role="alert" className="text-sm text-[#d90000]">{state.message}</p>;
   const d = state.detail;
   const similarity = d.similarity === null ? null : Math.round(d.similarity * 1000) / 10;
   const warning = draftWarning(d);
@@ -69,11 +69,11 @@ function DraftBox({
   return (
     <div className="space-y-3 rounded-xl border border-[rgba(21,20,20,.12)] bg-white/70 p-4">
       {warning && (
-        <p role="alert" className="rounded-lg bg-[#fff1d6] px-3 py-2 text-sm font-semibold text-[#7a4f00]">
+        <p role="alert" className="rounded-lg bg-[#ff9500] px-3 py-2 text-sm font-semibold text-[#151414]">
           {warning} Bitte vor der Freigabe prüfen.
         </p>
       )}
-      {!open && <p className="text-sm font-semibold text-[#a3201a]">Dieser Entwurf ist bereits entschieden.</p>}
+      {!open && <p className="text-sm font-semibold text-[#d90000]">Dieser Entwurf ist bereits entschieden.</p>}
       {d.diff.note && <p className="text-[13px] text-[var(--tba-text-2,#46464a)]">{d.diff.note}</p>}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-sm font-semibold text-[#151414]">
@@ -90,20 +90,20 @@ function DraftBox({
       </p>
       {d.diff.samplesAdded.length > 0 && (
         <div>
-          <p className="mb-1 text-[13px] font-semibold text-[#136a40]">Neu in der Fassung</p>
+          <p className="mb-1 text-[13px] font-semibold text-[#007a3d]">Neu in der Fassung</p>
           <ul className="space-y-1 text-[13px] text-[#151414]">
             {d.diff.samplesAdded.map((s, i) => (
-              <li key={i} className="rounded-md bg-[#65A88A]/10 px-2 py-1">{s}</li>
+              <li key={i} className="rounded-md bg-[#007a3d]/10 px-2 py-1">{s}</li>
             ))}
           </ul>
         </div>
       )}
       {d.diff.samplesRemoved.length > 0 && (
         <div>
-          <p className="mb-1 text-[13px] font-semibold text-[#a3201a]">Nur im bisherigen Text</p>
+          <p className="mb-1 text-[13px] font-semibold text-[#d90000]">Nur im bisherigen Text</p>
           <ul className="space-y-1 text-[13px] text-[#151414]">
             {d.diff.samplesRemoved.map((s, i) => (
-              <li key={i} className="rounded-md bg-[#D87979]/10 px-2 py-1">{s}</li>
+              <li key={i} className="rounded-md bg-[#d90000]/10 px-2 py-1">{s}</li>
             ))}
           </ul>
         </div>
@@ -159,7 +159,7 @@ function SourceRow({
             {source.normTitle ? ` · ${source.normTitle}` : ""}
           </p>
           {source.status === "error" && source.lastError && (
-            <p className="mt-0.5 text-[13px] text-[#a3201a]">{source.lastError}</p>
+            <p className="mt-0.5 text-[13px] text-[#d90000]">{source.lastError}</p>
           )}
         </div>
         <div className="text-[13px] text-[var(--tba-text-2,#46464a)]">
@@ -347,7 +347,7 @@ export default function NormWatchPanel() {
         {banner && (
           <p
             role={banner.tone === "error" ? "alert" : "status"}
-            className={`mb-3 rounded-lg px-3 py-2 text-sm ${banner.tone === "error" ? "bg-[#fde7e5] text-[#a3201a]" : "bg-[#65A88A]/15 text-[#136a40]"}`}
+            className={`mb-3 rounded-lg px-3 py-2 text-sm ${banner.tone === "error" ? "bg-[#d90000] text-[#ffffff]" : "bg-[#00a651] text-[#151414]"}`}
           >
             {banner.text}
           </p>

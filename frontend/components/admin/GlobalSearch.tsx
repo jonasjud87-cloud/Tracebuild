@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
+import { ALL_PAGES } from "./shell/nav";
 
 interface OrgHit { id: string; name: string; subtitle: string; href: string }
 interface UserHit { id: string; name: string; email: string; role: string; orgId: string; orgName: string; href: string }
 interface ProjectHit { id: string; name: string; orgId: string; orgName: string; href: string }
 interface SearchResult { orgs: OrgHit[]; users: UserHit[]; projects: ProjectHit[] }
 
-type ItemKind = "org" | "user" | "project";
+type ItemKind = "page" | "org" | "user" | "project";
 interface Item { key: string; kind: ItemKind; title: string; sub: string; href: string }
 
 const ROLE_LABELS: Record<string, string> = {
@@ -20,12 +21,20 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 const GROUPS: { kind: ItemKind; label: string }[] = [
+  { kind: "page", label: "Seiten" },
   { kind: "org", label: "Organisationen" },
   { kind: "user", label: "Nutzer" },
   { kind: "project", label: "Projekte" },
 ];
 
 function KindIcon({ kind }: { kind: ItemKind }) {
+  if (kind === "page") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
   if (kind === "org") {
     return (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -75,19 +84,23 @@ export default function GlobalSearch() {
   const tooShort = trimmed.length < 2;
 
   const items = useMemo<Item[]>(() => {
-    if (!result) return [];
+    const needle = trimmed.toLowerCase();
+    const pages = ALL_PAGES.filter(p => `${p.area} ${p.label}`.toLowerCase().includes(needle))
+      .map<Item>(p => ({ key: `page-${p.href}`, kind: "page", title: p.label, sub: p.area, href: p.href }));
+    if (!result) return pages;
     return [
+      ...pages,
       ...result.orgs.map<Item>(o => ({ key: `org-${o.id}`, kind: "org", title: o.name, sub: o.subtitle, href: o.href })),
       ...result.users.map<Item>(u => ({
         key: `user-${u.id}`,
         kind: "user",
         title: u.name || u.email,
-        sub: [u.name ? u.email : "", ROLE_LABELS[u.role] ?? u.role, u.orgName].filter(Boolean).join(" · "),
+        sub: [u.name ? u.email : "", ROLE_LABELS[u.role] ?? u.role, u.orgName].filter(Boolean).join(", "),
         href: u.href,
       })),
       ...result.projects.map<Item>(p => ({ key: `project-${p.id}`, kind: "project", title: p.name, sub: p.orgName, href: p.href })),
     ];
-  }, [result]);
+  }, [result, trimmed]);
 
   const openPalette = useCallback(() => {
     returnFocusRef.current = (document.activeElement as HTMLElement | null) ?? triggerRef.current;
@@ -109,7 +122,9 @@ export default function GlobalSearch() {
 
   const go = useCallback((href: string) => {
     closePalette();
-    router.push(href);
+    const target = new URL(href, window.location.origin);
+    if (target.hash && target.pathname === window.location.pathname) window.location.hash = target.hash;
+    else router.push(href);
   }, [closePalette, router]);
 
   useEffect(() => {
@@ -239,7 +254,7 @@ export default function GlobalSearch() {
 
   const hasResults = items.length > 0;
   let statusText: string | null = null;
-  if (tooShort) statusText = "Mindestens 2 Zeichen eingeben, um zu suchen.";
+  if (tooShort) statusText = hasResults ? null : "Ab 2 Zeichen werden auch Kunden und Projekte gesucht.";
   else if (failed) statusText = "Die Suche ist gerade nicht verfügbar. Bitte erneut versuchen.";
   else if (loading && !hasResults) statusText = "Suche läuft…";
   else if (!loading && result && !hasResults) statusText = "Keine Treffer";
@@ -279,7 +294,7 @@ export default function GlobalSearch() {
             className="tba-pop tba-glass tba-glass--modal w-full max-w-xl border border-[var(--tba-border,#8c8b8e)] rounded-2xl shadow-2xl overflow-hidden"
           >
             <div className="tba-ring rounded-t-2xl flex items-center gap-3 px-4 border-b border-[var(--tba-line,rgba(21,20,20,.08))]">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-[#6b6153] flex-shrink-0">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-[#5f5f64] flex-shrink-0">
                 <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.3" />
                 <path d="M10.5 10.5 14 14" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
               </svg>
@@ -294,11 +309,11 @@ export default function GlobalSearch() {
                 aria-autocomplete="list"
                 aria-activedescendant={hasResults ? `global-search-opt-${active}` : undefined}
                 aria-label="Organisationen, Nutzer und Projekte durchsuchen"
-                placeholder="Organisationen, Nutzer, Projekte suchen…"
+                placeholder="Seite, Organisation, Nutzer oder Projekt suchen"
                 maxLength={80}
                 autoComplete="off"
                 spellCheck={false}
-                className="tba-bare flex-1 h-14 bg-transparent text-sm text-[var(--tba-text,#151414)] placeholder-[#6e6e73] outline-none"
+                className="tba-bare flex-1 h-14 bg-transparent text-sm text-[var(--tba-text,#151414)] placeholder-[#5f5f64] outline-none"
               />
               <kbd className="text-[13px] font-medium text-[var(--tba-text-2,#46464a)] border border-[var(--tba-border,#8c8b8e)] rounded px-1.5 py-0.5">Esc</kbd>
             </div>
@@ -329,14 +344,14 @@ export default function GlobalSearch() {
                             onClick={() => go(item.href)}
                             className={`mx-2 flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer transition-colors ${selected ? "bg-[rgba(203,191,174,.2)]" : ""}`}
                           >
-                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${selected ? "bg-[var(--tba-bronze,#B5A893)] text-[#151414]" : "bg-[rgba(203,191,174,.1)] text-[#6b6153]"}`}>
+                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${selected ? "bg-[var(--tba-bronze,#cbbfae)] text-[#151414]" : "bg-[rgba(203,191,174,.1)] text-[#5f5f64]"}`}>
                               <KindIcon kind={item.kind} />
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="block text-sm text-[var(--tba-text,#151414)] truncate">{item.title}</span>
                               {item.sub && <span className="block text-[13px] text-[var(--tba-text-2,#46464a)] truncate">{item.sub}</span>}
                             </span>
-                            {selected && <span className="text-[13px] text-[#6b6153] flex-shrink-0">Enter</span>}
+                            {selected && <span className="text-[13px] text-[#5f5f64] flex-shrink-0">Enter</span>}
                           </div>
                         );
                       })}
@@ -360,7 +375,7 @@ export default function GlobalSearch() {
             <div className="hidden sm:flex items-center gap-4 px-4 py-2 border-t border-[var(--tba-line,rgba(21,20,20,.08))] text-[13px] text-[var(--tba-text-2,#46464a)]">
               <span>↑↓ Navigieren</span>
               <span>Enter Öffnen</span>
-              <span>Esc Schließen</span>
+              <span>Esc Schliessen</span>
             </div>
           </div>
         </div>

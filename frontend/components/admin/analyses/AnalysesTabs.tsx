@@ -54,7 +54,7 @@ export default function AnalysesTabs({ view, summary, showCounts, onChange }: Pr
           >
             {VIEW_LABELS[v]}
             {count !== null && (
-              <span className={`rounded-full px-1.5 py-0.5 text-[13px] font-bold tabular-nums ${active ? "bg-[#CBBFAE]/15 text-[#6b6153]" : "bg-[rgba(21,20,20,.07)] text-[#46464a]"}`}>
+              <span className={`rounded-full px-1.5 py-0.5 text-[13px] font-bold tabular-nums ${active ? "bg-[#CBBFAE]/15 text-[#5f5f64]" : "bg-[rgba(21,20,20,.07)] text-[#46464a]"}`}>
                 {count}
               </span>
             )}

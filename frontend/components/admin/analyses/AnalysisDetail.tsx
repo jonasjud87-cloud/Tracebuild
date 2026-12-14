@@ -53,7 +53,7 @@ function IdField({ label, value }: { label: string; value: string | null }) {
         type="button"
         onClick={copy}
         title="In die Zwischenablage kopieren"
-        className="max-w-full break-all rounded text-right font-mono text-[13px] text-[#6b6153] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+        className="max-w-full break-all rounded text-right font-mono text-[13px] text-[#5f5f64] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
       >
         {copied ? "Kopiert" : value}
       </button>
@@ -124,7 +124,7 @@ export default function AnalysisDetail({ row, stale, now, orphanMinutes, busy, e
             type="button"
             onClick={onClose}
             aria-label="Details schliessen"
-            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl text-[#5f5f64] hover:bg-[#f6f3ee] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+            className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl text-[#5f5f64] hover:bg-[#f4efe6] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M2 2 12 12M12 2 2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -134,14 +134,14 @@ export default function AnalysisDetail({ row, stale, now, orphanMinutes, busy, e
 
         <div className="flex-1 space-y-6 overflow-y-auto p-5">
           {stale && (
-            <p className="rounded-xl border border-[#D6A45F]/30 bg-[#D6A45F]/15 px-3 py-2 text-[13px] text-[#7a4f00]">
+            <p className="rounded-xl border border-[#ff9500]/30 bg-[#ff9500]/15 px-3 py-2 text-[13px] text-[#b34700]">
               Dieser Eintrag ist nicht mehr in der aktuellen Liste. Angezeigt wird der letzte bekannte Stand.
             </p>
           )}
 
           <Section title="Fehlertext">
             {row.errorText ? (
-              <p className="whitespace-pre-wrap break-words rounded-xl border border-[#D87979]/20 bg-[#D87979]/15 p-3 text-sm text-[#a3201a]">
+              <p className="whitespace-pre-wrap break-words rounded-xl border border-[#d90000]/20 bg-[#d90000]/15 p-3 text-sm text-[#d90000]">
                 {row.errorText}
               </p>
             ) : (
@@ -178,7 +178,7 @@ export default function AnalysisDetail({ row, stale, now, orphanMinutes, busy, e
 
         <footer className="space-y-3 border-t border-[rgba(21,20,20,.08)] p-5">
           {canRestart(row, now, orphanMinutes) && (
-            <div className="rounded-xl border border-[rgba(21,20,20,.08)] bg-[#f6f3ee] px-3 py-2.5">
+            <div className="rounded-xl border border-[rgba(21,20,20,.08)] bg-[#f4efe6] px-3 py-2.5">
               <p className="text-sm font-semibold text-[#46464a]">{RESTART_UNAVAILABLE_HINT}</p>
               <p className="mt-0.5 text-[13px] text-[#46464a]">
                 Fehlgeschlagene, abgebrochene oder verwaiste Analysen können aus dem Monitor noch nicht erneut gestartet werden.

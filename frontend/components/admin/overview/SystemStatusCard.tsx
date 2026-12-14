@@ -16,9 +16,9 @@ export interface SystemStatusData {
 }
 
 const CFG: Record<Status, { label: string; text: string; pill: string }> = {
-  online: { label: "Online", text: "text-[#136a40]", pill: "bg-[#65A88A]/15 text-[#136a40]" },
-  degraded: { label: "Verlangsamt", text: "text-[#7a4f00]", pill: "bg-[#D6A45F]/15 text-[#7a4f00]" },
-  offline: { label: "Offline", text: "text-[#a3201a]", pill: "bg-[#D87979]/15 text-[#a3201a]" },
+  online: { label: "Online", text: "text-[#007a3d]", pill: "bg-[#00a651] text-[#151414]" },
+  degraded: { label: "Verlangsamt", text: "text-[#b34700]", pill: "bg-[#ff9500] text-[#151414]" },
+  offline: { label: "Offline", text: "text-[#d90000]", pill: "bg-[#d90000] text-[#ffffff]" },
   unknown: { label: "Unbekannt", text: "text-[var(--tba-text-2,#46464a)]", pill: "bg-[rgba(21,20,20,.05)] text-[#46464a]" },
 };
 
@@ -32,9 +32,9 @@ function Icon({ status }: { status: Status }) {
 }
 
 function overall(services: StatusService[]): { label: string; cls: string; status: Status } {
-  if (services.some(s => s.status === "offline")) return { label: "Störung", cls: "bg-[#D87979]/15 text-[#a3201a]", status: "offline" };
-  if (services.some(s => s.status !== "online")) return { label: "Eingeschränkt", cls: "bg-[#D6A45F]/15 text-[#7a4f00]", status: "degraded" };
-  return { label: "Alle Systeme aktiv", cls: "bg-[#65A88A]/15 text-[#136a40]", status: "online" };
+  if (services.some(s => s.status === "offline")) return { label: "Störung", cls: "bg-[#d90000] text-[#ffffff]", status: "offline" };
+  if (services.some(s => s.status !== "online")) return { label: "Eingeschränkt", cls: "bg-[#ff9500] text-[#151414]", status: "degraded" };
+  return { label: "Alle Systeme aktiv", cls: "bg-[#00a651] text-[#151414]", status: "online" };
 }
 
 function formatLatency(ms: number) {

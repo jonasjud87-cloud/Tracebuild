@@ -28,9 +28,9 @@ type Status = "loading" | "ready" | "error" | "hidden";
 const REFRESH_MS = 120_000;
 
 const SEVERITY_META: Record<Severity, { label: string; dot: string; badge: string }> = {
-  critical: { label: "Kritisch", dot: "bg-[#c0463d]", badge: "bg-[#D87979]" },
-  warning: { label: "Warnung", dot: "bg-[#b97a0c]", badge: "bg-[#D6A45F]" },
-  info: { label: "Info", dot: "bg-[#8f836f]", badge: "bg-[#CBBFAE]" },
+  critical: { label: "Kritisch", dot: "bg-[#d90000]", badge: "bg-[#ff5a4f]" },
+  warning: { label: "Warnung", dot: "bg-[#ff9500]", badge: "bg-[#ff9500]" },
+  info: { label: "Info", dot: "bg-[#cbbfae]", badge: "bg-[#CBBFAE]" },
 };
 
 const SEVERITIES: Severity[] = ["critical", "warning", "info"];
@@ -206,7 +206,7 @@ export default function AlertBell() {
                         <Link
                           href={a.href}
                           onClick={() => setOpen(false)}
-                          className="block px-4 py-2.5 hover:bg-[var(--tba-hover,#f6f3ee)] focus:bg-[var(--tba-hover,#f6f3ee)] outline-none transition-colors"
+                          className="block px-4 py-2.5 hover:bg-[var(--tba-hover,#f4efe6)] focus:bg-[var(--tba-hover,#f4efe6)] outline-none transition-colors"
                         >
                           <span className="block text-sm font-medium text-[var(--tba-text,#151414)]">{a.title}</span>
                           <span className="block text-[13px] text-[var(--tba-text-2,#46464a)] mt-0.5">{a.message}</span>

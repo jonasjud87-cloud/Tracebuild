@@ -23,16 +23,16 @@ const planMeta: Record<KnownPlan, { label: string; cls: string }> = {
   free:       { label: "Starter",    cls: "bg-[rgba(21,20,20,0.08)] text-[#46464a]"  },
   business:   { label: "Business",   cls: "bg-[#cbbfae]/30 text-[#46464a]"               },
   pro:        { label: "Business",   cls: "bg-[#cbbfae]/30 text-[#46464a]"               },
-  enterprise: { label: "Enterprise", cls: "bg-[#cbbfae]/30 text-[#6b6153]"          },
+  enterprise: { label: "Enterprise", cls: "bg-[#cbbfae]/30 text-[#5f5f64]"          },
 };
 
 type StatusCfg = { dot: string; label: string; textCls: string };
 const statusMeta: Record<string, StatusCfg> = {
-  active:   { dot: "bg-[#2f8a5b]", label: "Aktiv",       textCls: "text-[#136a40]" },
-  paused:   { dot: "bg-[#b97a0c]",   label: "Pausiert",    textCls: "text-[#7a4f00]"   },
-  closed:   { dot: "bg-[#8a8a8a]",   label: "Geschlossen", textCls: "text-[#46464a]"   },
-  archived: { dot: "bg-[#5f5e5e]",   label: "Archiviert",  textCls: "text-[#5f5f64]"   },
-  inactive: { dot: "bg-[#8a8a8a]",   label: "Inaktiv",     textCls: "text-[#46464a]"   },
+  active:   { dot: "bg-[#00a651]", label: "Aktiv",       textCls: "text-[#007a3d]" },
+  paused:   { dot: "bg-[#ff9500]",   label: "Pausiert",    textCls: "text-[#b34700]"   },
+  closed:   { dot: "bg-[#8c8b8e]",   label: "Geschlossen", textCls: "text-[#46464a]"   },
+  archived: { dot: "bg-[#5f5f64]",   label: "Archiviert",  textCls: "text-[#5f5f64]"   },
+  inactive: { dot: "bg-[#8c8b8e]",   label: "Inaktiv",     textCls: "text-[#46464a]"   },
 };
 
 function getPlanMeta(tier: string): { label: string; cls: string } {
@@ -82,7 +82,7 @@ function OrgMenu({
     >
       <button
         onClick={() => { closeMenu(); onOpen(org); }}
-        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#151414] hover:bg-[#f6f3ee] transition-colors text-left"
+        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#151414] hover:bg-[#f4efe6] transition-colors text-left"
       >
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
           <path d="M2 6.5H11M7.5 3L11 6.5L7.5 10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -94,7 +94,7 @@ function OrgMenu({
 
       <button
         onClick={() => { closeMenu(); onEdit(org); }}
-        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#151414] hover:bg-[#f6f3ee] transition-colors text-left"
+        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#151414] hover:bg-[#f4efe6] transition-colors text-left"
       >
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
           <path d="M9 1.5L11.5 4L4.5 11H2V8.5L9 1.5Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" />
@@ -105,7 +105,7 @@ function OrgMenu({
       {status === "active" && (
         <button
           onClick={() => { closeMenu(); onPause(org); }}
-          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#7a4f00] hover:bg-[#fff1d6] transition-colors text-left"
+          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#b34700] hover:bg-[#ffe7bf] transition-colors text-left"
         >
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
             <rect x="2.5" y="2.5" width="3" height="8" rx="0.5" stroke="currentColor" strokeWidth="1.2" />
@@ -118,7 +118,7 @@ function OrgMenu({
       {status === "paused" && (
         <button
           onClick={() => { closeMenu(); onPause(org); }}
-          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#136a40] hover:bg-[#e4f3ea] transition-colors text-left"
+          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#007a3d] hover:bg-[#d3f5e2] transition-colors text-left"
         >
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
             <path d="M3 2.5L10.5 6.5L3 10.5V2.5Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
@@ -130,7 +130,7 @@ function OrgMenu({
       {status !== "closed" && status !== "archived" && (
         <button
           onClick={() => { closeMenu(); onCloseOrg(org); }}
-          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#7a4f00] hover:bg-[#fff1d6] transition-colors text-left"
+          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#b34700] hover:bg-[#ffe7bf] transition-colors text-left"
         >
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
             <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" strokeWidth="1.2" />
@@ -143,7 +143,7 @@ function OrgMenu({
       {status !== "archived" && (
         <button
           onClick={() => { closeMenu(); onArchive(org); }}
-          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#46464a] hover:bg-[#f6f3ee] transition-colors text-left"
+          className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#46464a] hover:bg-[#f4efe6] transition-colors text-left"
         >
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
             <path d="M2 4.5H11M2 4.5V10.5H11V4.5M2 4.5V3A.5.5 0 0 1 2.5 2.5H10.5A.5.5 0 0 1 11 3V4.5M5.5 7H7.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -157,7 +157,7 @@ function OrgMenu({
           <div className="my-1 h-px bg-[rgba(21,20,20,0.08)]" />
           <button
             onClick={() => { closeMenu(); onDelete(org); }}
-            className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#a3201a] hover:bg-[#fde7e5] transition-colors text-left"
+            className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#d90000] hover:bg-[#ffdcd9] transition-colors text-left"
           >
             <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
               <path d="M2 3.5H11M4.5 3.5V2.5H8.5V3.5M4 3.5L4.5 11H8.5L9 3.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -198,7 +198,7 @@ export default function OrgTable({
       <div className="overflow-x-auto tba-scroll-x">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f6f3ee]">
+            <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
               {headers.map((h, i) => (
                 <th
                   key={i}
@@ -232,15 +232,15 @@ export default function OrgTable({
                       className="flex items-center gap-3 text-left w-full group"
                     >
                       <div className="w-8 h-8 rounded-lg bg-[#cbbfae]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#cbbfae]/45 transition-colors">
-                        <span className="text-sm font-bold text-[#6b6153]">{initials}</span>
+                        <span className="text-sm font-bold text-[#5f5f64]">{initials}</span>
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span title={org.name} className={`truncate font-semibold text-[#151414] group-hover:text-[#6b6153] transition-colors ${isArchived ? "line-through" : ""}`}>
+                          <span title={org.name} className={`truncate font-semibold text-[#151414] group-hover:text-[#5f5f64] transition-colors ${isArchived ? "line-through" : ""}`}>
                             {org.name}
                           </span>
                           {org.isDefault && (
-                            <span className="text-[13px] font-bold text-[#6b6153] bg-[#cbbfae]/30 px-1.5 py-0.5 rounded uppercase tracking-wider flex-shrink-0">
+                            <span className="text-[13px] font-bold text-[#5f5f64] bg-[#cbbfae]/30 px-1.5 py-0.5 rounded uppercase tracking-wider flex-shrink-0">
                               Default
                             </span>
                           )}
@@ -302,7 +302,7 @@ export default function OrgTable({
                         if (openMenuId === org.id) { setOpenMenuId(null); }
                         else { openMenu(org.id, e.currentTarget as HTMLButtonElement); }
                       }}
-                      className="w-7 h-7 flex items-center justify-center rounded-lg text-[#5f5f64] hover:text-[#151414] hover:bg-[#f6f3ee] transition-colors"
+                      className="w-7 h-7 flex items-center justify-center rounded-lg text-[#5f5f64] hover:text-[#151414] hover:bg-[#f4efe6] transition-colors"
                       title="Aktionen"
                     >
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

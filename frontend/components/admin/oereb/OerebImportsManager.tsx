@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import ConfirmDialog from "@/components/admin/analyses/ConfirmDialog";
 import Toast from "@/components/admin/Toast";
-import AdminTabs, { adminPanelId, adminTabId } from "@/components/admin/shell/AdminTabs";
 import PageHeader from "@/components/admin/shell/PageHeader";
 import type { ToastMessage } from "@/components/admin/types";
 import { rejectReasonLabel } from "@/components/geoportal-logic";
@@ -28,17 +27,16 @@ import {
 import type { AdminDocument, DecisionResponse, DocumentDecision, DocumentsResponse, OverviewResponse } from "./types";
 
 const PAGE_SIZE = 100;
-const PREFIX = "oereb";
 
 function CantonPicker({ cantons, value, onChange }: { cantons: { canton: string; total: number }[]; value: string; onChange: (canton: string) => void }) {
   return (
-    <label className="text-sm text-[#5f5f64]">
+    <label className="min-w-0 text-sm text-[#5f5f64]">
       <span className="mb-1 block">Kanton</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className={INPUT}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className={`${INPUT} w-full`}>
         {cantons.map((c) => (
           <option key={c.canton} value={c.canton}>
             {c.canton}
-            {c.total > 0 ? ` (${c.total} Dokumente)` : ""}
+            {c.total > 0 ? ` (${c.total})` : ""}
           </option>
         ))}
       </select>
@@ -201,12 +199,13 @@ export default function OerebImportsManager() {
         variant="hero"
         photo="haus2"
         overlap={false}
-        title="ÖREB-Importe"
-        subtitle="Reglemente aus den ÖREB-Auszügen je Kanton und Gemeinde, die Regeln dazu und die Zuordnung der ÖREB-Themen zu Normen."
+        eyebrow="ÖREB-Importe"
+        title={tab === "uebersicht" ? "Ablauf und Stand" : OEREB_TABS.find((t) => t.id === tab)?.label ?? "ÖREB-Importe"}
+        subtitle={tab === "uebersicht" ? undefined : OEREB_TABS.find((t) => t.id === tab)?.hint}
       />
 
       {overviewError && (
-        <div role="alert" className="rounded-xl border border-[#D87979]/30 bg-[#fde7e5] px-4 py-3 text-sm text-[#a3201a]">
+        <div role="alert" className="rounded-xl border border-[#d90000]/30 bg-[#ffdcd9] px-4 py-3 text-sm text-[#d90000]">
           {overviewError}{" "}
           <button type="button" onClick={() => void loadOverview()} className="underline underline-offset-2 hover:text-[#151414]">Erneut versuchen</button>
         </div>
@@ -215,16 +214,7 @@ export default function OerebImportsManager() {
         <p className={`${PANEL} px-4 py-6 text-center text-sm text-[#46464a]`}>Der automatische Import ist noch nicht aktiv: Die Datenbank-Migration fehlt.</p>
       )}
 
-      <AdminTabs
-        tabs={OEREB_TABS}
-        active={tab}
-        onChange={changeTab}
-        prefix={PREFIX}
-        label="ÖREB-Bereiche"
-        badges={{ dokumente: summary.attention }}
-      />
-
-      <div role="tabpanel" id={adminPanelId(PREFIX, tab)} aria-labelledby={adminTabId(PREFIX, tab)} className="space-y-6">
+      <div className="space-y-6">
         {tab === "uebersicht" && (
           <>
             {!overview && !overviewError && (
@@ -235,21 +225,19 @@ export default function OerebImportsManager() {
                 <OerebFlow summary={summary} mappingCount={mappingCount} onGo={changeTab} />
 
                 {summary.attention > 0 && (
-                  <section aria-label="Braucht deinen Entscheid" className="rounded-2xl border border-[#D6A45F]/40 bg-[#fff1d6] px-4 py-3">
-                    <p className="text-sm font-semibold text-[#7a4f00]">
+                  <section aria-label="Braucht deinen Entscheid" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[20px] border border-[#ff9500]/40 bg-[#ffe7bf] px-5 py-3">
+                    <p className="mr-auto text-[15px] font-semibold text-[#b34700]">
                       {summary.attention} {summary.attention === 1 ? "Dokument braucht" : "Dokumente brauchen"} deinen Entscheid
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {summary.attentionCantons.map((c) => (
-                        <button key={c.canton} type="button" onClick={() => openCanton(c.canton)} className={ACTION_BTN}>
-                          {c.canton}: {c.count}
-                        </button>
-                      ))}
-                    </div>
+                    {summary.attentionCantons.map((c) => (
+                      <button key={c.canton} type="button" onClick={() => openCanton(c.canton)} className="rounded-xl bg-[#151414] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30]">
+                        {c.canton} prüfen ({c.count})
+                      </button>
+                    ))}
                   </section>
                 )}
 
-                {overview.truncated && <p className="text-sm text-[#7a4f00]">Es gibt mehr Dokumente, als gezählt wurden. Die Zahlen sind Untergrenzen.</p>}
+                {overview.truncated && <p className="text-sm text-[#b34700]">Es gibt mehr Dokumente, als gezählt wurden. Die Zahlen sind Untergrenzen.</p>}
                 <div>
                   <h2 className="mb-2 text-base font-bold text-[#151414]">Stand je Kanton</h2>
                   <CantonTable cantons={overview.cantons} selected={canton} onSelect={openCanton} />
@@ -264,53 +252,44 @@ export default function OerebImportsManager() {
 
         {tab === "dokumente" && ready && (
           <>
-            <div className="flex flex-wrap items-end gap-3">
+            <div className="tba-filters rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white p-4">
               <CantonPicker cantons={overview.cantons} value={canton} onChange={selectCanton} />
-              {selected && (
-                <p className="pb-2 text-sm text-[#5f5f64]">
-                  {selected.total} Dokumente, {selected.imported} importiert, {selected.pending} offen
-                  {selected.review + selected.failed > 0 ? `, ${selected.review + selected.failed} zur Prüfung` : ""}
-                </p>
-              )}
+              <label className="min-w-0 text-sm text-[#5f5f64]">
+                <span className="mb-1 block">Gemeinde</span>
+                <select value={bfs} onChange={(e) => setBfs(e.target.value)} className={`${INPUT} w-full`}>
+                  <option value="">Alle Gemeinden</option>
+                  {docs?.municipalities.map((m) => <option key={m.bfs_number} value={m.bfs_number}>{m.municipality} ({m.count})</option>)}
+                </select>
+              </label>
+              <label className="min-w-0 text-sm text-[#5f5f64]">
+                <span className="mb-1 block">Status</span>
+                <select value={status} onChange={(e) => setStatus(e.target.value)} className={`${INPUT} w-full`}>
+                  <option value="">Alle Status</option>
+                  {Object.entries(STATUS).map(([value, s]) => <option key={value} value={value}>{s.label}</option>)}
+                </select>
+              </label>
+              <label className="min-w-0 text-sm text-[#5f5f64]">
+                <span className="mb-1 block">Grund</span>
+                <select value={reason} onChange={(e) => setReason(e.target.value)} className={`${INPUT} w-full`}>
+                  <option value="">Alle Gründe</option>
+                  {docs?.reasons.map((r) => <option key={r.reason} value={r.reason}>{rejectReasonLabel(r.reason)} ({r.count})</option>)}
+                </select>
+              </label>
+              <label className="min-w-0 text-sm text-[#5f5f64]">
+                <span className="mb-1 block">Titel</span>
+                <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="z. B. Baureglement" className={`${INPUT} w-full`} />
+              </label>
             </div>
 
             {selected && !selected.release.released && (
-              <p className="rounded-xl border border-[#D6A45F]/30 bg-[#fff1d6] px-4 py-3 text-sm text-[#7a4f00]">
+              <p className="rounded-xl border border-[#ff9500]/30 bg-[#ffe7bf] px-4 py-3 text-sm text-[#b34700]">
                 Import für {canton} gestoppt: Die Filterregeln lassen keine Dokumentart zu.
               </p>
             )}
 
             {docs?.available && docs.categories.length > 0 && <CategorySummary categories={docs.categories} truncated={docs.truncated} />}
 
-            <div className="flex flex-wrap items-end gap-3">
-              <label className="text-sm text-[#5f5f64]">
-                <span className="mb-1 block">Gemeinde</span>
-                <select value={bfs} onChange={(e) => setBfs(e.target.value)} className={INPUT}>
-                  <option value="">Alle Gemeinden</option>
-                  {docs?.municipalities.map((m) => <option key={m.bfs_number} value={m.bfs_number}>{m.municipality} ({m.count})</option>)}
-                </select>
-              </label>
-              <label className="text-sm text-[#5f5f64]">
-                <span className="mb-1 block">Status</span>
-                <select value={status} onChange={(e) => setStatus(e.target.value)} className={INPUT}>
-                  <option value="">Alle Status</option>
-                  {Object.entries(STATUS).map(([value, s]) => <option key={value} value={value}>{s.label}</option>)}
-                </select>
-              </label>
-              <label className="text-sm text-[#5f5f64]">
-                <span className="mb-1 block">Grund</span>
-                <select value={reason} onChange={(e) => setReason(e.target.value)} className={INPUT}>
-                  <option value="">Alle Gründe</option>
-                  {docs?.reasons.map((r) => <option key={r.reason} value={r.reason}>{rejectReasonLabel(r.reason)} ({r.count})</option>)}
-                </select>
-              </label>
-              <label className="min-w-[200px] flex-1 text-sm text-[#5f5f64]">
-                <span className="mb-1 block">Titel</span>
-                <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="z. B. Baureglement" className={`${INPUT} w-full`} />
-              </label>
-            </div>
-
-            {docsError && <div role="alert" className="rounded-xl border border-[#D87979]/30 bg-[#fde7e5] px-4 py-3 text-sm text-[#a3201a]">{docsError}</div>}
+            {docsError && <div role="alert" className="rounded-xl border border-[#d90000]/30 bg-[#ffdcd9] px-4 py-3 text-sm text-[#d90000]">{docsError}</div>}
 
             <div aria-busy={loading} className={loading ? "opacity-60" : ""}>
               {docs?.available && docs.documents.length === 0 && !loading && (
@@ -357,20 +336,19 @@ export default function OerebImportsManager() {
 
         {tab === "regeln" && ready && (
           <>
-            <div className="flex flex-wrap items-end gap-3">
+            <div className="flex flex-wrap items-end gap-4 rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white p-4">
               <CantonPicker cantons={overview.cantons} value={canton} onChange={selectCanton} />
-              <p className="max-w-2xl pb-2 text-sm text-[#5f5f64]">
-                Diese Regeln entscheiden ohne KI, welche verlinkten Dokumente als Reglement importiert werden. Wirksam sind der Standard im Code, darüber die Zeile
-                «default», darüber die Zeile des Kantons.
+              <p className="min-w-[240px] flex-1 pb-1 text-sm text-[#5f5f64]">
+                Diese Regeln entscheiden ohne KI, was importiert wird. Die Zeile des Kantons geht vor «default», diese vor dem Standard im Code.
               </p>
             </div>
             {selected && !selected.release.released && (
-              <p className="rounded-xl border border-[#D6A45F]/30 bg-[#fff1d6] px-4 py-3 text-sm text-[#7a4f00]">
+              <p className="rounded-xl border border-[#ff9500]/30 bg-[#ffe7bf] px-4 py-3 text-sm text-[#b34700]">
                 Import für {canton} gestoppt: Die Filterregeln lassen keine Dokumentart zu.
               </p>
             )}
             {docs?.available ? (
-              <RulesPanel canton={canton} rules={docs.rules} filters={overview.filters} open />
+              <RulesPanel canton={canton} rules={docs.rules} filters={overview.filters} />
             ) : (
               <p className="text-sm text-[#5f5f64]">Regeln werden geladen…</p>
             )}

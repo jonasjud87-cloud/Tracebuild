@@ -87,7 +87,7 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
             Sichtbar für alle Organisationen. Bundes- und Kantonsnormen besser über «Rechtsquellen» anbinden, damit sie aktuell bleiben.
           </p>
         </div>
-        <button type="button" onClick={onClose} className="text-sm font-semibold text-[#6b6153] hover:text-[#151414]">
+        <button type="button" onClick={onClose} className="text-sm font-semibold text-[#5f5f64] hover:text-[#151414]">
           Schliessen
         </button>
       </div>
@@ -107,7 +107,7 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
         >
           <input ref={fileRef} type="file" accept=".pdf,.txt" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           {file ? (
-            <p className="truncate text-sm font-medium text-[#6b6153]">{file.name}</p>
+            <p className="truncate text-sm font-medium text-[#5f5f64]">{file.name}</p>
           ) : (
             <div>
               <p className="text-sm text-[#46464a]">PDF oder TXT</p>
@@ -162,7 +162,7 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
 
           {jurisdictionType === "municipal" && (
             <label className="text-sm font-medium text-[#5f5f64]">
-              Gemeinde <span className="text-[#a3201a]">*</span>
+              Gemeinde <span className="text-[#d90000]">*</span>
               <input
                 type="text"
                 required
@@ -175,7 +175,7 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
           )}
 
           <label className="text-sm font-medium text-[#5f5f64]">
-            Kategorie <span className="text-[#a3201a]">*</span>
+            Kategorie <span className="text-[#d90000]">*</span>
             <input
               type="text"
               required
@@ -203,12 +203,12 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
           </label>
 
           {error && (
-            <p role="alert" className="rounded-lg border border-[#D87979]/20 bg-[#fde7e5] px-3 py-2 text-sm text-[#a3201a] sm:col-span-2">
+            <p role="alert" className="rounded-lg border border-transparent bg-[#d90000] px-3 py-2 text-sm text-[#ffffff] sm:col-span-2">
               {error}
             </p>
           )}
           {success && (
-            <p role="status" className="rounded-lg border border-[#65A88A]/20 bg-[#e4f3ea] px-3 py-2 text-sm text-[#136a40] sm:col-span-2">
+            <p role="status" className="rounded-lg border border-transparent bg-[#00a651] px-3 py-2 text-sm text-[#151414] sm:col-span-2">
               {success}
             </p>
           )}

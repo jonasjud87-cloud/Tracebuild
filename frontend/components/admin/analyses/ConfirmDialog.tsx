@@ -13,7 +13,7 @@ interface Props {
 }
 
 const TONE_CLS = {
-  danger: "bg-[#b42318] hover:bg-[#8f1c13] focus-visible:ring-[#b42318]",
+  danger: "bg-[#d90000] hover:bg-[#d90000] focus-visible:ring-[#d90000]",
   primary: "tba-btn bg-[#151414] hover:bg-[#2e2e30] !text-white focus-visible:ring-[#151414]",
 };
 

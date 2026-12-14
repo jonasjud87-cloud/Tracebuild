@@ -46,7 +46,7 @@ export default function AnalysesTable(p: Props) {
   if (p.error && p.items.length === 0) {
     return (
       <div role="alert" className={`${SHELL} p-10 text-center`}>
-        <p className="text-sm font-semibold text-[#a3201a]">Analysen konnten nicht geladen werden</p>
+        <p className="text-sm font-semibold text-[#d90000]">Analysen konnten nicht geladen werden</p>
         <p className="mt-1 text-sm text-[#46464a]">{p.error}</p>
         <button
           type="button"
@@ -71,7 +71,7 @@ export default function AnalysesTable(p: Props) {
   return (
     <div className="space-y-3">
       {p.error && (
-        <div role="alert" className="rounded-xl border border-[#D87979]/30 bg-[#D87979]/10 px-4 py-2.5 text-sm text-[#a3201a]">
+        <div role="alert" className="rounded-xl border border-[#d90000]/30 bg-[#d90000]/10 px-4 py-2.5 text-sm text-[#d90000]">
           Aktualisierung fehlgeschlagen: {p.error}. Angezeigt werden die zuletzt geladenen Daten.
         </div>
       )}
@@ -80,7 +80,7 @@ export default function AnalysesTable(p: Props) {
           <table className="w-full text-sm">
             <caption className="sr-only">Analysen organisationsübergreifend</caption>
             <thead>
-              <tr className="border-b border-[rgba(21,20,20,.08)] bg-[#f6f3ee]">
+              <tr className="border-b border-[rgba(21,20,20,.08)] bg-[#f4efe6]">
                 <th scope="col" className={TH}>Status</th>
                 <th scope="col" className={TH}>Organisation / Projekt</th>
                 <th scope="col" className={TH}>Erstellt</th>
@@ -99,7 +99,7 @@ export default function AnalysesTable(p: Props) {
                   <tr
                     key={row.id}
                     onClick={() => p.onSelect(row)}
-                    className={`tba-row cursor-pointer border-b border-[rgba(21,20,20,.08)] transition-colors last:border-0 ${selected ? "tba-row--selected" : p.highlightOrphans && orphaned ? "bg-[#D6A45F]/10 tba-row--orphan" : ""}`}
+                    className={`tba-row cursor-pointer border-b border-[rgba(21,20,20,.08)] transition-colors last:border-0 ${selected ? "tba-row--selected" : p.highlightOrphans && orphaned ? "bg-[#ff9500]/10 tba-row--orphan" : ""}`}
                   >
                     <td className="px-4 py-3 align-top"><StatusBadge status={row.status} orphaned={orphaned} /></td>
                     <td className="max-w-[22rem] px-4 py-3 align-top">
@@ -115,7 +115,7 @@ export default function AnalysesTable(p: Props) {
                         <span className="block truncate text-sm text-[#46464a]">{row.projectName}</span>
                       </button>
                       {row.errorText && (
-                        <p className="mt-1 line-clamp-2 text-sm text-[#a3201a]">{row.errorText}</p>
+                        <p className="mt-1 line-clamp-2 text-sm text-[#d90000]">{row.errorText}</p>
                       )}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 align-top">
@@ -126,7 +126,7 @@ export default function AnalysesTable(p: Props) {
                       {dur.text}
                       {dur.live && <span className="block text-sm text-[#46464a]">seit Start</span>}
                     </td>
-                    <td className={`whitespace-nowrap px-4 py-3 text-right align-top tabular-nums ${expensive ? "font-semibold text-[#7a4f00]" : "text-[#46464a]"}`}>
+                    <td className={`whitespace-nowrap px-4 py-3 text-right align-top tabular-nums ${expensive ? "font-semibold text-[#b34700]" : "text-[#46464a]"}`}>
                       {formatCost(row.costChf)}
                       {expensive && <span className="block text-sm font-medium">teuer</span>}
                     </td>

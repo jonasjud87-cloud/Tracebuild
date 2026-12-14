@@ -57,14 +57,14 @@ export default function AdminNormRow({ norm, watched = false, showOwner = false,
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-[rgba(21,20,20,0.08)] px-2 py-0.5 text-[13px] text-[#46464a]">{norm.category}</span>
             {norm.zone && (
-              <span className="rounded-full bg-[#fff1d6] px-2 py-0.5 text-[13px] font-medium text-[#7a4f00]">Zone {norm.zone}</span>
+              <span className="rounded-full bg-[#ff9500] px-2 py-0.5 text-[13px] font-medium text-[#151414]">Zone {norm.zone}</span>
             )}
             {showOwner && <OwnerBadge norm={norm} />}
             {watched && (
-              <span className="rounded-full bg-[#65A88A]/15 px-2 py-0.5 text-[13px] font-semibold text-[#136a40]">Abgleich aktiv</span>
+              <span className="rounded-full bg-[#00a651] px-2 py-0.5 text-[13px] font-semibold text-[#151414]">Abgleich aktiv</span>
             )}
             {norm.pdf_url && (
-              <span className="rounded-full bg-[#cbbfae]/30 px-2 py-0.5 text-[13px] font-semibold text-[#6b6153]">PDF</span>
+              <span className="rounded-full bg-[#cbbfae]/30 px-2 py-0.5 text-[13px] font-semibold text-[#5f5f64]">PDF</span>
             )}
             {norm.promoted_from_org_id && (
               <span className="text-[13px] italic text-[#46464a]">
@@ -88,7 +88,7 @@ export default function AdminNormRow({ norm, watched = false, showOwner = false,
                     href={norm.pdf_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-2 inline-block text-sm text-[#6b6153] transition-colors hover:text-[#151414]"
+                    className="mt-2 inline-block text-sm text-[#5f5f64] transition-colors hover:text-[#151414]"
                   >
                     Original-PDF öffnen ↗
                   </a>
@@ -100,7 +100,7 @@ export default function AdminNormRow({ norm, watched = false, showOwner = false,
             type="button"
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
-            className="mt-1 text-sm text-[#6b6153] transition-colors hover:text-[#151414]"
+            className="mt-1 text-sm text-[#5f5f64] transition-colors hover:text-[#151414]"
           >
             {expanded ? "Inhalt verbergen ▲" : "Inhalt anzeigen ▼"}
           </button>
@@ -111,7 +111,7 @@ export default function AdminNormRow({ norm, watched = false, showOwner = false,
               type="button"
               onClick={() => onPromote(norm.id)}
               disabled={promoting}
-              className="whitespace-nowrap rounded-lg border border-[#cbbfae]/30 px-3 py-1.5 text-sm font-semibold text-[#6b6153] transition-colors hover:bg-[#cbbfae]/25 disabled:opacity-40"
+              className="whitespace-nowrap rounded-lg border border-[#cbbfae]/30 px-3 py-1.5 text-sm font-semibold text-[#5f5f64] transition-colors hover:bg-[#cbbfae]/25 disabled:opacity-40"
             >
               {promoting ? "…" : "Für alle Organisationen freigeben"}
             </button>
@@ -119,7 +119,7 @@ export default function AdminNormRow({ norm, watched = false, showOwner = false,
           <button
             type="button"
             onClick={() => onDelete(norm.id)}
-            className="px-1 text-lg leading-none text-[#5f5f64] transition-colors hover:text-[#a3201a]"
+            className="px-1 text-lg leading-none text-[#5f5f64] transition-colors hover:text-[#d90000]"
             title="Löschen"
             aria-label={`Löschen: ${norm.title ?? norm.source_url ?? norm.category}`}
           >

@@ -16,9 +16,9 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: str
 
 function headline(data: NormWatchOverview): { label: string; cls: string } {
   const s = data.summary;
-  if (s.updateAvailable > 0) return { label: `${s.updateAvailable} zur Freigabe`, cls: "bg-[#D6A45F]/20 text-[#7a4f00]" };
-  if (s.error > 0 || s.missing > 0 || s.stale) return { label: "Prüfen", cls: "bg-[#D87979]/15 text-[#a3201a]" };
-  return { label: "Alles aktuell", cls: "bg-[#65A88A]/15 text-[#136a40]" };
+  if (s.updateAvailable > 0) return { label: `${s.updateAvailable} zur Freigabe`, cls: "bg-[#ff9500] text-[#151414]" };
+  if (s.error > 0 || s.missing > 0 || s.stale) return { label: "Prüfen", cls: "bg-[#d90000] text-[#ffffff]" };
+  return { label: "Alles aktuell", cls: "bg-[#00a651] text-[#151414]" };
 }
 
 export default function NormWatchCard({ state, retry }: { state: Resource<NormWatchOverview>; retry: () => void }) {
@@ -56,9 +56,9 @@ export default function NormWatchCard({ state, retry }: { state: Resource<NormWa
         <>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <Stat label="Quellen" value={String(s.total)} />
-            <Stat label="Aktuell" value={String(s.current)} tone="text-[#136a40]" />
-            <Stat label="Zur Freigabe" value={String(s.updateAvailable)} tone={s.updateAvailable > 0 ? "text-[#7a4f00]" : undefined} />
-            <Stat label="Fehler oder fehlend" value={String(s.error + s.missing)} tone={s.error + s.missing > 0 ? "text-[#a3201a]" : undefined} />
+            <Stat label="Aktuell" value={String(s.current)} tone="text-[#007a3d]" />
+            <Stat label="Zur Freigabe" value={String(s.updateAvailable)} tone={s.updateAvailable > 0 ? "text-[#b34700]" : undefined} />
+            <Stat label="Fehler oder fehlend" value={String(s.error + s.missing)} tone={s.error + s.missing > 0 ? "text-[#d90000]" : undefined} />
           </div>
 
           {attention.length > 0 && (

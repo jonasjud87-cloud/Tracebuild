@@ -41,7 +41,7 @@ export default function PlatformCostsCard() {
       .catch(() => setFailed(true));
   }, []);
 
-  if (failed) return <p className="text-sm text-[#a3201a]">Plattformkosten konnten nicht geladen werden.</p>;
+  if (failed) return <p className="text-sm text-[#d90000]">Plattformkosten konnten nicht geladen werden.</p>;
   if (!data) return null;
 
   const months = Array.from(new Set(data.rows.map((r) => r.month))).slice(0, 6);
@@ -58,7 +58,7 @@ export default function PlatformCostsCard() {
         </div>
         <p className="text-right text-sm text-[#46464a]">
           Gesamt bisher
-          <span className="block text-xl font-bold tabular-nums text-[#6b6153]">{chf(total, data.usdToChf)}</span>
+          <span className="block text-xl font-bold tabular-nums text-[#5f5f64]">{chf(total, data.usdToChf)}</span>
         </p>
       </div>
       {months.length === 0 ? (

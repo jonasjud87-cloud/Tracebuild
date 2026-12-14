@@ -5,20 +5,20 @@ import type { Activity, ActivityType } from "./types";
 type ActivityCfg = { label: string; dot: string; text: string; bg: string };
 
 const cfg: Record<ActivityType, ActivityCfg> = {
-  org_created:        { label: "Organisation erstellt",  dot: "bg-[#2f8a5b]",  text: "text-[#136a40]",  bg: "bg-[#65A88A]/10"  },
-  org_opened:         { label: "Organisation geöffnet",  dot: "bg-[#8f836f]",   text: "text-[#6b6153]",   bg: "bg-[#CBBFAE]/10"      },
-  org_edited:         { label: "Bearbeitet",             dot: "bg-[#8f836f]",    text: "text-[#6b6153]",    bg: "bg-[#B5A893]/15"    },
-  org_closed:         { label: "Geschlossen",            dot: "bg-[#6B6B6E]",    text: "text-[var(--tba-text-2,#46464a)]",    bg: "bg-[rgba(21,20,20,.06)]" },
-  org_archived:       { label: "Archiviert",             dot: "bg-[#55555A]",    text: "text-[#5f5f64]",    bg: "bg-[rgba(21,20,20,.06)]" },
-  org_paused:         { label: "Pausiert",               dot: "bg-[#b97a0c]",    text: "text-[#7a4f00]",    bg: "bg-[#D6A45F]/10"    },
-  user_invited:       { label: "Benutzer eingeladen",    dot: "bg-[#8f836f]",    text: "text-[#6b6153]",    bg: "bg-[#CBBFAE]/10"   },
-  project_created:    { label: "Projekt erstellt",       dot: "bg-[#8f836f]",    text: "text-[#6b6153]",    bg: "bg-[#CBBFAE]/10"      },
-  plan_uploaded:      { label: "Plan hochgeladen",       dot: "bg-[#8f836f]",    text: "text-[#6b6153]",    bg: "bg-[#B5A893]/10"   },
-  analyse_started:    { label: "Analyse gestartet",      dot: "bg-[#b97a0c]",    text: "text-[#7a4f00]",    bg: "bg-[#D6A45F]/10"   },
-  analyse_completed:  { label: "Analyse abgeschlossen",  dot: "bg-[#2f8a5b]",  text: "text-[#136a40]",  bg: "bg-[#65A88A]/10"  },
-  report_created:     { label: "Bericht erstellt",       dot: "bg-[#2f8a5b]",    text: "text-[#136a40]",    bg: "bg-[#65A88A]/10"     },
-  cost_limit_reached: { label: "Kostenlimit erreicht",   dot: "bg-[#c0463d]",      text: "text-[#a3201a]",      bg: "bg-[#D87979]/10"      },
-  plan_changed:       { label: "Tarif geändert",         dot: "bg-[#b97a0c]",    text: "text-[#7a4f00]",    bg: "bg-[#D6A45F]/10"    },
+  org_created:        { label: "Organisation erstellt",  dot: "bg-[#00a651]",  text: "text-[#007a3d]",  bg: "bg-[#007a3d]/10"  },
+  org_opened:         { label: "Organisation geöffnet",  dot: "bg-[#cbbfae]",   text: "text-[#5f5f64]",   bg: "bg-[#CBBFAE]/10"      },
+  org_edited:         { label: "Bearbeitet",             dot: "bg-[#cbbfae]",    text: "text-[#5f5f64]",    bg: "bg-[#cbbfae]/15"    },
+  org_closed:         { label: "Geschlossen",            dot: "bg-[#5f5f64]",    text: "text-[var(--tba-text-2,#46464a)]",    bg: "bg-[rgba(21,20,20,.06)]" },
+  org_archived:       { label: "Archiviert",             dot: "bg-[#46464a]",    text: "text-[#5f5f64]",    bg: "bg-[rgba(21,20,20,.06)]" },
+  org_paused:         { label: "Pausiert",               dot: "bg-[#ff9500]",    text: "text-[#b34700]",    bg: "bg-[#ff9500]/10"    },
+  user_invited:       { label: "Benutzer eingeladen",    dot: "bg-[#cbbfae]",    text: "text-[#5f5f64]",    bg: "bg-[#CBBFAE]/10"   },
+  project_created:    { label: "Projekt erstellt",       dot: "bg-[#cbbfae]",    text: "text-[#5f5f64]",    bg: "bg-[#CBBFAE]/10"      },
+  plan_uploaded:      { label: "Plan hochgeladen",       dot: "bg-[#cbbfae]",    text: "text-[#5f5f64]",    bg: "bg-[#cbbfae]/10"   },
+  analyse_started:    { label: "Analyse gestartet",      dot: "bg-[#ff9500]",    text: "text-[#b34700]",    bg: "bg-[#ff9500]/10"   },
+  analyse_completed:  { label: "Analyse abgeschlossen",  dot: "bg-[#00a651]",  text: "text-[#007a3d]",  bg: "bg-[#007a3d]/10"  },
+  report_created:     { label: "Bericht erstellt",       dot: "bg-[#00a651]",    text: "text-[#007a3d]",    bg: "bg-[#007a3d]/10"     },
+  cost_limit_reached: { label: "Kostenlimit erreicht",   dot: "bg-[#d90000]",      text: "text-[#d90000]",      bg: "bg-[#d90000]/10"      },
+  plan_changed:       { label: "Tarif geändert",         dot: "bg-[#ff9500]",    text: "text-[#b34700]",    bg: "bg-[#ff9500]/10"    },
 };
 
 function relTime(iso: string): string {
@@ -55,7 +55,7 @@ export default function ActivityFeed({ activities }: Props) {
           {activities.map(a => {
             const c = cfg[a.type];
             return (
-              <div key={a.id} className="flex items-start gap-3 px-5 py-3.5 hover:bg-[#f6f3ee] transition-colors">
+              <div key={a.id} className="flex items-start gap-3 px-5 py-3.5 hover:bg-[#f4efe6] transition-colors">
                 <div className={`mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 ${c.bg}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
                 </div>

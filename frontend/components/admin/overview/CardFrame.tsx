@@ -49,8 +49,8 @@ export function CardSkeleton({ rows = 3, height = "h-9" }: { rows?: number; heig
 
 export function CardError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <div role="alert" className="flex flex-col items-start gap-3 rounded-xl border border-[#b42318]/30 bg-[#fde7e5] p-4">
-      <p className="text-sm text-[#a3201a]">{message}</p>
+    <div role="alert" className="flex flex-col items-start gap-3 rounded-xl border border-[#d90000]/30 bg-[#ffdcd9] p-4">
+      <p className="text-sm text-[#d90000]">{message}</p>
       <button
         type="button"
         onClick={onRetry}

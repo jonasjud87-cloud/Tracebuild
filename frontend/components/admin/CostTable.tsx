@@ -4,8 +4,8 @@ import type { OrgCost } from "./types";
 import { fmtMonth } from "./mockCosts";
 
 const statusCfg = {
-  laufend: { label: "Laufend", dot: "bg-[#b97a0c]",   text: "text-[#7a4f00]"   },
-  final:   { label: "Final",   dot: "bg-[#2f8a5b]", text: "text-[#136a40]" },
+  laufend: { label: "Laufend", dot: "bg-[#ff9500]",   text: "text-[#b34700]"   },
+  final:   { label: "Final",   dot: "bg-[#00a651]", text: "text-[#007a3d]" },
 } as const;
 
 function chf(n: number): string { return `CHF ${n.toFixed(2)}`; }
@@ -34,7 +34,7 @@ export default function CostTable({ costs }: Props) {
       <div className="overflow-x-auto tba-scroll-x">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f6f3ee]">
+            <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
               <th className="px-5 py-3.5 text-left  text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Organisation</th>
               <th className="hidden 2xl:table-cell px-3 py-3.5 text-right text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Analysen</th>
               <th className="px-4 py-3.5 text-right text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Analyse-Kosten</th>
@@ -57,7 +57,7 @@ export default function CostTable({ costs }: Props) {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="w-7 h-7 rounded-lg bg-[#cbbfae]/30 flex items-center justify-center flex-shrink-0">
-                        <span className="text-[13px] font-bold text-[#6b6153]">{initials}</span>
+                        <span className="text-[13px] font-bold text-[#5f5f64]">{initials}</span>
                       </div>
                       <span className="font-medium text-[#151414] truncate max-w-[220px]" title={c.orgName}>{c.orgName}</span>
                     </div>

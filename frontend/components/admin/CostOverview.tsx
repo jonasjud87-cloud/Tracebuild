@@ -48,9 +48,9 @@ export default function CostOverview({
           <p className="text-[13px] font-semibold text-[#46464a] uppercase tracking-widest mb-1">
             Gesamtkosten — {fmtMonth(currentMonth)}
           </p>
-          <p className="text-3xl font-bold text-[#6b6153] tabular-nums">{chf(totalThisMonth)}</p>
+          <p className="text-3xl font-bold text-[#5f5f64] tabular-nums">{chf(totalThisMonth)}</p>
           {change && (
-            <p className={`text-sm font-medium mt-1 ${change.positive ? "text-[#136a40]" : "text-[#a3201a]"}`}>
+            <p className={`text-sm font-medium mt-1 ${change.positive ? "text-[#007a3d]" : "text-[#d90000]"}`}>
               {change.pct} vs. Vormonat
             </p>
           )}
@@ -61,12 +61,12 @@ export default function CostOverview({
 
         <div className="tba-glass rounded-2xl p-5">
           <p className="text-[13px] font-semibold text-[#46464a] uppercase tracking-widest mb-1">Budget verbleibend</p>
-          <p className={`text-2xl font-bold tabular-nums ${budgetRemaining < 0 ? "text-[#a3201a]" : "text-[#151414]"}`}>
+          <p className={`text-2xl font-bold tabular-nums ${budgetRemaining < 0 ? "text-[#d90000]" : "text-[#151414]"}`}>
             {chf(Math.max(budgetRemaining, 0))}
           </p>
           <div className="mt-2.5 h-2 bg-[#cbbfae]/30 rounded-full overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all ${budgetPct >= 90 ? "bg-[#D87979]" : budgetPct >= 70 ? "bg-[#D6A45F]" : "bg-[#151414]"}`}
+              className={`h-full rounded-full transition-all ${budgetPct >= 90 ? "bg-[#d90000]" : budgetPct >= 70 ? "bg-[#ff9500]" : "bg-[#151414]"}`}
               style={{ width: `${budgetPct}%` }}
             />
           </div>
@@ -82,7 +82,7 @@ export default function CostOverview({
           <div className="mt-2.5 flex items-center gap-1.5">
             <span className={`text-[13px] font-semibold px-2 py-0.5 rounded-full ${
               change
-                ? change.positive ? "bg-[#e4f3ea] text-[#136a40]" : "bg-[#fde7e5] text-[#a3201a]"
+                ? change.positive ? "bg-[#00a651] text-[#151414]" : "bg-[#d90000] text-[#ffffff]"
                 : "bg-[rgba(21,20,20,0.08)] text-[#5f5f64]"
             }`}>
               {change ? change.pct : "—"}
@@ -118,7 +118,7 @@ export default function CostOverview({
                   <span className="text-[13px] text-[#46464a] w-16 flex-shrink-0 tabular-nums">
                     {fmtMonth(mt.month)}
                   </span>
-                  <div className="flex-1 h-5 bg-[#f6f3ee] rounded-md overflow-hidden">
+                  <div className="flex-1 h-5 bg-[#f4efe6] rounded-md overflow-hidden">
                     <div
                       className="h-full rounded-md transition-all"
                       style={{
@@ -128,7 +128,7 @@ export default function CostOverview({
                     />
                   </div>
                   <span className={`text-[13px] font-medium tabular-nums w-20 text-right flex-shrink-0 ${
-                    isCurrent ? "text-[#6b6153]" : "text-[#46464a]"
+                    isCurrent ? "text-[#5f5f64]" : "text-[#46464a]"
                   }`}>
                     {chf(mt.total)}
                     {isCurrent && <span className="text-[13px] text-[#46464a] ml-1">*</span>}
@@ -154,7 +154,7 @@ export default function CostOverview({
                     <div className="flex items-center gap-2 justify-between">
                       <div className="flex items-center gap-2 min-w-0">
                         <div className="w-5 h-5 rounded-md bg-[#cbbfae]/30 flex items-center justify-center flex-shrink-0">
-                          <span className="text-[8px] font-bold text-[#6b6153]">{initials}</span>
+                          <span className="text-[8px] font-bold text-[#5f5f64]">{initials}</span>
                         </div>
                         <span className="text-sm font-medium text-[#151414] truncate">{c.orgName}</span>
                       </div>

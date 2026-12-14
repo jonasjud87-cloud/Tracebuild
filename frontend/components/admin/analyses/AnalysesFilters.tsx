@@ -76,7 +76,7 @@ export default function AnalysesFilters({
         <button
           type="button"
           onClick={onReset}
-          className="rounded-xl px-3 py-2 text-sm font-medium text-[#6b6153] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+          className="rounded-xl px-3 py-2 text-sm font-medium text-[#5f5f64] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
         >
           Filter zurücksetzen
         </button>

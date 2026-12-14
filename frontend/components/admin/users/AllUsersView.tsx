@@ -35,9 +35,9 @@ interface Props {
 }
 
 const STATUS_STYLE: Record<RowStatus, { label: string; cls: string; dot: string }> = {
-  active: { label: "Aktiv", cls: "bg-[#e4f3ea] text-[#136a40]", dot: "bg-[#65A88A]" },
-  pending: { label: "Ausstehend", cls: "bg-[#fff1d6] text-[#7a4f00]", dot: "bg-[#D6A45F]" },
-  blocked: { label: "Gesperrt", cls: "bg-[#fde7e5] text-[#a3201a]", dot: "bg-[#D87979]" },
+  active: { label: "Aktiv", cls: "bg-[#00a651] text-[#151414]", dot: "bg-[#00a651]" },
+  pending: { label: "Ausstehend", cls: "bg-[#ff9500] text-[#151414]", dot: "bg-[#ff9500]" },
+  blocked: { label: "Gesperrt", cls: "bg-[#d90000] text-[#ffffff]", dot: "bg-[#d90000]" },
 };
 
 const focusRing =
@@ -119,7 +119,7 @@ function RowMenu({
   }
 
   const blockKind: ActionKind = user.blocked ? "unblock" : "block";
-  const itemCls = "block w-full px-3 py-2 text-left text-sm focus:outline-none focus-visible:bg-[#f6f3ee] disabled:cursor-not-allowed disabled:opacity-50";
+  const itemCls = "block w-full px-3 py-2 text-left text-sm focus:outline-none focus-visible:bg-[#f4efe6] disabled:cursor-not-allowed disabled:opacity-50";
   const label = user.name || user.email;
 
   return (
@@ -133,7 +133,7 @@ function RowMenu({
         disabled={disabled}
         onClick={toggle}
         onKeyDown={e => { if (e.key === "ArrowDown" && !open) { e.preventDefault(); toggle(); } }}
-        className={`rounded-lg p-1.5 text-[#46464a] transition-colors hover:bg-[#f6f3ee] hover:text-[#151414] disabled:opacity-40 ${focusRing}`}
+        className={`rounded-lg p-1.5 text-[#46464a] transition-colors hover:bg-[#f4efe6] hover:text-[#151414] disabled:opacity-40 ${focusRing}`}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <circle cx="3" cy="8" r="1.4" /><circle cx="8" cy="8" r="1.4" /><circle cx="13" cy="8" r="1.4" />
@@ -157,7 +157,7 @@ function RowMenu({
                 role="menuitem"
                 disabled={isSelf && !user.blocked}
                 onClick={() => { setOpen(false); onSelect(blockKind); }}
-                className={`${itemCls} ${user.blocked ? "text-[#136a40]" : "text-[#a3201a]"}`}
+                className={`${itemCls} ${user.blocked ? "text-[#007a3d]" : "text-[#d90000]"}`}
               >
                 {user.blocked ? "Entsperren" : "Sperren"}
               </button>
@@ -369,7 +369,7 @@ export default function AllUsersView({
           onChange={e => setSearch(e.target.value)}
           placeholder="Name, E-Mail oder Organisation …"
           aria-label="Nutzer suchen"
-          className={`${controlCls} placeholder:text-[#6e6e73]`}
+          className={`${controlCls} placeholder:text-[#5f5f64]`}
         />
         <select aria-label="Nach Status filtern" value={statusFilter} onChange={e => setStatusFilter(e.target.value as "all" | RowStatus)} className={controlCls}>
           <option value="all">Alle Status</option>
@@ -391,17 +391,17 @@ export default function AllUsersView({
       {loading && total === 0 && !error ? (
         <div role="status" aria-label="Nutzer werden geladen" className="space-y-px tba-glass tba-glass--flat overflow-hidden rounded-2xl">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-14 animate-pulse border-b border-[rgba(21,20,20,0.08)] bg-[#f6f3ee] last:border-0" />
+            <div key={i} className="h-14 animate-pulse border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6] last:border-0" />
           ))}
         </div>
       ) : error && total === 0 ? (
-        <div role="alert" className="rounded-2xl border border-[#D87979]/30 bg-[#fde7e5] p-8 text-center">
-          <p className="text-sm font-medium text-[#a3201a]">{error}</p>
+        <div role="alert" className="rounded-2xl border border-[#d90000]/30 bg-[#ffdcd9] p-8 text-center">
+          <p className="text-sm font-medium text-[#d90000]">{error}</p>
           <button
             type="button"
             onClick={() => { void onReload(); }}
             disabled={loading}
-            className="mt-3 rounded-xl border border-[#8c8b8e] px-4 py-2 text-sm font-medium text-[#6b6153] hover:bg-[#f6f3ee] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+            className="mt-3 rounded-xl border border-[#8c8b8e] px-4 py-2 text-sm font-medium text-[#5f5f64] hover:bg-[#f4efe6] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
           >
             {loading ? "Lädt …" : "Erneut versuchen"}
           </button>
@@ -414,7 +414,7 @@ export default function AllUsersView({
         <div className="rounded-2xl border border-[rgba(21,20,20,0.08)] bg-white p-12 text-center">
           <p className="text-sm font-medium text-[#46464a]">Keine Nutzer gefunden</p>
           {filtersActive && (
-            <button type="button" onClick={resetFilters} className="mt-2 rounded text-sm text-[#6b6153] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]">
+            <button type="button" onClick={resetFilters} className="mt-2 rounded text-sm text-[#5f5f64] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]">
               Filter zurücksetzen
             </button>
           )}
@@ -422,9 +422,9 @@ export default function AllUsersView({
       ) : (
         <div className="tba-glass tba-glass--flat overflow-hidden rounded-2xl">
           {error && (
-            <div role="alert" className="flex items-center justify-between gap-3 border-b border-[#D87979]/30 bg-[#fde7e5] px-5 py-2.5 text-sm text-[#a3201a]">
+            <div role="alert" className="flex items-center justify-between gap-3 border-b border-[#d90000]/30 bg-[#ffdcd9] px-5 py-2.5 text-sm text-[#d90000]">
               <span>{error}</span>
-              <button type="button" onClick={() => { void onReload(); }} className="rounded font-semibold underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D87979]">
+              <button type="button" onClick={() => { void onReload(); }} className="rounded font-semibold underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d90000]">
                 Erneut versuchen
               </button>
             </div>
@@ -432,7 +432,7 @@ export default function AllUsersView({
           <div ref={regionRef} role="region" aria-label="Alle Nutzer" tabIndex={0} className={`overflow-x-auto tba-scroll-x ${focusRing}`}>
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f6f3ee]">
+                <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
                   <th scope="col" className={`${TH} px-4`}>Nutzer</th>
                   <th scope="col" className={TH}>Organisation</th>
                   <th scope="col" className={TH}>Rolle</th>
@@ -452,14 +452,14 @@ export default function AllUsersView({
                       <th scope="row" className="max-w-[240px] px-4 py-3 text-left font-normal">
                         <div className="truncate font-medium text-[#151414]" title={u.name ?? undefined}>
                           {u.name ?? "—"}
-                          {isSelf && <span className="ml-2 rounded-full bg-[#cbbfae]/30 px-1.5 py-0.5 text-[13px] font-semibold text-[#6b6153]">Du</span>}
+                          {isSelf && <span className="ml-2 rounded-full bg-[#cbbfae]/30 px-1.5 py-0.5 text-[13px] font-semibold text-[#5f5f64]">Du</span>}
                         </div>
                         <div className="truncate text-sm text-[#46464a]" title={u.email}>{u.email}</div>
                       </th>
                       <td className="max-w-[160px] truncate px-3 py-3 text-[#46464a]" title={u.orgName}>{u.orgName}</td>
                       <td className="px-3 py-3">
                         <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${
-                          u.role === "org_admin" || u.role === "super_admin" ? "bg-[#cbbfae]/30 text-[#6b6153]" : "bg-[rgba(21,20,20,0.08)] text-[#46464a]"
+                          u.role === "org_admin" || u.role === "super_admin" ? "bg-[#cbbfae]/30 text-[#5f5f64]" : "bg-[rgba(21,20,20,0.08)] text-[#46464a]"
                         }`}>
                           {roleLabels[u.role] ?? u.role}
                         </span>
@@ -482,7 +482,7 @@ export default function AllUsersView({
                               type="button"
                               onClick={() => onResendInvite(u.orgId, u.email, u.role, u.name)}
                               disabled={resendingId === resendKey}
-                              className="whitespace-nowrap rounded text-sm font-medium text-[#6b6153] transition-colors hover:text-[#151414] disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+                              className="whitespace-nowrap rounded text-sm font-medium text-[#5f5f64] transition-colors hover:text-[#151414] disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
                               title="Einladung erneut senden"
                             >
                               {resendingId === resendKey ? "…" : "Erneut einladen"}

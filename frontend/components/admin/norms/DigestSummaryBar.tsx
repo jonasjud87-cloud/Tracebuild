@@ -3,10 +3,10 @@
 import { summarizeDigests } from "./library-filter";
 import type { NormDigests } from "./useNormDigests";
 
-const BTN = "rounded-lg border border-[#8c8b8e] bg-white px-3 py-1.5 text-sm font-medium text-[#151414] transition-colors hover:bg-[#f6f3ee] disabled:opacity-50";
+const BTN = "rounded-lg border border-[#8c8b8e] bg-white px-3 py-1.5 text-sm font-medium text-[#151414] transition-colors hover:bg-[#f4efe6] disabled:opacity-50";
 
 export default function DigestSummaryBar({ digests }: { digests: NormDigests }) {
-  if (digests.error) return <p className="text-sm text-[#a3201a]">{digests.error}</p>;
+  if (digests.error) return <p className="text-sm text-[#d90000]">{digests.error}</p>;
   if (!digests.loaded) return null;
   if (!digests.available) {
     return <p className="rounded-2xl border border-[rgba(21,20,20,0.08)] bg-white px-4 py-3 text-sm text-[#46464a]">Prüfauszüge sind noch nicht eingerichtet: Migration 20261113000004 fehlt.</p>;

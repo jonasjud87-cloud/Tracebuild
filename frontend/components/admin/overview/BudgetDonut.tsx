@@ -23,7 +23,7 @@ function DonutBody({ pct, budget, currency }: { pct: number; budget: OverviewBud
   const shown = Math.min(Math.max(pct, 0), 100);
   const arc = (shown / 100) * C;
   const available = Math.max(budget.budgetUsd - budget.usedUsd, 0);
-  const color = over ? "#b42318" : "#151414";
+  const color = over ? "#d90000" : "#151414";
   const rounded = Math.round(pct);
 
   return (
@@ -48,7 +48,7 @@ function DonutBody({ pct, budget, currency }: { pct: number; budget: OverviewBud
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center" aria-hidden="true">
-          <span className={`text-2xl font-bold tabular-nums ${over ? "text-[#a3201a]" : "text-[var(--tba-text,#151414)]"}`}>{rounded}%</span>
+          <span className={`text-2xl font-bold tabular-nums ${over ? "text-[#d90000]" : "text-[var(--tba-text,#151414)]"}`}>{rounded}%</span>
           <span className="text-[13px] text-[var(--tba-text-2,#46464a)]">vom Budget</span>
         </div>
       </div>
@@ -71,7 +71,7 @@ function DonutBody({ pct, budget, currency }: { pct: number; budget: OverviewBud
           Budget {formatMoney(budget.budgetUsd, currency)}
           {budget.orgsWithBudget > 0 && ` · ${budget.orgsWithBudget} ${budget.orgsWithBudget === 1 ? "Organisation" : "Organisationen"}`}
         </div>
-        {over && <p className="text-[13px] font-semibold text-[#a3201a]">Budget überschritten</p>}
+        {over && <p className="text-[13px] font-semibold text-[#d90000]">Budget überschritten</p>}
       </dl>
     </div>
   );

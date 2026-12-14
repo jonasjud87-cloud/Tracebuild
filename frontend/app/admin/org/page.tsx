@@ -46,9 +46,9 @@ const ROLE_LABELS: Record<UserRole, string> = {
 };
 
 const ROLE_STYLE: Record<UserRole, string> = {
-  super_admin:     "bg-[#fde7e5] text-[#a3201a]",
-  org_admin:       "bg-[#fff1d6] text-[#7a4f00]",
-  project_manager: "bg-[#cbbfae]/30 text-[#6b6153]",
+  super_admin:     "bg-[#d90000] text-[#ffffff]",
+  org_admin:       "bg-[#ff9500] text-[#151414]",
+  project_manager: "bg-[#cbbfae]/30 text-[#5f5f64]",
   member:          "bg-[rgba(21,20,20,0.08)] text-[#46464a]",
 };
 
@@ -90,13 +90,13 @@ function ConfirmModal({
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 border border-[#8c8b8e] rounded-xl py-2.5 text-sm font-medium text-[#151414] hover:bg-[#f6f3ee] transition-colors"
+            className="flex-1 border border-[#8c8b8e] rounded-xl py-2.5 text-sm font-medium text-[#151414] hover:bg-[#f4efe6] transition-colors"
           >
             Abbrechen
           </button>
           <button
             onClick={onConfirm}
-            className="flex-1 rounded-xl py-2.5 text-sm font-semibold bg-[#b42318] text-white hover:bg-[#8f1c12] active:scale-[0.97] transition-all"
+            className="flex-1 rounded-xl py-2.5 text-sm font-semibold bg-[#d90000] text-white hover:bg-[#d90000] active:scale-[0.97] transition-all"
           >
             {confirmLabel}
           </button>
@@ -147,7 +147,7 @@ function InviteModal({
   const iCls = [
     "w-full rounded-xl px-3 py-2.5 text-sm text-[#151414]",
     "bg-white border border-[#8c8b8e]",
-    "placeholder:text-[#6e6e73]",
+    "placeholder:text-[#5f5f64]",
     "focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414]",
     "transition-colors",
   ].join(" ");
@@ -195,12 +195,12 @@ function InviteModal({
               ))}
             </select>
           </div>
-          {error && <p className="text-sm text-[#a3201a]">{error}</p>}
+          {error && <p className="text-sm text-[#d90000]">{error}</p>}
           <div className="flex gap-3 pt-1">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 border border-[#8c8b8e] rounded-xl py-2.5 text-sm font-medium text-[#151414] hover:bg-[#f6f3ee] transition-colors"
+              className="flex-1 border border-[#8c8b8e] rounded-xl py-2.5 text-sm font-medium text-[#151414] hover:bg-[#f4efe6] transition-colors"
             >
               Abbrechen
             </button>
@@ -343,7 +343,7 @@ function MembersPanel({
                 </div>
                 <button
                   onClick={() => removeMember(m.user_id)}
-                  className="text-[#5f5f64] hover:text-[#a3201a] transition-colors ml-3"
+                  className="text-[#5f5f64] hover:text-[#d90000] transition-colors ml-3"
                   title="Entfernen"
                   aria-label="Mitglied entfernen"
                 >
@@ -490,7 +490,7 @@ export default function OrgAdminPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <p className="text-[#46464a] text-sm">Zugriff verweigert — nur für Org-Admins.</p>
-        <button onClick={() => router.replace("/dashboard")} className="text-sm font-semibold text-[#6b6153] hover:underline">
+        <button onClick={() => router.replace("/dashboard")} className="text-sm font-semibold text-[#5f5f64] hover:underline">
           Zum Dashboard →
         </button>
       </div>
@@ -561,9 +561,9 @@ export default function OrgAdminPage() {
 
       <main className="max-w-[1680px] mx-auto px-6 py-8">
         {loadError && !loading && (
-          <div role="alert" className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#D87979]/30 bg-[#fde7e5] px-5 py-3 text-sm text-[#a3201a]">
+          <div role="alert" className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#d90000]/30 bg-[#ffdcd9] px-5 py-3 text-sm text-[#d90000]">
             <span>{loadError}</span>
-            <button type="button" onClick={() => { void loadAll(); }} className="rounded font-semibold underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D87979]">
+            <button type="button" onClick={() => { void loadAll(); }} className="rounded font-semibold underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d90000]">
               Erneut versuchen
             </button>
           </div>
@@ -576,7 +576,7 @@ export default function OrgAdminPage() {
               onClick={() => setTab(t)}
               className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
                 tab === t
-                  ? "bg-[linear-gradient(135deg,#cbbfae,#b5a893)] text-[#151414]"
+                  ? "bg-[linear-gradient(135deg,#cbbfae,#cbbfae)] text-[#151414]"
                   : "text-[#46464a] hover:text-[#151414]"
               }`}
             >
@@ -607,7 +607,7 @@ export default function OrgAdminPage() {
                 <div className="overflow-x-auto tba-scroll-x">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f6f3ee]">
+                    <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Projekt</th>
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden sm:table-cell">Ort</th>
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden md:table-cell">Pläne</th>
@@ -623,7 +623,7 @@ export default function OrgAdminPage() {
                           <button
                             onClick={() => router.push(`/projects/${p.id}/norms`)}
                             title={p.name}
-                            className="block max-w-full truncate font-semibold text-[#151414] hover:text-[#6b6153] transition-colors text-left"
+                            className="block max-w-full truncate font-semibold text-[#151414] hover:text-[#5f5f64] transition-colors text-left"
                           >
                             {p.name}
                           </button>
@@ -640,7 +640,7 @@ export default function OrgAdminPage() {
                         <td className="px-4 py-3 hidden md:table-cell">
                           <button
                             onClick={() => setMembersProject(p)}
-                            className="text-[#46464a] hover:text-[#6b6153] transition-colors flex items-center gap-1.5"
+                            className="text-[#46464a] hover:text-[#5f5f64] transition-colors flex items-center gap-1.5"
                           >
                             <span>{p.project_members?.[0]?.count ?? 0}</span>
                             <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
@@ -655,13 +655,13 @@ export default function OrgAdminPage() {
                           <div className="flex items-center gap-2 justify-end">
                             <button
                               onClick={() => setMembersProject(p)}
-                              className="text-sm font-medium text-[#5f5f64] hover:text-[#6b6153] transition-colors px-2 py-1 rounded-lg hover:bg-[#cbbfae]/25"
+                              className="text-sm font-medium text-[#5f5f64] hover:text-[#5f5f64] transition-colors px-2 py-1 rounded-lg hover:bg-[#cbbfae]/25"
                             >
                               Mitglieder
                             </button>
                             <button
                               onClick={() => setDeleteProject(p)}
-                              className="text-[#5f5f64] hover:text-[#a3201a] transition-colors p-1.5 rounded-lg hover:bg-[#fde7e5]"
+                              className="text-[#5f5f64] hover:text-[#d90000] transition-colors p-1.5 rounded-lg hover:bg-[#ffdcd9]"
                               title="Projekt löschen"
                             >
                               <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
@@ -711,7 +711,7 @@ export default function OrgAdminPage() {
                 <div className="overflow-x-auto tba-scroll-x">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f6f3ee]">
+                    <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Name</th>
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">E-Mail</th>
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Rolle</th>
@@ -741,7 +741,7 @@ export default function OrgAdminPage() {
                         <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => setDeleteUser(u)}
-                            className="text-[#5f5f64] hover:text-[#a3201a] transition-colors p-1.5 rounded-lg hover:bg-[#fde7e5]"
+                            className="text-[#5f5f64] hover:text-[#d90000] transition-colors p-1.5 rounded-lg hover:bg-[#ffdcd9]"
                             title="Entfernen"
                           >
                             <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
