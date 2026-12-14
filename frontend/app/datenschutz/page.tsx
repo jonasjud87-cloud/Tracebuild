@@ -17,7 +17,7 @@ export default function DatenschutzPage() {
         ["Zweck der Bearbeitung", <p key="p">Wir bearbeiten diese Daten, um Ihre Anfrage zu beantworten und mit Ihnen in Kontakt zu treten, sowie zum sicheren und stabilen Betrieb der Website.</p>],
         ["Weitergabe an Dritte", <>
           <p>Wir geben Ihre Daten nicht zu Werbezwecken an Dritte weiter. Wir setzen Vercel (Hosting), Supabase (Datenbank und Anmeldung) und Anthropic (KI-Analyse) als Auftragsbearbeiter ein.</p>
-          <p>Für die KI-Analyse durch Anthropic werden Daten in die USA übermittelt, gestützt auf [Data Privacy Framework oder Standardvertragsklauseln]. Hosting und Datenbank befinden sich in [Regionen von Vercel und Supabase ergänzen].</p>
+          <p>Für die KI-Analyse durch Anthropic werden Daten in die USA übermittelt, gestützt auf Standardvertragsklauseln. Das Hosting durch Vercel erfolgt in den USA (Washington, D.C.); Vercel stützt sich auf das Swiss-US Data Privacy Framework. Die Datenbank von Supabase befindet sich in Irland (EU); Übermittlungen durch Supabase ins Ausland, namentlich in die USA und nach Singapur, stützen sich auf Standardvertragsklauseln.</p>
         </>],
         ["Aufbewahrung", <p key="p">Wir bewahren Personendaten nur so lange auf, wie es für den jeweiligen Zweck oder aufgrund gesetzlicher Vorgaben nötig ist. Danach werden sie gelöscht oder anonymisiert.</p>],
         ["Ihre Rechte", <p key="p">Sie haben das Recht auf Auskunft über die zu Ihnen bearbeiteten Daten sowie auf Berichtigung oder Löschung. Wenden Sie sich dazu per E-Mail an die oben genannte Adresse.</p>],
