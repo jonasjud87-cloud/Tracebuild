@@ -1,7 +1,7 @@
 .team { width: min(100%, 880px); margin: 0 auto; height: 280svh; color: #f4efe6; text-align: center; }
 .stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100svh; padding: 0 clamp(12px, 2vw, 24px); box-sizing: border-box; }
 .label { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #ccc3b3; }
-.title { margin: 0 0 40px; font-size: clamp(32px, 4.5vw, 56px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.title { margin: 0 0 40px; font-size: clamp(32px, 4.5vw, 56px); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
 /* 1: Satz leuchtet Wort fuer Wort auf */
 .title span { opacity: clamp(.12, calc((var(--t, 1) - .08 - var(--i) * .07) * 10), 1); }
 .list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: calc((100svh - 260px) * 1.6 + 12px); margin: 0 auto; }

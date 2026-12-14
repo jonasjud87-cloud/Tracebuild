@@ -133,6 +133,7 @@ export default function FootLogo() {
       const smooth = (v: number) => { const c = Math.min(Math.max(v, 0), 1); return c * c * (3 - 2 * c); };
 
       const draw = (ms: number) => {
+        if (!name.current) return; // Seite schon verlassen
         frame = requestAnimationFrame(draw);
         if (!visible) { start = -1; return; } // unsichtbar: Ablauf beginnt neu
         if (start < 0) start = ms;

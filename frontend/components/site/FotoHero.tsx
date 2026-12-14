@@ -30,7 +30,10 @@ export default function FotoHero() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/landing/site/foto2.jpg" alt="Verschneite Berge über dem Tal im Abendrot" className={styles.photo} />
         <div className={styles.base} />
-        <h1 className={styles.claim}>Weniger Aufwand.<br />Mehr Überblick.</h1>
+        <div className={styles.claim}>
+          <h1>Weniger Aufwand.<br />Mehr Überblick.</h1>
+          <p>KI-Lösungen für Arbeit, bei der jedes Detail zählt.</p>
+        </div>
       </div>
     </>
   );

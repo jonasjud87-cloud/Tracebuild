@@ -5,7 +5,7 @@ import styles from "@/components/site/foto.module.css";
 const columns = (architect: boolean) => [
   { title: "Produkte", links: [["Tracebuild Architect", "/architekt"], ["Anleitung", "/anleitung"]] },
   { title: "Zugang", links: [architect ? ["Software-Login", "/login"] : ["Unternehmens-Login", "/portal/login"]] },
-  { title: "Kontakt", links: [["livio.thoma@tracebuild.ch", "mailto:livio.thoma@tracebuild.ch"], ["jonas.jud@tracebuild.ch", "mailto:jonas.jud@tracebuild.ch"]] },
+  { title: "Kontakt", links: [["info@tracebuild.ch", "mailto:info@tracebuild.ch"]] },
   { title: "Rechtliches", links: [["Impressum", "/impressum"], ["Datenschutz", "/datenschutz"]] },
 ];
 
@@ -31,7 +31,7 @@ export default function Abschluss({ architect = false }: { architect?: boolean }
         ))}
       </div>
       <div className={styles.legal}>
-        <span>© 2026 Tracebuild · Mels, Schweiz</span>
+        <span>© 2026 Tracebuild, Mels, Schweiz</span>
         <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Nach oben ↑</a>
       </div>
     </footer>

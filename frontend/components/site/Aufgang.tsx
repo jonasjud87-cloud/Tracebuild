@@ -10,6 +10,7 @@ export default function Aufgang({ children }: { children: ReactNode }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const draw = () => {
+      if (!ref.current) return; // Seite schon verlassen
       const el = ref.current!;
       const vh = window.innerHeight;
       const sheet = el.previousElementSibling!.getBoundingClientRect().bottom;

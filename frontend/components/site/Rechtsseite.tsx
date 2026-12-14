@@ -5,7 +5,6 @@ import Zeiger from "@/components/site/Zeiger";
 import Abschluss from "@/components/site/Abschluss";
 import base from "@/components/site/page.module.css";
 import styles from "./rechtsseite.module.css";
-import { HomeLink } from "./Company";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "600", "700"] });
 
@@ -18,7 +17,6 @@ export default function Rechtsseite({ title, intro, sections, note }: Props) {
       <Navbar />
       <Zeiger />
       <header className={styles.head}>
-        <HomeLink>← Zur Startseite</HomeLink>
         <h1>{title}</h1>
         {intro && <p>{intro}</p>}
       </header>

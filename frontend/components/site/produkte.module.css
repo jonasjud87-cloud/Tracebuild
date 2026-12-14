@@ -6,11 +6,11 @@
 .card { position: relative; overflow: hidden; border-radius: 28px; padding: clamp(24px, 4vw, 48px); color: #f4efe6; }
 .hero { display: grid; grid-template-columns: 1fr 1.6fr; align-items: center; gap: 32px; min-height: 560px; background: radial-gradient(90% 120% at 82% 50%, rgba(204,195,179,.34), transparent 60%), radial-gradient(60% 80% at 100% 100%, rgba(150,112,74,.45), transparent 70%), #1c1d1a; }
 .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-.name { margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 600; line-height: 1.05; letter-spacing: -.035em; }
+.name { margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
 .name sup { margin-left: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0; vertical-align: top; position: relative; top: .5em; opacity: .65; }
 .text { max-width: 36ch; margin: 0; font-size: 17px; line-height: 1.55; opacity: .8; }
-.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin: 24px 0 8px; padding: 0; list-style: none; }
-.chips li { min-height: 68px; padding: 12px; border: 1px solid rgba(244,239,230,.25); border-radius: 12px; font-size: 13px; line-height: 1.35; }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; margin: 24px 0 8px; padding: 0; list-style: none; }
+.chips li { padding-top: 14px; border-top: 1px solid rgba(244,239,230,.3); font-size: 15px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
 .button { display: inline-block; padding: 12px 24px; border-radius: 99px; background: #f4efe6; color: #171815; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

@@ -22,6 +22,7 @@ export default function Kontakt() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const draw = () => {
+      if (!ref.current) return; // Seite schon verlassen
       const el = ref.current!;
       const vh = window.innerHeight;
       const box = el.getBoundingClientRect();

@@ -13,7 +13,7 @@
 .intro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: clamp(20px, 4vw, 56px); background: linear-gradient(to top, rgba(23,24,21,.9), rgba(23,24,21,0) 60%); }
 .logo { width: clamp(150px, 18vw, 220px); height: auto; }
 .accent { font-weight: 700; color: #ccc3b3; }
-.title { margin: 0 0 16px; font-size: clamp(40px, 8vw, 110px); font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
+.title { margin: 0 0 16px; font-size: clamp(40px, 8vw, 110px); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
 .text { max-width: 56ch; margin: 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.55; color: rgba(255,255,255,.9); }
 .line { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; font-size: clamp(32px, 5vw, 72px); opacity: 0; text-shadow: 0 2px 24px rgba(23,24,21,.9), 0 0 8px rgba(23,24,21,.8); pointer-events: none; }
 /* Weniger Bewegung: beide Bereiche untereinander, ohne Scroll-Effekt */
@@ -26,7 +26,7 @@
 }
 
 .black { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: #141414; text-align: center; opacity: 0; visibility: hidden; }
-.words { font-family: inherit; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; max-width: 14em; margin: 0; font-size: clamp(34px, 6.4vw, 96px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; color: #fff; }
+.words { font-family: inherit; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; max-width: 14em; margin: 0; font-size: clamp(34px, 6.4vw, 96px); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; color: #fff; }
 .word { display: inline-block; white-space: nowrap; }
 .char { display: inline-block; will-change: opacity, transform, filter; }
 .sand { color: #cbbfae; }
@@ -34,3 +34,9 @@
   .black { position: relative; min-height: 100svh; opacity: 1 !important; visibility: visible !important; }
   .char { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
+
+/* Eine Schrift: Titel erben Plus Jakarta Sans statt der globalen Titelschrift */
+.page :is(h1, h2, h3, h4) { font-family: inherit; }
+
+/* kein Flattersatz: Zeilen gleichmaessig umbrechen */
+.page :is(h1, h2, h3, p) { text-wrap: balance; }

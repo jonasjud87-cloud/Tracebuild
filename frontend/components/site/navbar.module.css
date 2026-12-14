@@ -20,3 +20,6 @@
 /* globaler Fokusrahmen weg; Tastaturfokus zeigt sich durch die Sandfarbe */
 .toggle:focus, .toggle:focus-visible { outline: none; box-shadow: none; }
 .toggle:focus-visible span { background: #ccc3b3; }
+
+/* Handy: Inhalt scrollt nicht mehr durch Logo und Menue hindurch */
+@media (max-width: 800px) { .bar { padding-block: 16px; background: linear-gradient(rgba(20,20,20,.94) 55%, rgba(20,20,20,0)); } }

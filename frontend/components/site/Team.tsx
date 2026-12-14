@@ -4,8 +4,8 @@ import styles from "./team.module.css";
 
 // Platzhalter-Icon, bis neue Fotos da sind
 const TEAM = [
-  { name: "Jonas Jud", text: "Tracebuild ist das Ergebnis vieler kleiner Schritte, gemeinsamer Entscheidungen und einer Idee, an die wir von Anfang an geglaubt haben." },
-  { name: "Livio Thoma", text: "Wir haben Tracebuild von Grund auf selbst aufgebaut, mit dem Anspruch, eine Lösung zu entwickeln, die im echten Arbeitsalltag einen Unterschied macht." },
+  { name: "Jonas Jud", text: "«Technik ist dann gut, wenn man nicht lange überlegen muss.»" },
+  { name: "Livio Thoma", text: "«Wer früh Bescheid weiss, muss später weniger ändern.»" },
 ];
 
 export default function Team() {
@@ -16,6 +16,7 @@ export default function Team() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const draw = () => {
+      if (!ref.current) return; // Seite schon verlassen
       const el = ref.current!;
       const vh = window.innerHeight;
       const top = el.getBoundingClientRect().top;

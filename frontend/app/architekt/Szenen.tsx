@@ -3,6 +3,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import Dashboard from "@/components/site/Dashboard";
 import { HomeLink } from "@/components/site/Company";
 import s from "./architect.module.css";
+import Funktionen from "./Funktionen";
 
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -41,9 +42,9 @@ const ART = [
 ];
 
 const QUALITY = [
-  ["Eure Daten sind sicher.", "Verschlüsselt · Zugriffskontrolliert", "security"],
-  ["Tracebuild prüft. Ihr entscheidet.", "Kein Eingriff in den Plan · Freigabe durch euer Team", "decision"],
-  ["Ändert sich was, sagen wir Bescheid.", "Wir schauen hin · Ihr bekommt Bescheid", "model"],
+  ["Eure Daten sind sicher.", "Verschlüsselt und zugriffskontrolliert", "security"],
+  ["Tracebuild prüft. Ihr entscheidet.", "Am Plan ändert sich nichts, die Freigabe bleibt bei euch", "decision"],
+  ["Ändert sich was, sagen wir Bescheid.", "Wir behalten die Vorgaben für euch im Auge", "model"],
 ];
 
 export default function Szenen() {
@@ -65,7 +66,7 @@ export default function Szenen() {
       // ueber dem hellen Blatt Logo und Menue dunkel faerben (nicht bei offenem Menue)
       const header = document.querySelector<HTMLElement>("header")!;
       const light = Array.from(scenes).some((el) => {
-        if (!el.classList.contains(s.steps)) return false;
+        if (!el.classList.contains(s.steps) && !("light" in el.dataset)) return false;
         const box = el.getBoundingClientRect();
         return box.top < 40 && box.bottom > 40;
       });
@@ -129,11 +130,13 @@ export default function Szenen() {
 
       <section id="produkt" className={s.product}>
         <div className={s.pin}>
-          <h2>Seht jeden Konflikt,<br />bevor die Behörde ihn sieht.</h2>
+          <h2>Plan und Vorgaben auf einen Blick.</h2>
           <div className={s.screen}><Dashboard /></div>
           <p className={s.note}>Beispieldaten zur Veranschaulichung, frei erfunden und nicht rechtsverbindlich.</p>
         </div>
       </section>
+
+      <Funktionen />
 
       <section id="qualitaet" className={s.quality}>
         <div className={s.pin}>

@@ -116,7 +116,7 @@ export async function middleware(request: NextRequest) {
     // jemand angemeldet ist.
     const isCallbackRoute = pathname.startsWith("/auth/callback");
     const isAuthRoute    = isAuthPath(pathname);
-    const isLandingRoute = rewriteTo !== null || barePath === "/architekt";
+    const isLandingRoute = rewriteTo !== null; // /architekt bleibt auch angemeldet erreichbar
     const isPublicRoute  = isPublicPath(pathname);
     const isAdmin        = ADMIN_EMAILS.has(user?.email ?? "");
 

@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import Abschluss from "@/components/site/Abschluss";
 import Aufgang from "@/components/site/Aufgang";
 import Woerter from "@/components/site/Woerter";
+import Intro from "@/components/site/Intro";
 import Navbar from "@/components/site/Navbar";
 import Zeiger from "@/components/site/Zeiger";
 import Unternehmen from "@/components/site/Unternehmen";
@@ -58,6 +59,7 @@ export default function CompanyPage() {
     <main className={`${styles.page} ${jakarta.className}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
       <AuthHashRedirect />
+      <Intro />
       <Navbar />
       <Zeiger />
       <div className={blatt.sheet}>
