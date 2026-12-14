@@ -33,7 +33,7 @@
   display: inline-flex;
   padding: 3px;
   border-radius: var(--radius, 28px);
-  background: rgba(21, 20, 20, 0.06);
+  background: rgba(23, 24, 21, 0.06);
 }
 
 .segment {
@@ -52,7 +52,7 @@
 .segment[aria-pressed="true"] {
   color: var(--ink);
   background: #ffffff;
-  box-shadow: 0 1px 3px rgba(21, 20, 20, 0.12);
+  box-shadow: 0 1px 3px rgba(23, 24, 21, 0.12);
 }
 
 .segment:focus-visible,
@@ -81,9 +81,9 @@
   display: block;
   width: 100%;
   height: 560px;
-  border: 1px solid rgba(21, 20, 20, 0.2);
+  border: 1px solid rgba(23, 24, 21, 0.2);
   border-radius: var(--radius, 28px);
-  background: #f6f3ee;
+  background: #f4efe6;
 }
 
 .raw {
@@ -99,8 +99,8 @@
   margin-bottom: 14px;
   padding: 10px 14px;
   border-radius: var(--radius, 28px);
-  background: rgba(203, 191, 174, 0.18);
-  box-shadow: inset 0 0 0 1px rgba(21, 20, 20, 0.08);
+  background: rgba(204, 195, 179, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(23, 24, 21, 0.08);
 }
 
 .overview summary {
@@ -276,7 +276,7 @@
 
 .table td {
   padding: 5px 10px;
-  border: 1px solid rgba(21, 20, 20, 0.12);
+  border: 1px solid rgba(23, 24, 21, 0.12);
   vertical-align: top;
   white-space: nowrap;
 }
@@ -284,7 +284,7 @@
 .table tr:first-child td {
   font-weight: 700;
   color: var(--ink);
-  background: rgba(203, 191, 174, 0.18);
+  background: rgba(204, 195, 179, 0.18);
 }
 
 .lines {
@@ -353,7 +353,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 2px 0;
-  border-bottom: 1px dotted rgba(21, 20, 20, 0.12);
+  border-bottom: 1px dotted rgba(23, 24, 21, 0.12);
 }
 
 .tocEntry > :first-child {
@@ -408,9 +408,9 @@
   align-items: center;
   gap: 4px 12px;
   padding: 6px 12px;
-  border: 1px dashed rgba(21, 20, 20, 0.2);
+  border: 1px dashed rgba(23, 24, 21, 0.2);
   border-radius: var(--radius, 28px);
-  background: rgba(203, 191, 174, 0.12);
+  background: rgba(204, 195, 179, 0.12);
 }
 
 .hiddenRunText {

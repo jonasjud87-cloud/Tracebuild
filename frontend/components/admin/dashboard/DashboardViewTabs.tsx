@@ -11,7 +11,7 @@ export type DashboardItem =
   | "activity" | "status" | "invoices";
 
 const VIEW_ITEMS: Record<Exclude<DashboardView, "Alle">, DashboardItem[]> = {
-  Betrieb: ["kpi-orgs", "kpi-active", "kpi-projects", "kpi-users", "quick", "orgs", "users", "status", "activity"],
+  Betrieb: ["kpi-orgs", "kpi-active", "kpi-projects", "kpi-users", "quick", "orgs", "status", "activity"],
   Finanzen: ["kpi-analyses", "kpi-cost", "kpi-avg", "kpi-storage", "costoverview", "costs", "invoices"],
   Support: ["kpi-users", "kpi-invites", "kpi-active", "quick-invite", "users", "activity"],
 };

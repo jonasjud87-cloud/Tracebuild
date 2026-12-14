@@ -17,7 +17,7 @@ const PRODUCTS = [
 
 // Beispiel-Hinweise: Titel, Detail
 const HINTS = [
-  ["Tür zu schmal?", "Im Plan sind es 75 cm, eure Bürovorgabe verlangt 80 cm."],
+  ["Tür zu schmal?", "Im Plan sind es 75 cm, Ihre Bürovorgabe verlangt 80 cm."],
   ["Genug Tageslicht?", "Die Fenster in Zimmer 2 liegen unter dem Richtwert im Baureglement."],
 ];
 
@@ -71,8 +71,8 @@ export default function Produkte() {
 
       <div ref={row} className={styles.row}>
         <article className={`${styles.card} ${styles.sand}`}>
-          <h3 className={styles.name}>Du entscheidest.</h3>
-          <p className={styles.text}>Tracebuild Architect zeigt auf, du wägst ab.</p>
+          <h3 className={styles.name}>Sie entscheiden.</h3>
+          <p className={styles.text}>Tracebuild Architect zeigt auf, Sie wägen ab.</p>
           <div className={styles.review} aria-hidden="true">
             {HINTS.map(([title, detail], i) => (
               <div key={title} className={styles.hint}>
@@ -88,7 +88,7 @@ export default function Produkte() {
         <article className={`${styles.card} ${styles.cream}`}>
           <div className={styles.bottom}>
             <h3 className={styles.name}>Was als<br />Nächstes?</h3>
-            <p className={styles.text}>Wir entwickeln weitere Lösungen. Erzählt uns, wo es bei euch klemmt.</p>
+            <p className={styles.text}>Wir entwickeln weitere Lösungen. Erzählen Sie uns, wo es bei Ihnen klemmt.</p>
             <a href="mailto:info@tracebuild.ch" className={styles.button}>Kontakt →</a>
           </div>
         </article>

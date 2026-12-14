@@ -33,10 +33,10 @@ const ROLE_LABELS: Record<InviteRole, string> = {
 };
 
 const inputCls = [
-  "w-full rounded-xl px-3.5 py-2.5 text-sm text-[#151414]",
+  "w-full rounded-xl px-3.5 py-2.5 text-sm text-[#171815]",
   "bg-white border border-[#8c8b8e]",
-  "placeholder:text-[#6e6e73]",
-  "focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414]",
+  "placeholder:text-[#5f5f64]",
+  "focus:outline-none focus:ring-2 focus:ring-[#ccc3b3]/55 focus:border-[#171815]",
   "transition-colors",
 ].join(" ");
 
@@ -44,19 +44,19 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function StatusIcon({ status }: { status: QueueItem["status"] }) {
   if (status === "sending") {
-    return <div className="w-3.5 h-3.5 border-[1.5px] border-[rgba(21,20,20,0.15)] border-t-[#151414] rounded-full animate-spin" />;
+    return <div className="w-3.5 h-3.5 border-[1.5px] border-[rgba(23,24,21,0.15)] border-t-[#171815] rounded-full animate-spin" />;
   }
   if (status === "sent") {
     return (
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-        <path d="M2.5 7.2L5.5 10.2L11.5 3.8" stroke="#136a40" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M2.5 7.2L5.5 10.2L11.5 3.8" stroke="#007a3d" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
   if (status === "error") {
     return (
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-        <path d="M2 2L10 10M10 2L2 10" stroke="#b42318" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M2 2L10 10M10 2L2 10" stroke="#d90000" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     );
   }
@@ -145,15 +145,15 @@ export default function InviteUserModal({ orgs, defaultOrgId, onClose, onSent }:
     >
       <div className="tba-glass tba-glass--modal rounded-2xl tbb-rise w-full max-w-lg overflow-hidden my-auto">
 
-        <div className="px-7 py-5 border-b border-[rgba(21,20,20,0.08)] flex items-start justify-between">
+        <div className="px-7 py-5 border-b border-[rgba(23,24,21,0.08)] flex items-start justify-between">
           <div>
-            <h2 className="text-base font-bold text-[#151414]">Benutzer einladen</h2>
+            <h2 className="text-base font-bold text-[#171815]">Benutzer einladen</h2>
             <p className="text-sm text-[#46464a] mt-0.5">Mehrere Personen zu einer Organisation hinzufügen</p>
           </div>
           <button
             onClick={onClose}
             disabled={sending}
-            className="w-7 h-7 flex items-center justify-center text-[#5f5f64] hover:text-[#151414] hover:bg-[#f6f3ee] rounded-lg transition-colors ml-4 flex-shrink-0 disabled:opacity-40"
+            className="w-7 h-7 flex items-center justify-center text-[#5f5f64] hover:text-[#171815] hover:bg-[#f4efe6] rounded-lg transition-colors ml-4 flex-shrink-0 disabled:opacity-40"
           >
             <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
               <path d="M1.5 1.5L9.5 9.5M9.5 1.5L1.5 9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -218,11 +218,11 @@ export default function InviteUserModal({ orgs, defaultOrgId, onClose, onSent }:
                 </div>
               </div>
 
-              {formError && <p className="text-sm text-[#a3201a]">{formError}</p>}
+              {formError && <p className="text-sm text-[#d90000]">{formError}</p>}
 
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-1.5 border border-dashed border-[#8c8b8e] text-[#6b6153] rounded-xl py-2.5 text-sm font-semibold hover:bg-[#cbbfae]/25 active:scale-[0.98] transition-all"
+                className="w-full flex items-center justify-center gap-1.5 border border-dashed border-[#8c8b8e] text-[#5f5f64] rounded-xl py-2.5 text-sm font-semibold hover:bg-[#ccc3b3]/25 active:scale-[0.98] transition-all"
               >
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
                   <path d="M5.5 1V10M1 5.5H10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -239,19 +239,19 @@ export default function InviteUserModal({ orgs, defaultOrgId, onClose, onSent }:
               </p>
               <div className="space-y-1.5">
                 {queue.map(item => (
-                  <div key={item.id} className="flex items-center justify-between bg-white border border-[rgba(21,20,20,0.08)] rounded-xl px-3.5 py-2.5">
+                  <div key={item.id} className="flex items-center justify-between bg-white border border-[rgba(23,24,21,0.08)] rounded-xl px-3.5 py-2.5">
                     <div className="min-w-0">
-                      <p className="text-sm text-[#151414] truncate">{item.name}</p>
+                      <p className="text-sm text-[#171815] truncate">{item.name}</p>
                       <p className="text-[13px] text-[#46464a] truncate">{item.email}</p>
                       <p className="text-[13px] text-[#46464a] truncate">{item.orgName} · {ROLE_LABELS[item.role]}</p>
-                      {item.status === "error" && <p className="text-[13px] text-[#a3201a] mt-0.5">{item.error}</p>}
+                      {item.status === "error" && <p className="text-[13px] text-[#d90000] mt-0.5">{item.error}</p>}
                     </div>
                     <div className="flex-shrink-0 flex items-center gap-2.5 ml-3">
                       <StatusIcon status={item.status} />
                       {item.status !== "sending" && item.status !== "sent" && (
                         <button
                           onClick={() => removeFromQueue(item.id)}
-                          className="text-[#5f5f64] hover:text-[#a3201a] transition-colors"
+                          className="text-[#5f5f64] hover:text-[#d90000] transition-colors"
                           title="Entfernen"
                         >
                           <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
@@ -267,11 +267,11 @@ export default function InviteUserModal({ orgs, defaultOrgId, onClose, onSent }:
           )}
         </div>
 
-        <div className="px-7 py-5 border-t border-[rgba(21,20,20,0.08)] flex gap-3">
+        <div className="px-7 py-5 border-t border-[rgba(23,24,21,0.08)] flex gap-3">
           <button
             onClick={onClose}
             disabled={sending}
-            className="flex-1 border border-[rgba(21,20,20,0.08)] rounded-xl py-2.5 text-sm font-medium text-[#46464a] hover:bg-[#f6f3ee] disabled:opacity-40 transition-colors"
+            className="flex-1 border border-[rgba(23,24,21,0.08)] rounded-xl py-2.5 text-sm font-medium text-[#46464a] hover:bg-[#f4efe6] disabled:opacity-40 transition-colors"
           >
             {hasSent && pendingCount === 0 ? "Fertig" : "Abbrechen"}
           </button>
@@ -279,7 +279,7 @@ export default function InviteUserModal({ orgs, defaultOrgId, onClose, onSent }:
             <button
               onClick={sendAll}
               disabled={sending}
-              className="flex-1 bg-[#151414] hover:bg-[#2e2e30] text-white rounded-xl py-2.5 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98] transition-all"
+              className="flex-1 bg-[#171815] hover:bg-[#2e2e30] text-white rounded-xl py-2.5 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98] transition-all"
             >
               {sending ? "Wird gesendet…" : `${pendingCount} ${pendingCount === 1 ? "Einladung" : "Einladungen"} senden →`}
             </button>

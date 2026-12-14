@@ -1,15 +1,15 @@
 import localFont from "next/font/local";
 
 export const inter = localFont({
-  src: "./inter-latin.woff2",
-  weight: "100 900",
+  src: "./jakarta-latin.woff2",
+  weight: "200 800",
   variable: "--font-sans",
   display: "swap",
 });
 
 export const archivo = localFont({
-  src: "./archivo-latin.woff2",
-  weight: "100 900",
+  src: "./jakarta-latin.woff2",
+  weight: "200 800",
   variable: "--font-display",
   display: "swap",
 });

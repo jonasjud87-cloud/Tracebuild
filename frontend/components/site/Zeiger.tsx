@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 // Scrollbalken in Markenfarben und ein Punkt statt Mauszeiger (nur solange diese Seite offen ist)
 const CSS = `
-html { scrollbar-color: #8a7a64 #141414; }
+html { scrollbar-color: #8a7a64 #171815; }
 .zeiger { position: fixed; top: 0; left: 0; z-index: 9999; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #ccc3b3; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: scale .2s ease, opacity .2s ease; }
 .zeiger[data-on] { opacity: 1; }
 .zeiger[data-link] { scale: 2; }

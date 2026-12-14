@@ -13,70 +13,77 @@ interface Props {
 interface Step {
   title: string;
   text: string;
+  figure: string;
   metric: string;
   action?: { label: string; tab: OerebTab };
 }
 
-const LINK = "text-sm font-semibold text-[#151414] underline underline-offset-2 hover:text-[#46464a]";
+const LINK = "text-sm font-semibold text-[#171815] underline underline-offset-2 hover:text-[#46464a]";
 
 export default function OerebFlow({ summary, mappingCount, onGo }: Props) {
   const steps: Step[] = [
     {
       title: "Auszug holen",
       text: "Beim Anlegen oder Aktualisieren eines Projekts ruft Tracebuild den ÖREB-Auszug des Grundstücks beim Kanton ab.",
-      metric: `${summary.cantonsActive} von ${summary.cantonsTotal} Kantonen aktiv`,
+      figure: `${summary.cantonsActive}/${summary.cantonsTotal}`,
+      metric: "Kantone aktiv",
     },
     {
       title: "Dokumente filtern",
       text: "Regeln ohne KI wählen aus den verlinkten Dokumenten die Reglemente aus und lassen Beschlüsse, Pläne und Briefe weg.",
+      figure: "",
       metric: "Regeln je Kanton",
-      action: { label: "Filterregeln ansehen", tab: "regeln" },
+      action: { label: "Regeln", tab: "regeln" },
     },
     {
       title: "Als Norm speichern",
-      text: "Gewählte Reglemente werden gelesen und als Norm der Gemeinde gespeichert. Unsichere Fälle brauchen deinen Entscheid.",
-      metric: `${summary.imported} importiert, ${summary.attention} zur Prüfung`,
-      action: { label: "Dokumente ansehen", tab: "dokumente" },
+      text: "Gewählte Reglemente werden gelesen und als Norm der Gemeinde gespeichert. Unsichere Fälle brauchen Ihren Entscheid.",
+      figure: String(summary.imported),
+      metric: "importiert",
+      action: { label: "Dokumente", tab: "dokumente" },
     },
     {
       title: "Themen verknüpfen",
       text: "Themen des Auszugs werden mit Normen verknüpft. Passt keine Norm zu einem betroffenen Thema, entsteht eine Lücke.",
-      metric: mappingCount === null ? "Zuordnungen werden geladen" : `${mappingCount} aktive Zuordnungen`,
-      action: { label: "Zuordnung ansehen", tab: "zuordnung" },
+      figure: mappingCount === null ? "" : String(mappingCount),
+      metric: "aktive Zuordnungen",
+      action: { label: "Zuordnung", tab: "zuordnung" },
     },
     {
       title: "Analyse",
       text: "Jede dem Projekt zugewiesene Norm wird geprüft: Bund, Kanton, Gemeinde und die Unternehmensnormen der Organisation.",
-      metric: "Normen siehe Bibliothek",
+      figure: "",
+      metric: "Prüfung im Projekt",
     },
   ];
 
   return (
-    <section aria-label="So hängt es zusammen" className="rounded-2xl border border-[rgba(21,20,20,0.08)] bg-white p-4 sm:p-5">
-      <h2 className="text-base font-bold text-[#151414]">So hängt es zusammen</h2>
-      <ol className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+    <section aria-label="Ablauf" className="rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white p-5">
+      <ol className="tba-flow">
         {steps.map((step, index) => (
-          <li key={step.title} className="flex flex-col rounded-xl bg-[#f6f3ee] p-3.5">
-            <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#151414] text-[13px] font-bold text-white">
-                {index + 1}
-              </span>
-              <span className="text-sm font-bold text-[#151414]">{step.title}</span>
+          <li key={step.title}>
+            <span aria-hidden="true" className="tba-flow__no">{index + 1}</span>
+            <span className="text-[15px] font-bold text-[#171815]">{step.title}</span>
+            <span className="mt-1 flex min-h-[32px] items-baseline gap-1.5 text-sm text-[#46464a]">
+              {step.figure && <strong className="text-2xl font-extrabold tabular-nums text-[#171815]">{step.figure}</strong>}
+              {step.metric}
             </span>
-            <span className="mt-2 text-sm leading-relaxed text-[#46464a]">{step.text}</span>
-            <span className="mt-2 text-sm font-semibold tabular-nums text-[#151414]">{step.metric}</span>
             {step.action ? (
-              <button type="button" onClick={() => onGo(step.action!.tab)} className={`${LINK} mt-1 self-start`}>
-                {step.action.label}
-              </button>
+              <button type="button" onClick={() => onGo(step.action!.tab)} className={`${LINK} mt-1`}>{step.action.label}</button>
             ) : index === steps.length - 1 ? (
-              <Link href="/admin/norms" className={`${LINK} mt-1 self-start`}>
-                Zur Bibliothek
-              </Link>
+              <Link href="/admin/norms#bibliothek" className={`${LINK} mt-1`}>Bibliothek</Link>
             ) : null}
           </li>
         ))}
       </ol>
+      <details className="mt-4 border-t border-[rgba(23,24,21,.08)] pt-3">
+        <summary className="cursor-pointer text-sm font-semibold text-[#46464a] hover:text-[#171815]">Was passiert in den Schritten?</summary>
+        <ol className="mt-3 max-w-3xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#46464a]">
+          {steps.map((step) => (
+            <li key={step.title}><strong className="text-[#171815]">{step.title}:</strong> {step.text}</li>
+          ))}
+        </ol>
+      </details>
     </section>
   );
 }

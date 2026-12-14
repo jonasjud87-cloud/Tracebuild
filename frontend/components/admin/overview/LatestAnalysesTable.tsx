@@ -5,12 +5,12 @@ import { formatCreated } from "./format";
 
 type GlyphKind = "check" | "spin" | "x" | "stop" | "dash";
 
-const NEUTRAL = "border-[rgba(21,20,20,.1)] bg-[rgba(21,20,20,.05)] text-[#46464a]";
+const NEUTRAL = "border-[rgba(23,24,21,.1)] bg-[rgba(23,24,21,.05)] text-[#46464a]";
 
 const STATUS: Record<string, { label: string; cls: string; icon: GlyphKind }> = {
-  done: { label: "Abgeschlossen", cls: "border-[#65A88A]/25 bg-[#65A88A]/15 text-[#136a40]", icon: "check" },
-  running: { label: "Läuft", cls: "border-[#151414] bg-[#151414] text-white", icon: "spin" },
-  error: { label: "Fehlgeschlagen", cls: "border-[#D87979]/25 bg-[#D87979]/15 text-[#a3201a]", icon: "x" },
+  done: { label: "Abgeschlossen", cls: "border-[#65A88A]/25 bg-[#65A88A]/15 text-[#007a3d]", icon: "check" },
+  running: { label: "Läuft", cls: "border-[#171815] bg-[#171815] text-white", icon: "spin" },
+  error: { label: "Fehlgeschlagen", cls: "border-[#ff5a4f]/25 bg-[#ff5a4f]/15 text-[#d90000]", icon: "x" },
   cancelled: { label: "Abgebrochen", cls: NEUTRAL, icon: "stop" },
 };
 const UNKNOWN = { label: "Unbekannt", cls: NEUTRAL, icon: "dash" as GlyphKind };
@@ -57,7 +57,7 @@ function Result({ findings }: { findings: number | null }) {
   if (findings === null || findings === undefined)
     return <span className="text-[var(--tba-text-2,#46464a)]"><span aria-hidden="true">–</span><span className="sr-only">Kein Ergebnis</span></span>;
   if (findings === 0) return <span className="text-[var(--tba-text-2,#46464a)]">Keine Hinweise</span>;
-  return <span className="inline-flex whitespace-nowrap rounded-full bg-[#D6A45F]/15 px-2.5 py-0.5 text-[13px] font-medium text-[#7a4f00]">{findings} {findings === 1 ? "Hinweis" : "Hinweise"}</span>;
+  return <span className="inline-flex whitespace-nowrap rounded-full bg-[#ff9500]/15 px-2.5 py-0.5 text-[13px] font-medium text-[#b34700]">{findings} {findings === 1 ? "Hinweis" : "Hinweise"}</span>;
 }
 
 export default function LatestAnalysesTable({ rows, className = "" }: { rows: OverviewLatestAnalysis[]; className?: string }) {
@@ -67,7 +67,7 @@ export default function LatestAnalysesTable({ rows, className = "" }: { rows: Ov
       variant="flat"
       className={className}
       action={
-        <Link href="/admin/analyses" className={`rounded text-sm font-medium text-[#6b6153] transition-colors hover:text-[var(--tba-cream,#151414)] ${focusRing}`}>
+        <Link href="/admin/analyses" className={`rounded text-sm font-medium text-[#6b6153] transition-colors hover:text-[var(--tba-cream,#171815)] ${focusRing}`}>
           Alle Analysen <span aria-hidden="true">→</span>
         </Link>
       }
@@ -78,7 +78,7 @@ export default function LatestAnalysesTable({ rows, className = "" }: { rows: Ov
         <div role="region" aria-label="Letzte Analysen" tabIndex={0} className={`-mx-5 overflow-x-auto tba-scroll-x px-2 ${focusRing}`}>
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[rgba(21,20,20,.1)] bg-[#f6f3ee] text-[13px] uppercase tracking-wide text-[var(--tba-text-2,#46464a)]">
+              <tr className="border-b border-[rgba(23,24,21,.1)] bg-[#f4efe6] text-[13px] uppercase tracking-wide text-[var(--tba-text-2,#46464a)]">
                 <th scope="col" className="px-3 py-2.5 font-semibold">Projekt</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">Organisation</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">Status</th>
@@ -86,12 +86,12 @@ export default function LatestAnalysesTable({ rows, className = "" }: { rows: Ov
                 <th scope="col" className="px-3 py-2.5 font-semibold">Ergebnis</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(21,20,20,.08)]">
+            <tbody className="divide-y divide-[rgba(23,24,21,.08)]">
               {rows.map(r => {
                 const s = STATUS[r.status] ?? UNKNOWN;
                 return (
                   <tr key={r.id} className="tba-row">
-                    <th scope="row" className="max-w-[150px] truncate px-3 py-3 text-left font-medium text-[var(--tba-text,#151414)]" title={r.projectName}>{r.projectName}</th>
+                    <th scope="row" className="max-w-[150px] truncate px-3 py-3 text-left font-medium text-[var(--tba-text,#171815)]" title={r.projectName}>{r.projectName}</th>
                     <td className="max-w-[140px] truncate px-3 py-3 text-[var(--tba-text-2,#46464a)]" title={r.orgName}>{r.orgName}</td>
                     <td className="px-3 py-3">
                       <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[13px] font-semibold ${s.cls}`}>

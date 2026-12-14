@@ -28,9 +28,9 @@ type Status = "loading" | "ready" | "error" | "hidden";
 const REFRESH_MS = 120_000;
 
 const SEVERITY_META: Record<Severity, { label: string; dot: string; badge: string }> = {
-  critical: { label: "Kritisch", dot: "bg-[#c0463d]", badge: "bg-[#D87979]" },
-  warning: { label: "Warnung", dot: "bg-[#b97a0c]", badge: "bg-[#D6A45F]" },
-  info: { label: "Info", dot: "bg-[#8f836f]", badge: "bg-[#CBBFAE]" },
+  critical: { label: "Kritisch", dot: "bg-[#d90000]", badge: "bg-[#ff5a4f]" },
+  warning: { label: "Warnung", dot: "bg-[#ff9500]", badge: "bg-[#ff9500]" },
+  info: { label: "Info", dot: "bg-[#ccc3b3]", badge: "bg-[#ccc3b3]" },
 };
 
 const SEVERITIES: Severity[] = ["critical", "warning", "info"];
@@ -150,7 +150,7 @@ export default function AlertBell() {
         {showBadge && topSeverity && (
           <span
             aria-hidden="true"
-            className={`absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full text-[13px] font-bold leading-4 text-[#151414] text-center ${SEVERITY_META[topSeverity].badge}`}
+            className={`absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full text-[13px] font-bold leading-4 text-[#171815] text-center ${SEVERITY_META[topSeverity].badge}`}
           >
             {total > 99 ? "99+" : total}
           </span>
@@ -165,8 +165,8 @@ export default function AlertBell() {
           tabIndex={-1}
           className="tba-pop tba-light fixed left-3 right-3 top-[68px] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[380px] z-50 rounded-2xl border border-[var(--tba-border,#8c8b8e)] bg-[var(--tba-slate,#ffffff)] shadow-2xl outline-none overflow-hidden"
         >
-          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--tba-line,rgba(21,20,20,.08))]">
-            <span className="text-sm font-semibold text-[var(--tba-text,#151414)]">Benachrichtigungen</span>
+          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--tba-line,rgba(23,24,21,.08))]">
+            <span className="text-sm font-semibold text-[var(--tba-text,#171815)]">Benachrichtigungen</span>
             {status === "ready" && total > 0 && (
               <span className="flex items-center gap-2.5 text-[13px] text-[var(--tba-text-2,#46464a)]">
                 {SEVERITIES.filter(s => counts[s] > 0).map(s => (
@@ -206,9 +206,9 @@ export default function AlertBell() {
                         <Link
                           href={a.href}
                           onClick={() => setOpen(false)}
-                          className="block px-4 py-2.5 hover:bg-[var(--tba-hover,#f6f3ee)] focus:bg-[var(--tba-hover,#f6f3ee)] outline-none transition-colors"
+                          className="block px-4 py-2.5 hover:bg-[var(--tba-hover,#f4efe6)] focus:bg-[var(--tba-hover,#f4efe6)] outline-none transition-colors"
                         >
-                          <span className="block text-sm font-medium text-[var(--tba-text,#151414)]">{a.title}</span>
+                          <span className="block text-sm font-medium text-[var(--tba-text,#171815)]">{a.title}</span>
                           <span className="block text-[13px] text-[var(--tba-text-2,#46464a)] mt-0.5">{a.message}</span>
                           <span className="flex items-center gap-1.5 mt-1 text-[13px] text-[var(--tba-text-2,#46464a)]">
                             {a.orgName && <span className="truncate max-w-[200px]">{a.orgName}</span>}
@@ -223,11 +223,11 @@ export default function AlertBell() {
               );
             })}
           </div>
-          <div className="border-t border-[var(--tba-line,rgba(21,20,20,.08))] px-4 py-2.5 text-center">
+          <div className="border-t border-[var(--tba-line,rgba(23,24,21,.08))] px-4 py-2.5 text-center">
             <Link
               href="/admin/alerts"
               onClick={() => setOpen(false)}
-              className="text-sm font-medium text-[var(--tba-text,#151414)] underline underline-offset-2"
+              className="text-sm font-medium text-[var(--tba-text,#171815)] underline underline-offset-2"
             >
               Alle Meldungen verwalten
             </Link>

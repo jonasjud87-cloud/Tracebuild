@@ -3,19 +3,19 @@
    Abstände und Überschriften zurück, deshalb wird hier alles explizit gesetzt. */
 
 .page {
-  --bg: #f6f3ee;
+  --bg: #f4efe6;
   --card: #ffffff;
-  --surface: #efeae1;
-  --ink: #151414;
+  --surface: #e9e3d8;
+  --ink: #171815;
   --body: #46464a;
   --muted: #5a5a5f;
-  --line: rgba(21, 20, 20, 0.1);
+  --line: rgba(23, 24, 21, 0.1);
   --line-strong: rgba(156, 143, 123, 0.55);
   --accent: #6b6153;
-  --accent-soft: rgba(203, 191, 174, 0.28);
-  --ok: #157a4a;
-  --warn: #8a5a00;
-  --bad: #b42318;
+  --accent-soft: rgba(204, 195, 179, 0.28);
+  --ok: #007a3d;
+  --warn: #b34700;
+  --bad: #d90000;
   --bar-h: 56px;
   --header-h: var(--tbl-header-h, 72px);
 
@@ -45,8 +45,8 @@
 /* Kopf: dunkles Fotoband wie auf den Landing-Unterseiten (Datenschutz, Impressum) */
 .hero {
   background:
-    linear-gradient(90deg, rgba(21, 20, 20, 0.88) 0%, rgba(21, 20, 20, 0.55) 70%),
-    url(/landing/hero.png) center / cover no-repeat #151414;
+    linear-gradient(90deg, rgba(23, 24, 21, 0.88) 0%, rgba(23, 24, 21, 0.55) 70%),
+    url(/landing/hero.png) center / cover no-repeat #171815;
   color: #fff;
   padding: calc(var(--header-h) + clamp(40px, 8vh, 96px)) 0 clamp(56px, 9vh, 96px);
 }
@@ -69,7 +69,7 @@
 }
 .page .hero .pill {
   border-color: #9c8f7b;
-  color: #cbbfae;
+  color: #ccc3b3;
 }
 .page .meta {
   margin: 24px 0 0;
@@ -122,7 +122,7 @@
   border-radius: var(--radius, 28px);
   padding: 8px;
   background: var(--card);
-  box-shadow: 0 1px 2px rgba(21, 20, 20, 0.04), 0 10px 30px rgba(21, 20, 20, 0.07);
+  box-shadow: 0 1px 2px rgba(23, 24, 21, 0.04), 0 10px 30px rgba(23, 24, 21, 0.07);
   display: flex;
   flex-direction: column;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -131,7 +131,7 @@
 .tocCard:focus-within {
   transform: translateY(-3px);
   border-color: var(--line-strong);
-  box-shadow: 0 18px 44px rgba(21, 20, 20, 0.14);
+  box-shadow: 0 18px 44px rgba(23, 24, 21, 0.14);
 }
 .tocChapter {
   display: flex;
@@ -195,7 +195,7 @@
 .page a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px rgba(203, 191, 174, 0.55);
+  box-shadow: 0 0 0 6px rgba(204, 195, 179, 0.55);
 }
 
 /* Kapitelleiste: erscheint, sobald das Inhaltsverzeichnis aus dem Bild ist */
@@ -204,7 +204,7 @@
   inset: var(--header-h) 0 auto 0;
   z-index: 40;
   height: var(--bar-h);
-  background: rgba(246, 243, 238, 0.92);
+  background: rgba(244, 239, 230, 0.92);
   backdrop-filter: saturate(1.4) blur(10px);
   -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
@@ -274,7 +274,7 @@
   color: #fff;
 }
 .barChapters a[aria-current="true"] .barNum {
-  color: #cbbfae;
+  color: #ccc3b3;
 }
 .barNum {
   font-family: var(--font), "Helvetica Neue", Arial, sans-serif;
@@ -317,7 +317,7 @@
   margin-right: 12px;
   border-radius: 50%;
   background: var(--ink);
-  color: #cbbfae;
+  color: #ccc3b3;
   font-size: 0.6em;
   vertical-align: 0.2em;
   font-variant-numeric: tabular-nums;
@@ -383,8 +383,8 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #151414;
-  color: #cbbfae;
+  background: #171815;
+  color: #ccc3b3;
   font-family: var(--font), "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   font-size: 13px;
@@ -421,8 +421,8 @@
   height: auto;
   border-radius: var(--radius, 28px);
   border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(21, 20, 20, 0.06), 0 12px 32px -12px rgba(21, 20, 20, 0.22);
-  background: #151414;
+  box-shadow: 0 1px 2px rgba(23, 24, 21, 0.06), 0 12px 32px -12px rgba(23, 24, 21, 0.22);
+  background: #171815;
 }
 .narrow img {
   max-width: 520px;
@@ -618,15 +618,15 @@
   border-radius: var(--radius, 28px);
   background: var(--card);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 14px 36px -22px rgba(21, 20, 20, 0.3);
+  box-shadow: 0 14px 36px -22px rgba(23, 24, 21, 0.3);
 }
 .page .testphaseLabel {
   display: inline-block;
   margin: 0 0 10px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #151414;
-  color: #cbbfae;
+  background: #171815;
+  color: #ccc3b3;
   font-family: var(--font), "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   font-size: 13px;
@@ -651,7 +651,7 @@
   margin-top: 6px;
   padding: 12px 18px;
   border-radius: 999px;
-  background: #151414;
+  background: #171815;
   color: #ffffff;
   font-weight: 600;
   font-size: 16px;
@@ -661,7 +661,7 @@
 .testphaseCta:hover {
   background: #2e2e30;
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -12px rgba(21, 20, 20, 0.5);
+  box-shadow: 0 12px 24px -12px rgba(23, 24, 21, 0.5);
 }
 .testphaseCta:active {
   transform: translateY(0);
@@ -717,7 +717,7 @@
 .quickSteps a:focus-visible {
   transform: translateY(-4px);
   border-color: var(--accent);
-  box-shadow: 0 18px 36px -18px rgba(21, 20, 20, 0.35);
+  box-shadow: 0 18px 36px -18px rgba(23, 24, 21, 0.35);
 }
 .quickSteps a:active {
   transform: translateY(-1px);
@@ -728,8 +728,8 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #151414;
-  color: #cbbfae;
+  background: #171815;
+  color: #ccc3b3;
   font-family: var(--font), "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   font-size: 14px;
@@ -778,7 +778,7 @@
 /* Weitere Themen: abgesetzter, ruhigerer Bereich am Schluss */
 .more {
   margin-top: 24px;
-  background: #efeae1;
+  background: #e9e3d8;
   border-top: 1px solid var(--line);
 }
 .moreIntro {
@@ -828,7 +828,7 @@
 .sources > li:hover {
   transform: translateY(-3px);
   border-color: var(--line-strong);
-  box-shadow: 0 14px 30px -16px rgba(21, 20, 20, 0.3);
+  box-shadow: 0 14px 30px -16px rgba(23, 24, 21, 0.3);
 }
 .sources strong {
   font-family: var(--font), "Helvetica Neue", Arial, sans-serif;
