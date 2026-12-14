@@ -44,7 +44,7 @@ export default function CostOverview({
     <div className="space-y-5">
       {/* Header row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="tba-card bg-white border border-[#cbbfae]/30 rounded-2xl p-5 sm:col-span-1">
+        <div className="tba-card bg-white border border-[#ccc3b3]/30 rounded-2xl p-5 sm:col-span-1">
           <p className="text-[13px] font-semibold text-[#46464a] uppercase tracking-widest mb-1">
             Gesamtkosten — {fmtMonth(currentMonth)}
           </p>
@@ -61,12 +61,12 @@ export default function CostOverview({
 
         <div className="tba-glass rounded-2xl p-5">
           <p className="text-[13px] font-semibold text-[#46464a] uppercase tracking-widest mb-1">Budget verbleibend</p>
-          <p className={`text-2xl font-bold tabular-nums ${budgetRemaining < 0 ? "text-[#d90000]" : "text-[#151414]"}`}>
+          <p className={`text-2xl font-bold tabular-nums ${budgetRemaining < 0 ? "text-[#d90000]" : "text-[#171815]"}`}>
             {chf(Math.max(budgetRemaining, 0))}
           </p>
-          <div className="mt-2.5 h-2 bg-[#cbbfae]/30 rounded-full overflow-hidden">
+          <div className="mt-2.5 h-2 bg-[#ccc3b3]/30 rounded-full overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all ${budgetPct >= 90 ? "bg-[#d90000]" : budgetPct >= 70 ? "bg-[#ff9500]" : "bg-[#151414]"}`}
+              className={`h-full rounded-full transition-all ${budgetPct >= 90 ? "bg-[#d90000]" : budgetPct >= 70 ? "bg-[#ff9500]" : "bg-[#171815]"}`}
               style={{ width: `${budgetPct}%` }}
             />
           </div>
@@ -77,13 +77,13 @@ export default function CostOverview({
 
         <div className="tba-glass rounded-2xl p-5">
           <p className="text-[13px] font-semibold text-[#46464a] uppercase tracking-widest mb-1">Vormonat</p>
-          <p className="text-2xl font-bold text-[#151414] tabular-nums">{chf(prevMonthTotal)}</p>
+          <p className="text-2xl font-bold text-[#171815] tabular-nums">{chf(prevMonthTotal)}</p>
           <p className="text-[13px] text-[#46464a] mt-1">abgeschlossen (Final)</p>
           <div className="mt-2.5 flex items-center gap-1.5">
             <span className={`text-[13px] font-semibold px-2 py-0.5 rounded-full ${
               change
-                ? change.positive ? "bg-[#00a651] text-[#151414]" : "bg-[#d90000] text-[#ffffff]"
-                : "bg-[rgba(21,20,20,0.08)] text-[#5f5f64]"
+                ? change.positive ? "bg-[#00a651] text-[#171815]" : "bg-[#d90000] text-[#ffffff]"
+                : "bg-[rgba(23,24,21,0.08)] text-[#5f5f64]"
             }`}>
               {change ? change.pct : "—"}
             </span>
@@ -95,9 +95,9 @@ export default function CostOverview({
       {/* Breakdown cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {breakdownCards.map(card => (
-          <div key={card.key} className="bg-white border border-[rgba(21,20,20,0.08)] rounded-xl p-4">
+          <div key={card.key} className="bg-white border border-[rgba(23,24,21,0.08)] rounded-xl p-4">
             <p className="text-[13px] font-semibold text-[#46464a] uppercase tracking-widest mb-1">{card.label}</p>
-            <p className="text-base font-bold text-[#151414] tabular-nums">{chf(card.value)}</p>
+            <p className="text-base font-bold text-[#171815] tabular-nums">{chf(card.value)}</p>
             <p className="text-[13px] text-[#46464a] mt-0.5 tabular-nums">
               {totalThisMonth > 0 ? ((card.value / totalThisMonth) * 100).toFixed(0) : "0"} %
             </p>
@@ -108,7 +108,7 @@ export default function CostOverview({
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
         <div className="lg:col-span-3 tba-glass rounded-2xl p-5">
-          <h4 className="text-sm font-semibold text-[#151414] mb-4">6-Monats-Verlauf</h4>
+          <h4 className="text-sm font-semibold text-[#171815] mb-4">6-Monats-Verlauf</h4>
           <div className="space-y-2.5">
             {monthlyTotals.map(mt => {
               const isCurrent = mt.month === currentMonth;
@@ -123,7 +123,7 @@ export default function CostOverview({
                       className="h-full rounded-md transition-all"
                       style={{
                         width: `${barPct}%`,
-                        backgroundColor: isCurrent ? "#151414" : "#cbbfae",
+                        backgroundColor: isCurrent ? "#171815" : "#ccc3b3",
                       }}
                     />
                   </div>
@@ -141,7 +141,7 @@ export default function CostOverview({
         </div>
 
         <div className="lg:col-span-2 tba-glass rounded-2xl p-5">
-          <h4 className="text-sm font-semibold text-[#151414] mb-4">Kosten pro Organisation</h4>
+          <h4 className="text-sm font-semibold text-[#171815] mb-4">Kosten pro Organisation</h4>
           {costs.length === 0 ? (
             <p className="text-sm text-[#46464a] text-center py-4">Keine Daten</p>
           ) : (
@@ -153,15 +153,15 @@ export default function CostOverview({
                   <div key={c.orgId} className="space-y-1">
                     <div className="flex items-center gap-2 justify-between">
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-5 h-5 rounded-md bg-[#cbbfae]/30 flex items-center justify-center flex-shrink-0">
+                        <div className="w-5 h-5 rounded-md bg-[#ccc3b3]/30 flex items-center justify-center flex-shrink-0">
                           <span className="text-[8px] font-bold text-[#5f5f64]">{initials}</span>
                         </div>
-                        <span className="text-sm font-medium text-[#151414] truncate">{c.orgName}</span>
+                        <span className="text-sm font-medium text-[#171815] truncate">{c.orgName}</span>
                       </div>
-                      <span className="text-sm font-semibold text-[#151414] tabular-nums flex-shrink-0">{chf(c.totalCost)}</span>
+                      <span className="text-sm font-semibold text-[#171815] tabular-nums flex-shrink-0">{chf(c.totalCost)}</span>
                     </div>
-                    <div className="h-1.5 bg-[#cbbfae]/30 rounded-full overflow-hidden">
-                      <div className="h-full rounded-full" style={{ width: `${barPct}%`, backgroundColor: "#151414" }} />
+                    <div className="h-1.5 bg-[#ccc3b3]/30 rounded-full overflow-hidden">
+                      <div className="h-full rounded-full" style={{ width: `${barPct}%`, backgroundColor: "#171815" }} />
                     </div>
                   </div>
                 );

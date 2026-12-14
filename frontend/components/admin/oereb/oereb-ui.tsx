@@ -8,17 +8,17 @@ import { CATEGORY_INFO, categoryGroup, type CategoryCount, type DocumentCategory
 import type { AdminDocument, CantonOverview, CantonRelease, DocumentDecision, FilterRow } from "./types";
 
 export const STATUS: Record<string, { label: string; cls: string }> = {
-  imported: { label: "Importiert", cls: "border-transparent bg-[#00a651] text-[#151414]" },
-  pending: { label: "Offen", cls: "border-[rgba(21,20,20,0.15)] bg-[#cbbfae]/30 text-[#46464a]" },
-  rejected: { label: "Abgelehnt", cls: "border-[rgba(21,20,20,0.15)] bg-[#cbbfae]/30 text-[#46464a]" },
+  imported: { label: "Importiert", cls: "border-transparent bg-[#00a651] text-[#171815]" },
+  pending: { label: "Offen", cls: "border-[rgba(23,24,21,0.15)] bg-[#ccc3b3]/30 text-[#46464a]" },
+  rejected: { label: "Abgelehnt", cls: "border-[rgba(23,24,21,0.15)] bg-[#ccc3b3]/30 text-[#46464a]" },
   failed: { label: "Fehler", cls: "border-transparent bg-[#d90000] text-[#ffffff]" },
-  duplicate_manual: { label: "Von Hand erfasst", cls: "border-[rgba(21,20,20,0.15)] bg-[#cbbfae]/30 text-[#46464a]" },
-  removed: { label: "Entfernt", cls: "border-[rgba(21,20,20,0.15)] bg-[#cbbfae]/30 text-[#5f5f64]" },
-  review: { label: REVIEW_LABEL, cls: "border-[rgba(21,20,20,0.15)] bg-[#cbbfae]/30 text-[#46464a]" },
+  duplicate_manual: { label: "Von Hand erfasst", cls: "border-[rgba(23,24,21,0.15)] bg-[#ccc3b3]/30 text-[#46464a]" },
+  removed: { label: "Entfernt", cls: "border-[rgba(23,24,21,0.15)] bg-[#ccc3b3]/30 text-[#5f5f64]" },
+  review: { label: REVIEW_LABEL, cls: "border-[rgba(23,24,21,0.15)] bg-[#ccc3b3]/30 text-[#46464a]" },
 };
-export const SCAN_STATUS = { label: "Scan", cls: "border-transparent bg-[#ff9500] text-[#151414]" };
-export const CHECK_CLS = "border-transparent bg-[#ff9500] text-[#151414]";
-export const SKIPPED_CLS = "border-[rgba(21,20,20,0.12)] bg-[#f4efe6] text-[#5f5f64]";
+export const SCAN_STATUS = { label: "Scan", cls: "border-transparent bg-[#ff9500] text-[#171815]" };
+export const CHECK_CLS = "border-transparent bg-[#ff9500] text-[#171815]";
+export const SKIPPED_CLS = "border-[rgba(23,24,21,0.12)] bg-[#f4efe6] text-[#5f5f64]";
 
 /** Abzeichen: bewusst ausgelassene neutral mit Kategorie, echte Ablehnungen in Warnfarbe. */
 export function statusBadge(doc: AdminDocument, category: DocumentCategory): { label: string; cls: string } {
@@ -87,9 +87,9 @@ export const RULE_NUMBERS: { key: keyof ImportFilterRules; label: string }[] = [
   { key: "supersede_after_days", label: "Alte Adresse abgelöst nach Tagen" },
 ];
 
-export const INPUT = "rounded-lg border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#151414] placeholder:text-[#5f5f64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]";
-export const ACTION_BTN = "rounded-lg border border-[#8c8b8e] px-3 py-1.5 text-sm font-medium text-[#151414] transition-colors hover:bg-[#f4efe6] hover:text-[#151414] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]";
-export const PANEL = "rounded-2xl border border-[rgba(21,20,20,0.08)] bg-white";
+export const INPUT = "rounded-lg border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#171815] placeholder:text-[#5f5f64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]";
+export const ACTION_BTN = "rounded-lg border border-[#8c8b8e] px-3 py-1.5 text-sm font-medium text-[#171815] transition-colors hover:bg-[#f4efe6] hover:text-[#171815] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]";
+export const PANEL = "rounded-2xl border border-[rgba(23,24,21,0.08)] bg-white";
 export const TH = "px-3 py-2 text-right font-medium";
 export const TH_LEFT = "px-3 py-2 text-left font-medium";
 export const TD = "px-3 py-2 text-right tabular-nums";
@@ -112,7 +112,7 @@ export function CantonTable({ cantons, selected, onSelect }: { cantons: CantonOv
     <section aria-label="Kantone" className={`${PANEL} overflow-x-auto tba-scroll-x`}>
       <table className="w-full text-sm text-[#46464a]">
         <thead className="text-[#5f5f64]">
-          <tr className="bg-[#f4efe6] border-b border-[rgba(21,20,20,0.08)]">
+          <tr className="bg-[#f4efe6] border-b border-[rgba(23,24,21,0.08)]">
             <th scope="col" className={`${TH_LEFT}`}>Kanton</th>
             <th scope="col" className={`${TH_LEFT}`}>Freigabe</th>
             <th scope="col" className={`${TH_LEFT} hidden xl:table-cell`}>Eigene Regeln</th>
@@ -127,19 +127,19 @@ export function CantonTable({ cantons, selected, onSelect }: { cantons: CantonOv
         </thead>
         <tbody>
           {visible.map((c) => (
-            <tr key={c.canton} className={`tba-row transition-colors border-b border-[rgba(21,20,20,0.08)] last:border-0 ${c.canton === selected ? "tba-row--selected" : ""}`}>
+            <tr key={c.canton} className={`tba-row transition-colors border-b border-[rgba(23,24,21,0.08)] last:border-0 ${c.canton === selected ? "tba-row--selected" : ""}`}>
               <th scope="row" className="px-3 py-1 text-left font-normal">
                 <button
                   type="button"
                   aria-pressed={c.canton === selected}
                   onClick={() => onSelect(c.canton)}
-                  className="min-h-[28px] min-w-[44px] rounded-md px-2 text-left font-semibold text-[#5f5f64] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+                  className="min-h-[28px] min-w-[44px] rounded-md px-2 text-left font-semibold text-[#5f5f64] hover:text-[#171815] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
                 >
                   {c.canton}
                 </button>
               </th>
               <td className="px-3 py-2">
-                <span title={releaseText(c.release)} className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[13px] font-medium ${c.release.released ? "bg-[#00a651] text-[#151414]" : "bg-[#ff9500] text-[#151414]"}`}>
+                <span title={releaseText(c.release)} className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[13px] font-medium ${c.release.released ? "bg-[#00a651] text-[#171815]" : "bg-[#ff9500] text-[#171815]"}`}>
                   {c.release.released ? "Aktiv" : "Gestoppt"}
                 </span>
               </td>
@@ -156,8 +156,8 @@ export function CantonTable({ cantons, selected, onSelect }: { cantons: CantonOv
         </tbody>
       </table>
       {(hidden > 0 || showAll) && active.length > 0 && (
-        <div className="border-t border-[rgba(21,20,20,0.08)] px-3 py-2 text-center">
-          <button type="button" onClick={() => setShowAll((v) => !v)} className="text-sm font-medium text-[#46464a] underline underline-offset-2 hover:text-[#151414]">
+        <div className="border-t border-[rgba(23,24,21,0.08)] px-3 py-2 text-center">
+          <button type="button" onClick={() => setShowAll((v) => !v)} className="text-sm font-medium text-[#46464a] underline underline-offset-2 hover:text-[#171815]">
             {showAll ? "Nur Kantone mit Aktivität zeigen" : `Alle ${cantons.length} Kantone zeigen (${hidden} ohne Aktivität)`}
           </button>
         </div>
@@ -187,16 +187,16 @@ function RuleRow({ label, values, query }: { label: string; values: string[]; qu
   const shown = all || query ? hits : hits.slice(0, CHIP_LIMIT);
   return (
     <div className="grid gap-x-5 gap-y-2 px-5 py-4 min-[900px]:grid-cols-[210px_minmax(0,1fr)]">
-      <dt className="text-sm font-semibold text-[#151414]">
+      <dt className="text-sm font-semibold text-[#171815]">
         {label} <span className="ml-1 font-normal tabular-nums text-[#5f5f64]">{values.length}</span>
       </dt>
       <dd className="flex flex-wrap items-start gap-1.5">
         {values.length === 0 && <span className="text-[13px] text-[#5f5f64]">keine</span>}
         {shown.map((v) => (
-          <span key={v} className="rounded-md bg-[#f4efe6] px-2 py-1 text-[13px] leading-tight text-[#151414]" style={{ overflowWrap: "anywhere" }}>{v}</span>
+          <span key={v} className="rounded-md bg-[#f4efe6] px-2 py-1 text-[13px] leading-tight text-[#171815]" style={{ overflowWrap: "anywhere" }}>{v}</span>
         ))}
         {!query && hits.length > CHIP_LIMIT && (
-          <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="rounded-md border border-[rgba(21,20,20,.25)] px-2 py-1 text-[13px] font-semibold leading-tight text-[#151414] hover:bg-[#151414] hover:text-white">
+          <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="rounded-md border border-[rgba(23,24,21,.25)] px-2 py-1 text-[13px] font-semibold leading-tight text-[#171815] hover:bg-[#171815] hover:text-white">
             {all ? "Weniger" : `+ ${hits.length - CHIP_LIMIT} weitere`}
           </button>
         )}
@@ -212,18 +212,18 @@ export function RulesPanel({ canton, rules, filters }: { canton: string; rules: 
   const label = (key: keyof ImportFilterRules) => RULE_LISTS.find((r) => r.key === key)?.label ?? key;
   const list = (key: keyof ImportFilterRules) => (rules[key] ?? []) as string[];
   const groups = RULE_GROUPS.filter((g) => !query || g.keys.some((k) => list(k).some((v) => v.toLowerCase().includes(query))));
-  const heading = "text-base font-bold text-[#151414]";
+  const heading = "text-base font-bold text-[#171815]";
 
   return (
     <div className="space-y-4">
       {!query && (
         <section className={`${PANEL} overflow-hidden`}>
           <h2 className={`${heading} px-5 pt-4`}>Grenzwerte</h2>
-          <dl className="mt-3 grid grid-cols-2 gap-px border-t border-[rgba(21,20,20,.09)] bg-[rgba(21,20,20,.09)] min-[900px]:grid-cols-5">
+          <dl className="mt-3 grid grid-cols-2 gap-px border-t border-[rgba(23,24,21,.09)] bg-[rgba(23,24,21,.09)] min-[900px]:grid-cols-5">
             {RULE_NUMBERS.map(({ key, label }) => (
               <div key={key} className="flex flex-col justify-between gap-2 bg-white px-4 py-3">
                 <dt className="text-[13px] leading-snug text-[#5f5f64]">{key === "max_pdf_bytes" ? "Höchste Grösse je PDF" : label}</dt>
-                <dd className="text-xl font-extrabold tabular-nums text-[#151414]">{ruleNumber(key, rules[key])}</dd>
+                <dd className="text-xl font-extrabold tabular-nums text-[#171815]">{ruleNumber(key, rules[key])}</dd>
               </div>
             ))}
           </dl>
@@ -237,8 +237,8 @@ export function RulesPanel({ canton, rules, filters }: { canton: string; rules: 
 
       {groups.map((group) => (
         <section key={group.title} className={`${PANEL} overflow-hidden`}>
-          <h2 className={`${heading} border-b border-[rgba(21,20,20,.09)] px-5 py-3`}>{group.title}</h2>
-          <dl className="divide-y divide-[rgba(21,20,20,.09)]">
+          <h2 className={`${heading} border-b border-[rgba(23,24,21,.09)] px-5 py-3`}>{group.title}</h2>
+          <dl className="divide-y divide-[rgba(23,24,21,.09)]">
             {group.keys.map((key) => <RuleRow key={key} label={label(key)} values={list(key)} query={query} />)}
           </dl>
         </section>
@@ -249,19 +249,19 @@ export function RulesPanel({ canton, rules, filters }: { canton: string; rules: 
         <h2 className={heading}>Anpassungen in der Datenbank</h2>
         <p className="mt-1 text-sm text-[#5f5f64]">Geändert werden diese Zeilen per SQL.</p>
         {rows.length === 0 ? (
-          <p className="mt-3 text-sm text-[#151414]">Keine: Es gilt der Standard im Code.</p>
+          <p className="mt-3 text-sm text-[#171815]">Keine: Es gilt der Standard im Code.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-[rgba(21,20,20,.09)]">
+          <ul className="mt-3 divide-y divide-[rgba(23,24,21,.09)]">
             {rows.map((row) => (
               <li key={row.scope} className="py-2 text-sm">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <strong className="text-[#151414]">{row.scope}</strong>
+                  <strong className="text-[#171815]">{row.scope}</strong>
                   <span className="rounded-full bg-[#f4efe6] px-2.5 py-0.5 text-[12px] font-semibold text-[#46464a]">{row.active ? "aktiv" : "inaktiv, zählt nicht"}</span>
                   {row.updated_at && <span className="text-[13px] text-[#5f5f64]">Stand {formatDate(row.updated_at)}</span>}
                 </div>
                 {row.note && <p className="mt-1 text-[#5f5f64]">{row.note}</p>}
                 <details className="mt-1">
-                  <summary className="cursor-pointer text-[13px] font-semibold text-[#151414]">Inhalt anzeigen</summary>
+                  <summary className="cursor-pointer text-[13px] font-semibold text-[#171815]">Inhalt anzeigen</summary>
                   <code className="mt-1 block rounded-md bg-[#f4efe6] p-3 text-[13px]" style={{ overflowWrap: "anywhere" }}>{JSON.stringify(row.rules)}</code>
                 </details>
               </li>
@@ -280,13 +280,13 @@ export function CategorySummary({ categories, truncated }: { categories: Categor
   const open = sum("open");
   return (
     <section aria-label="Einteilung der Dokumente im ganzen Kanton" className={`${PANEL} overflow-hidden`}>
-      <div className="grid md:grid-cols-[180px_180px_minmax(0,1fr)] md:divide-x divide-[rgba(21,20,20,.09)]">
+      <div className="grid md:grid-cols-[180px_180px_minmax(0,1fr)] md:divide-x divide-[rgba(23,24,21,.09)]">
         <div className="px-5 py-4">
           <p className="text-[32px] font-extrabold leading-none tabular-nums text-[#007a3d]">{sum("imported")}</p>
           <p className="mt-1.5 text-sm text-[#46464a]">Importiert{open > 0 ? `, ${open} offen` : ""}</p>
         </div>
         <div className={`px-5 py-4 ${check > 0 ? "bg-[#ffe7bf]" : ""}`} title={CATEGORY_INFO.check.hint}>
-          <p className={`text-[32px] font-extrabold leading-none tabular-nums ${check > 0 ? "text-[#b34700]" : "text-[#151414]"}`}>{check}</p>
+          <p className={`text-[32px] font-extrabold leading-none tabular-nums ${check > 0 ? "text-[#b34700]" : "text-[#171815]"}`}>{check}</p>
           <p className="mt-1.5 text-sm text-[#46464a]">Zu prüfen</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4">
@@ -297,13 +297,13 @@ export function CategorySummary({ categories, truncated }: { categories: Categor
           <ul className="flex min-w-0 flex-1 flex-wrap gap-1.5">
             {skipped.map((c) => (
               <li key={c.category} title={CATEGORY_INFO[c.category].hint} className="rounded-full bg-[#f4efe6] px-3 py-1 text-[13px] text-[#46464a]">
-                {c.label} <strong className="ml-1 tabular-nums text-[#151414]">{c.count}</strong>
+                {c.label} <strong className="ml-1 tabular-nums text-[#171815]">{c.count}</strong>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      {truncated && <p className="border-t border-[rgba(21,20,20,.09)] px-5 py-2 text-[13px] text-[#b34700]">Nicht alle Dokumente wurden gezählt: Die Zahlen sind Untergrenzen.</p>}
+      {truncated && <p className="border-t border-[rgba(23,24,21,.09)] px-5 py-2 text-[13px] text-[#b34700]">Nicht alle Dokumente wurden gezählt: Die Zahlen sind Untergrenzen.</p>}
     </section>
   );
 }
@@ -319,28 +319,28 @@ export function DocumentRow({ doc, category, busy, onDecide }: { doc: AdminDocum
     ...(typeof doc.ocr_cost_usd === "number" ? [["Lesekosten", `${Number(doc.ocr_cost_usd).toFixed(2)} USD`] as [string, string]] : []),
   ];
   const chip = "whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[12px] font-semibold";
-  const btn = "rounded-lg border border-[rgba(21,20,20,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#151414] transition-colors hover:border-[#151414] hover:bg-[#151414] hover:text-white disabled:pointer-events-none disabled:opacity-35";
+  const btn = "rounded-lg border border-[rgba(23,24,21,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white disabled:pointer-events-none disabled:opacity-35";
 
   return (
     <li className="grid gap-x-6 gap-y-3 px-5 py-4 min-[1100px]:grid-cols-[minmax(0,1fr)_auto] min-[1100px]:items-center">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           {href ? (
-            <a href={href} target="_blank" rel="noreferrer" className="mr-1 text-[15px] font-bold text-[#151414] underline-offset-4 hover:underline" style={{ overflowWrap: "anywhere" }}>
+            <a href={href} target="_blank" rel="noreferrer" className="mr-1 text-[15px] font-bold text-[#171815] underline-offset-4 hover:underline" style={{ overflowWrap: "anywhere" }}>
               {doc.title} <span aria-hidden="true" className="text-[#5f5f64]">↗</span>
             </a>
           ) : (
-            <span className="mr-1 text-[15px] font-bold text-[#151414]" style={{ overflowWrap: "anywhere" }}>{doc.title}</span>
+            <span className="mr-1 text-[15px] font-bold text-[#171815]" style={{ overflowWrap: "anywhere" }}>{doc.title}</span>
           )}
           <span className={`${chip} ${status.cls}`}>{status.label}</span>
-          {doc.manual_decision && <span className={`${chip} border-[#cbbfae]/40 bg-[#cbbfae]/30 text-[#5f5f64]`}>{DECISION_BADGE[doc.manual_decision]}</span>}
-          {doc.text_source === "ai_read" && <span className={`${chip} border-transparent bg-[#ff9500] text-[#151414]`}>{AI_READ_LABEL}</span>}
+          {doc.manual_decision && <span className={`${chip} border-[#ccc3b3]/40 bg-[#ccc3b3]/30 text-[#5f5f64]`}>{DECISION_BADGE[doc.manual_decision]}</span>}
+          {doc.text_source === "ai_read" && <span className={`${chip} border-transparent bg-[#ff9500] text-[#171815]`}>{AI_READ_LABEL}</span>}
         </div>
         <dl className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
           {facts.map(([label, value]) => (
             <div key={label} className="flex gap-1.5">
               <dt className="text-[#5f5f64]">{label}</dt>
-              <dd className="font-medium text-[#151414]">{value}</dd>
+              <dd className="font-medium text-[#171815]">{value}</dd>
             </div>
           ))}
         </dl>

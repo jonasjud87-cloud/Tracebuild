@@ -38,7 +38,7 @@ export default function PageHeader({ title, subtitle, actions, eyebrow, variant 
       <div className="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0 max-w-[640px]">
           {(eyebrow || hero) && (
-            <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#cbbfae]">{eyebrow ?? "Administration"}</p>
+            <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#ccc3b3]">{eyebrow ?? "Administration"}</p>
           )}
           <h1 className={`font-bold tracking-tight text-white ${hero ? "text-[32px] leading-[1.1] sm:text-[44px]" : "text-2xl sm:text-[32px] sm:leading-9"}`}>{title}</h1>
           {subtitle && <p className={`mt-2 text-white/85 ${hero ? "text-base sm:text-lg" : "text-[15px]"}`}>{subtitle}</p>}

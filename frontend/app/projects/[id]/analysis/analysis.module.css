@@ -1,19 +1,19 @@
 .toneOk {
   background: #ffffff;
-  border: 1px solid rgba(21, 20, 20, 0.08);
-  border-left: 4px solid #2f9e6a;
+  border: 1px solid rgba(23, 24, 21, 0.08);
+  border-left: 4px solid #00a651;
 }
 
 .toneFail {
   background: #ffffff;
-  border: 1px solid rgba(21, 20, 20, 0.08);
-  border-left: 4px solid #d6453d;
+  border: 1px solid rgba(23, 24, 21, 0.08);
+  border-left: 4px solid #d90000;
 }
 
 .toneWarn {
   background: #ffffff;
-  border: 1px solid rgba(21, 20, 20, 0.08);
-  border-left: 4px solid #d99a1f;
+  border: 1px solid rgba(23, 24, 21, 0.08);
+  border-left: 4px solid #ff9500;
 }
 
 .dot {
@@ -65,7 +65,7 @@ span.chipXs {
 }
 
 .closeBtn:hover {
-  background: rgba(21, 20, 20, 0.07);
+  background: rgba(23, 24, 21, 0.07);
   color: var(--ink);
 }
 
@@ -84,7 +84,7 @@ span.chipXs {
 }
 
 .iconBtn:hover {
-  background: rgba(21, 20, 20, 0.07);
+  background: rgba(23, 24, 21, 0.07);
 }
 
 .newType {
@@ -292,20 +292,20 @@ span.chipXs {
   text-align: left;
   color: var(--ink);
   background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(21, 20, 20, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(23, 24, 21, 0.14);
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .versionBtn:hover {
-  background: #f6f3ee;
+  background: #f4efe6;
   box-shadow: inset 0 0 0 1px rgba(156, 143, 123, 0.7);
   transform: translateY(-2px);
 }
 
 .versionBtn.versionActive {
-  background: #f6f3ee;
-  box-shadow: inset 0 0 0 2px #151414;
+  background: #f4efe6;
+  box-shadow: inset 0 0 0 2px #171815;
 }
 
 .versionNr {
@@ -338,7 +338,7 @@ span.chipXs {
 }
 
 .menuTrigger:hover {
-  background: rgba(21, 20, 20, 0.07);
+  background: rgba(23, 24, 21, 0.07);
   color: var(--ink);
 }
 
@@ -351,7 +351,7 @@ span.chipXs {
   padding: 4px;
   border-radius: var(--radius, 28px);
   background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(21, 20, 20, 0.1), 0 14px 30px rgba(21, 20, 20, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(23, 24, 21, 0.1), 0 14px 30px rgba(23, 24, 21, 0.16);
   animation: rise 0.2s ease;
 }
 
@@ -374,7 +374,7 @@ span.chipXs {
 }
 
 .menuItem:hover {
-  background: #fde7e5;
+  background: #ffdcd9;
 }
 
 .mainCol {
@@ -388,7 +388,7 @@ span.chipXs {
   border: 2px dashed rgba(107, 97, 83, 0.85);
   border-radius: var(--radius, 28px);
   text-align: center;
-  background: rgba(203, 191, 174, 0.12);
+  background: rgba(204, 195, 179, 0.12);
   transition: background 0.15s, border-color 0.15s;
 }
 
@@ -397,7 +397,7 @@ span.chipXs {
 }
 
 .dropzoneIdle:hover {
-  background: rgba(203, 191, 174, 0.28);
+  background: rgba(204, 195, 179, 0.28);
 }
 
 .dropzoneCompact {
@@ -406,8 +406,8 @@ span.chipXs {
 }
 
 .dropzoneOver {
-  border-color: #151414;
-  background: rgba(203, 191, 174, 0.4);
+  border-color: #171815;
+  background: rgba(204, 195, 179, 0.4);
 }
 
 .dropzone .bigTile {
@@ -480,8 +480,8 @@ span.chipXs {
   gap: 10px;
   padding: 6px 6px 6px 14px;
   border-radius: var(--radius, 28px);
-  background: #f6f3ee;
-  box-shadow: inset 0 0 0 1px rgba(21, 20, 20, 0.14);
+  background: #f4efe6;
+  box-shadow: inset 0 0 0 1px rgba(23, 24, 21, 0.14);
 }
 
 .fileIcon {
@@ -533,7 +533,7 @@ span.chipXs {
   gap: 10px;
   padding: 10px 16px;
   border-bottom: 1px solid var(--line);
-  background: #f6f3ee;
+  background: #f4efe6;
   color: var(--ink);
 }
 
@@ -691,7 +691,7 @@ select.previewSelect {
 }
 
 .stat.statActive {
-  box-shadow: 0 0 0 2px #151414;
+  box-shadow: 0 0 0 2px #171815;
 }
 
 .statHead {
@@ -972,7 +972,7 @@ select.previewSelect {
 .stat:hover,
 .check:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 0 1px rgba(156, 143, 123, 0.55), 0 18px 44px rgba(21, 20, 20, 0.14);
+  box-shadow: 0 0 0 1px rgba(156, 143, 123, 0.55), 0 18px 44px rgba(23, 24, 21, 0.14);
 }
 
 .folderCard:active,
@@ -982,7 +982,7 @@ select.previewSelect {
 
 .stat.statActive,
 .stat.statActive:hover {
-  box-shadow: 0 0 0 2px #151414, 0 18px 44px rgba(21, 20, 20, 0.14);
+  box-shadow: 0 0 0 2px #171815, 0 18px 44px rgba(23, 24, 21, 0.14);
 }
 
 .folderCard:focus-visible,
@@ -1024,9 +1024,9 @@ div.inlineRun {
   --body: rgba(255, 255, 255, 0.86);
   --muted: rgba(255, 255, 255, 0.7);
   color: #fff;
-  background: #151414;
-  border-color: #151414;
-  box-shadow: 0 14px 34px rgba(21, 20, 20, 0.22);
+  background: #171815;
+  border-color: #171815;
+  box-shadow: 0 14px 34px rgba(23, 24, 21, 0.22);
 }
 
 .stat.statActive.toneOk,

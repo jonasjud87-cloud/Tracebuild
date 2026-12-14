@@ -6,14 +6,14 @@ type ActivityCfg = { label: string; dot: string; text: string; bg: string };
 
 const cfg: Record<ActivityType, ActivityCfg> = {
   org_created:        { label: "Organisation erstellt",  dot: "bg-[#00a651]",  text: "text-[#007a3d]",  bg: "bg-[#007a3d]/10"  },
-  org_opened:         { label: "Organisation geöffnet",  dot: "bg-[#cbbfae]",   text: "text-[#5f5f64]",   bg: "bg-[#CBBFAE]/10"      },
-  org_edited:         { label: "Bearbeitet",             dot: "bg-[#cbbfae]",    text: "text-[#5f5f64]",    bg: "bg-[#cbbfae]/15"    },
-  org_closed:         { label: "Geschlossen",            dot: "bg-[#5f5f64]",    text: "text-[var(--tba-text-2,#46464a)]",    bg: "bg-[rgba(21,20,20,.06)]" },
-  org_archived:       { label: "Archiviert",             dot: "bg-[#46464a]",    text: "text-[#5f5f64]",    bg: "bg-[rgba(21,20,20,.06)]" },
+  org_opened:         { label: "Organisation geöffnet",  dot: "bg-[#ccc3b3]",   text: "text-[#5f5f64]",   bg: "bg-[#ccc3b3]/10"      },
+  org_edited:         { label: "Bearbeitet",             dot: "bg-[#ccc3b3]",    text: "text-[#5f5f64]",    bg: "bg-[#ccc3b3]/15"    },
+  org_closed:         { label: "Geschlossen",            dot: "bg-[#5f5f64]",    text: "text-[var(--tba-text-2,#46464a)]",    bg: "bg-[rgba(23,24,21,.06)]" },
+  org_archived:       { label: "Archiviert",             dot: "bg-[#46464a]",    text: "text-[#5f5f64]",    bg: "bg-[rgba(23,24,21,.06)]" },
   org_paused:         { label: "Pausiert",               dot: "bg-[#ff9500]",    text: "text-[#b34700]",    bg: "bg-[#ff9500]/10"    },
-  user_invited:       { label: "Benutzer eingeladen",    dot: "bg-[#cbbfae]",    text: "text-[#5f5f64]",    bg: "bg-[#CBBFAE]/10"   },
-  project_created:    { label: "Projekt erstellt",       dot: "bg-[#cbbfae]",    text: "text-[#5f5f64]",    bg: "bg-[#CBBFAE]/10"      },
-  plan_uploaded:      { label: "Plan hochgeladen",       dot: "bg-[#cbbfae]",    text: "text-[#5f5f64]",    bg: "bg-[#cbbfae]/10"   },
+  user_invited:       { label: "Benutzer eingeladen",    dot: "bg-[#ccc3b3]",    text: "text-[#5f5f64]",    bg: "bg-[#ccc3b3]/10"   },
+  project_created:    { label: "Projekt erstellt",       dot: "bg-[#ccc3b3]",    text: "text-[#5f5f64]",    bg: "bg-[#ccc3b3]/10"      },
+  plan_uploaded:      { label: "Plan hochgeladen",       dot: "bg-[#ccc3b3]",    text: "text-[#5f5f64]",    bg: "bg-[#ccc3b3]/10"   },
   analyse_started:    { label: "Analyse gestartet",      dot: "bg-[#ff9500]",    text: "text-[#b34700]",    bg: "bg-[#ff9500]/10"   },
   analyse_completed:  { label: "Analyse abgeschlossen",  dot: "bg-[#00a651]",  text: "text-[#007a3d]",  bg: "bg-[#007a3d]/10"  },
   report_created:     { label: "Bericht erstellt",       dot: "bg-[#00a651]",    text: "text-[#007a3d]",    bg: "bg-[#007a3d]/10"     },
@@ -36,10 +36,10 @@ interface Props { activities: Activity[] }
 export default function ActivityFeed({ activities }: Props) {
   return (
     <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
-      <div className="px-5 py-4 border-b border-[rgba(21,20,20,.1)] flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[var(--tba-text,#151414)]">Letzte Aktivitäten</h3>
+      <div className="px-5 py-4 border-b border-[rgba(23,24,21,.1)] flex items-center justify-between">
+        <h3 className="text-sm font-semibold text-[var(--tba-text,#171815)]">Letzte Aktivitäten</h3>
         {activities.length > 0 && (
-          <span className="text-[13px] font-semibold text-[#5f5f64] bg-[rgba(21,20,20,.05)] px-2 py-0.5 rounded-full tabular-nums">
+          <span className="text-[13px] font-semibold text-[#5f5f64] bg-[rgba(23,24,21,.05)] px-2 py-0.5 rounded-full tabular-nums">
             {activities.length}
           </span>
         )}
@@ -48,10 +48,10 @@ export default function ActivityFeed({ activities }: Props) {
       {activities.length === 0 ? (
         <div className="px-5 py-10 text-center">
           <p className="text-sm text-[var(--tba-text-2,#46464a)]">Noch keine Aktivitäten</p>
-          <p className="text-sm text-[#5f5f64] mt-1">Erstelle oder öffne eine Organisation</p>
+          <p className="text-sm text-[#5f5f64] mt-1">Erstellen oder öffnen Sie eine Organisation</p>
         </div>
       ) : (
-        <div className="divide-y divide-[rgba(21,20,20,.08)] max-h-[520px] overflow-y-auto scrollbar-light">
+        <div className="divide-y divide-[rgba(23,24,21,.08)] max-h-[520px] overflow-y-auto scrollbar-light">
           {activities.map(a => {
             const c = cfg[a.type];
             return (
@@ -60,7 +60,7 @@ export default function ActivityFeed({ activities }: Props) {
                   <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[var(--tba-text,#151414)] truncate">{a.orgName}</p>
+                  <p className="text-sm font-semibold text-[var(--tba-text,#171815)] truncate">{a.orgName}</p>
                   <p className={`text-sm font-medium mt-0.5 ${c.text}`}>{c.label}</p>
                   {(a.user || a.meta) && (
                     <p className="text-sm text-[#5f5f64] mt-0.5 truncate">

@@ -11,7 +11,7 @@ interface PageResponse {
   error: string | null;
 }
 
-const CARD = "rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white";
+const CARD = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
 
 export default function AuditLogView() {
   const [filters, setFilters] = useState<AuditFilterState>(EMPTY_FILTERS);
@@ -161,7 +161,7 @@ export default function AuditLogView() {
               <button
                 onClick={() => load(applied, nextCursor)}
                 disabled={loadingMore}
-                className="rounded-xl border border-[rgba(21,20,20,.2)] bg-white px-4 py-2.5 text-sm font-semibold text-[#151414] transition-colors hover:border-[#151414] hover:bg-[#151414] hover:text-white disabled:pointer-events-none disabled:opacity-40"
+                className="rounded-xl border border-[rgba(23,24,21,.2)] bg-white px-4 py-2.5 text-sm font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white disabled:pointer-events-none disabled:opacity-40"
               >
                 {loadingMore ? "Lade…" : "Mehr laden"}
               </button>

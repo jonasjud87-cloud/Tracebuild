@@ -16,10 +16,10 @@ export interface SystemStatusData {
 }
 
 const CFG: Record<Status, { label: string; text: string; pill: string }> = {
-  online: { label: "Online", text: "text-[#007a3d]", pill: "bg-[#00a651] text-[#151414]" },
-  degraded: { label: "Verlangsamt", text: "text-[#b34700]", pill: "bg-[#ff9500] text-[#151414]" },
+  online: { label: "Online", text: "text-[#007a3d]", pill: "bg-[#00a651] text-[#171815]" },
+  degraded: { label: "Verlangsamt", text: "text-[#b34700]", pill: "bg-[#ff9500] text-[#171815]" },
   offline: { label: "Offline", text: "text-[#d90000]", pill: "bg-[#d90000] text-[#ffffff]" },
-  unknown: { label: "Unbekannt", text: "text-[var(--tba-text-2,#46464a)]", pill: "bg-[rgba(21,20,20,.05)] text-[#46464a]" },
+  unknown: { label: "Unbekannt", text: "text-[var(--tba-text-2,#46464a)]", pill: "bg-[rgba(23,24,21,.05)] text-[#46464a]" },
 };
 
 function Icon({ status }: { status: Status }) {
@@ -33,8 +33,8 @@ function Icon({ status }: { status: Status }) {
 
 function overall(services: StatusService[]): { label: string; cls: string; status: Status } {
   if (services.some(s => s.status === "offline")) return { label: "Störung", cls: "bg-[#d90000] text-[#ffffff]", status: "offline" };
-  if (services.some(s => s.status !== "online")) return { label: "Eingeschränkt", cls: "bg-[#ff9500] text-[#151414]", status: "degraded" };
-  return { label: "Alle Systeme aktiv", cls: "bg-[#00a651] text-[#151414]", status: "online" };
+  if (services.some(s => s.status !== "online")) return { label: "Eingeschränkt", cls: "bg-[#ff9500] text-[#171815]", status: "degraded" };
+  return { label: "Alle Systeme aktiv", cls: "bg-[#00a651] text-[#171815]", status: "online" };
 }
 
 function formatLatency(ms: number) {
@@ -70,7 +70,7 @@ export default function SystemStatusCard({ data, className = "" }: { data: Syste
       {services.length === 0 ? (
         <p className="text-sm text-[var(--tba-text-2,#46464a)]">Keine Dienste gemeldet.</p>
       ) : (
-        <ul className="divide-y divide-[rgba(21,20,20,.08)]">
+        <ul className="divide-y divide-[rgba(23,24,21,.08)]">
           {services.map(s => {
             const st: Status = CFG[s.status] ? s.status : "unknown";
             const c = CFG[st];
@@ -78,7 +78,7 @@ export default function SystemStatusCard({ data, className = "" }: { data: Syste
               <li key={s.key} className="tba-row flex items-center gap-3 py-3">
                 <Icon status={st} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-[var(--tba-text,#151414)]">{s.name}</p>
+                  <p className="truncate text-sm font-medium text-[var(--tba-text,#171815)]">{s.name}</p>
                   {st !== "online" && s.note && <p className="truncate text-[13px] text-[var(--tba-text-2,#46464a)]">{s.note}</p>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">

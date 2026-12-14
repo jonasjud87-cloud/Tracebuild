@@ -1,18 +1,18 @@
 .wrap {
-  --card: #1c1b1b;
-  --text: #f6f3ee;
-  --muted: rgba(246, 243, 238, 0.66);
+  --card: #1c1d1a;
+  --text: #f4efe6;
+  --muted: rgba(244, 239, 230, 0.66);
   --line: rgba(255, 255, 255, 0.13);
   --tint: rgba(255, 255, 255, 0.06);
   --accent: #8ab4e8;
-  --ink: #cbbfae;
-  --on-ink: #151414;
-  --cream: #f6f3ee;
-  --sand: #cbbfae;
-  --ok: #5fd08a;
-  --warn: #ff8f8f;
-  --page-text: #151414;
-  --page-muted: rgba(21, 20, 20, 0.62);
+  --ink: #ccc3b3;
+  --on-ink: #171815;
+  --cream: #f4efe6;
+  --sand: #ccc3b3;
+  --ok: #2ee87f;
+  --warn: #ff5a4f;
+  --page-text: #171815;
+  --page-muted: rgba(23, 24, 21, 0.62);
   position: relative;
   padding: 92px clamp(24px, 3.4vw, 52px) 64px;
   max-width: 1360px;
@@ -34,7 +34,7 @@
 .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
 .badge[data-phase="live"]::before { background: var(--ok); }
 .badge[data-phase="beta"]::before { background: var(--accent); }
-.badge[data-phase="entwicklung"]::before { background: #c9a24a; }
+.badge[data-phase="entwicklung"]::before { background: #ff9500; }
 
 .kpiRow { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .kpiCard { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
@@ -81,7 +81,7 @@
 .rowMeta { margin-top: 6px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .rowActions { display: flex; gap: 6px; flex: none; align-items: center; }
 .status { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--tint); }
-.status[data-s="erledigt"] { background: rgba(47, 154, 90, 0.14); color: var(--ok); }
+.status[data-s="erledigt"] { background: rgba(0, 166, 81, 0.14); color: var(--ok); }
 .status[data-s="in_arbeit"] { background: rgba(59, 114, 184, 0.14); color: var(--accent); }
 .progress { height: 6px; border-radius: 999px; background: var(--tint); overflow: hidden; margin-bottom: 16px; }
 .progressBar { height: 100%; background: var(--ink); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -103,8 +103,8 @@ textarea.input { min-height: 84px; resize: vertical; }
 .latest th { text-align: left; font-weight: 600; color: var(--muted); padding: 6px 8px; }
 .latest td { padding: 8px; border-top: 1px solid var(--line); }
 .note { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
-.skeleton { height: 180px; border-radius: 22px; background: rgba(21, 20, 20, 0.06); }
-.avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #151414; flex: none; }
+.skeleton { height: 180px; border-radius: 22px; background: rgba(23, 24, 21, 0.06); }
+.avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #171815; flex: none; }
 .link { color: var(--accent); }
 
 
@@ -151,7 +151,7 @@ textarea.input { min-height: 84px; resize: vertical; }
 .roadName { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .roadWho { margin-top: 2px; font-size: 12px; color: var(--muted); }
 .datePill { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
-.datePill[data-late="true"] { color: var(--warn); border-color: rgba(255, 143, 143, 0.4); background: rgba(255, 143, 143, 0.1); }
+.datePill[data-late="true"] { color: var(--warn); border-color: rgba(255, 90, 79, 0.4); background: rgba(255, 90, 79, 0.1); }
 .roadEmpty { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 16px; background: var(--tint); color: var(--muted); font-size: 14px; }
 .roadEmpty svg { width: 22px; height: 22px; flex: none; }
 
@@ -163,7 +163,7 @@ textarea.input { min-height: 84px; resize: vertical; }
 .dot { position: relative; z-index: 1; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); border: 2px solid var(--line); color: var(--muted); }
 .dot svg { width: 18px; height: 18px; }
 .step[data-state="reached"] .dot { background: var(--sand); border-color: var(--sand); color: var(--on-ink); }
-.step[data-state="active"] .dot { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 5px rgba(203, 191, 174, 0.22); }
+.step[data-state="active"] .dot { background: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 5px rgba(204, 195, 179, 0.22); }
 .step[data-state="active"] .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--on-ink); }
 .stepName { font-size: 14px; font-weight: 600; }
 .step[data-state="planned"] .stepName { color: var(--muted); font-weight: 500; }
@@ -181,12 +181,12 @@ textarea.input { min-height: 84px; resize: vertical; }
   .roadGrid { grid-template-columns: 1fr; }
 }
 
-.head > .btnPrimary { background: #151414; border-color: #151414; color: #f6f3ee; }
+.head > .btnPrimary { background: #171815; border-color: #171815; color: #f4efe6; }
 .head > .btnPrimary:hover { background: #2e2e30; border-color: #2e2e30; }
 .formTop { background: var(--card); }
-.tRowImg { background-image: linear-gradient(90deg, rgba(21, 20, 20, 0.97) 0%, rgba(21, 20, 20, 0.86) 42%, rgba(21, 20, 20, 0.6) 100%), url("/landing/dashboard-building.jpg"); background-size: cover; background-position: right center; }
+.tRowImg { background-image: linear-gradient(90deg, rgba(23, 24, 21, 0.97) 0%, rgba(23, 24, 21, 0.86) 42%, rgba(23, 24, 21, 0.6) 100%), url("/landing/dashboard-building.jpg"); background-size: cover; background-position: right center; }
 .tRowImg:hover { background-color: transparent; }
-.banner { position: relative; padding: 28px; border-radius: 24px; border: 1px solid var(--line); overflow: hidden; background-color: var(--card); background-image: linear-gradient(90deg, rgba(21, 20, 20, 0.97) 0%, rgba(21, 20, 20, 0.84) 45%, rgba(21, 20, 20, 0.5) 100%), url("/landing/dashboard-building.jpg"); background-size: cover; background-position: right center; color: var(--text); }
+.banner { position: relative; padding: 28px; border-radius: 24px; border: 1px solid var(--line); overflow: hidden; background-color: var(--card); background-image: linear-gradient(90deg, rgba(23, 24, 21, 0.97) 0%, rgba(23, 24, 21, 0.84) 45%, rgba(23, 24, 21, 0.5) 100%), url("/landing/dashboard-building.jpg"); background-size: cover; background-position: right center; color: var(--text); }
 .banner .title { color: var(--text); }
 .banner .lead { color: var(--muted); }
 .banner .quick { margin-top: 20px; }

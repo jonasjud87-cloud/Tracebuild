@@ -1,12 +1,12 @@
 import type { SourceViewStatus } from "@/lib/norm-watch/types";
 
 export const STATUS_META: Record<SourceViewStatus, { label: string; pill: string }> = {
-  current: { label: "Aktuell", pill: "bg-[#00a651] text-[#151414]" },
-  update_available: { label: "Neue Fassung", pill: "bg-[#ff9500] text-[#151414]" },
-  missing: { label: "Fehlt", pill: "bg-[#ff9500] text-[#151414]" },
+  current: { label: "Aktuell", pill: "bg-[#00a651] text-[#171815]" },
+  update_available: { label: "Neue Fassung", pill: "bg-[#ff9500] text-[#171815]" },
+  missing: { label: "Fehlt", pill: "bg-[#ff9500] text-[#171815]" },
   error: { label: "Fehler", pill: "bg-[#d90000] text-[#ffffff]" },
-  unchecked: { label: "Ungeprüft", pill: "bg-[rgba(21,20,20,.06)] text-[#46464a]" },
-  disabled: { label: "Pausiert", pill: "bg-[rgba(21,20,20,.06)] text-[#46464a]" },
+  unchecked: { label: "Ungeprüft", pill: "bg-[rgba(23,24,21,.06)] text-[#46464a]" },
+  disabled: { label: "Pausiert", pill: "bg-[rgba(23,24,21,.06)] text-[#46464a]" },
 };
 
 export const PROVIDER_LABEL = { fedlex: "Fedlex SR", sg: "Gesetzessammlung SG, sGS" } as const;

@@ -4,7 +4,7 @@ import { ACTION_LABELS, EMPTY_FILTERS } from "./types";
 import type { AuditFilterState, OrgOption } from "./types";
 
 const FIELD =
-  "h-[42px] w-full rounded-xl border border-[#8c8b8e] bg-white px-3 text-sm text-[#151414] placeholder:text-[#5f5f64] focus:border-[#151414] focus:outline-none focus:ring-2 focus:ring-[rgba(203,191,174,.55)]";
+  "h-[42px] w-full rounded-xl border border-[#8c8b8e] bg-white px-3 text-sm text-[#171815] placeholder:text-[#5f5f64] focus:border-[#171815] focus:outline-none focus:ring-2 focus:ring-[rgba(204,195,179,.55)]";
 
 const RANGES: { label: string; days: number | null }[] = [
   { label: "Heute", days: 0 },
@@ -45,7 +45,7 @@ export default function AuditFilters({ value, orgs, exporting, canExport, onChan
     days === null ? !value.from && !value.to : value.from === isoDay(days) && value.to === isoDay(0);
 
   return (
-    <div className="rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white p-4">
+    <div className="rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div role="group" aria-label="Zeitraum" className="flex flex-wrap gap-1 rounded-xl bg-[#f4efe6] p-1">
           {RANGES.map(r => (
@@ -54,7 +54,7 @@ export default function AuditFilters({ value, orgs, exporting, canExport, onChan
               type="button"
               aria-pressed={rangeActive(r.days)}
               onClick={() => set(r.days === null ? { from: "", to: "" } : { from: isoDay(r.days), to: isoDay(0) })}
-              className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors ${rangeActive(r.days) ? "bg-[#151414] text-white" : "text-[#46464a] hover:bg-white"}`}
+              className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors ${rangeActive(r.days) ? "bg-[#171815] text-white" : "text-[#46464a] hover:bg-white"}`}
             >
               {r.label}
             </button>
@@ -64,7 +64,7 @@ export default function AuditFilters({ value, orgs, exporting, canExport, onChan
           type="button"
           onClick={onExport}
           disabled={exporting || !canExport}
-          className="h-[42px] rounded-xl bg-[#151414] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30] disabled:pointer-events-none disabled:opacity-40"
+          className="h-[42px] rounded-xl bg-[#171815] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30] disabled:pointer-events-none disabled:opacity-40"
         >
           {exporting ? "Exportiere…" : "CSV exportieren"}
         </button>
@@ -103,7 +103,7 @@ export default function AuditFilters({ value, orgs, exporting, canExport, onChan
       </div>
 
       {dirty && (
-        <button type="button" onClick={() => onChange(EMPTY_FILTERS)} className="mt-3 text-[13px] font-semibold text-[#151414] underline underline-offset-4">
+        <button type="button" onClick={() => onChange(EMPTY_FILTERS)} className="mt-3 text-[13px] font-semibold text-[#171815] underline underline-offset-4">
           Filter zurücksetzen
         </button>
       )}

@@ -13,7 +13,7 @@ interface TileProps {
 }
 
 const TONE_VALUE: Record<NonNullable<TileProps["tone"]>, string> = {
-  default: "text-[#151414]",
+  default: "text-[#171815]",
   warn: "text-[#b34700]",
   danger: "text-[#d90000]",
   accent: "text-[#5f5f64]",
@@ -25,20 +25,20 @@ function Tile({ label, value, note, tone = "default", onSelect, loading }: TileP
     <>
       <span className={`text-[13px] font-semibold uppercase tracking-widest ${tone === "dark" ? "text-white/80" : "text-[#46464a]"}`}>{label}</span>
       {loading ? (
-        <span className="mt-2 h-7 w-16 animate-pulse rounded bg-[rgba(21,20,20,.06)]" aria-hidden="true" />
+        <span className="mt-2 h-7 w-16 animate-pulse rounded bg-[rgba(23,24,21,.06)]" aria-hidden="true" />
       ) : (
         <span className={`mt-1.5 text-2xl font-bold tabular-nums tracking-tight ${TONE_VALUE[tone]}`}>{value}</span>
       )}
       {note && <span className={`mt-1 text-[13px] ${tone === "dark" ? "text-white/80" : "text-[#46464a]"}`}>{note}</span>}
     </>
   );
-  const cls = `flex flex-col items-start rounded-2xl border p-4 text-left ${tone === "dark" ? "border-[#151414] bg-[#151414]" : "border-[rgba(21,20,20,.08)] bg-white"}`;
+  const cls = `flex flex-col items-start rounded-2xl border p-4 text-left ${tone === "dark" ? "border-[#171815] bg-[#171815]" : "border-[rgba(23,24,21,.08)] bg-white"}`;
   if (!onSelect) return <div className={cls}>{body}</div>;
   return (
     <button
       type="button"
       onClick={onSelect}
-      className={`${cls} transition-colors ${tone === "dark" ? "hover:border-[#cbbfae] focus-visible:ring-[#cbbfae]" : "hover:border-[#cbbfae] focus-visible:ring-[#151414]"} focus:outline-none focus-visible:ring-2`}
+      className={`${cls} transition-colors ${tone === "dark" ? "hover:border-[#ccc3b3] focus-visible:ring-[#ccc3b3]" : "hover:border-[#ccc3b3] focus-visible:ring-[#171815]"} focus:outline-none focus-visible:ring-2`}
     >
       {body}
     </button>

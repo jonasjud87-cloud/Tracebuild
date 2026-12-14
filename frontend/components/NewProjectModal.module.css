@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(21, 20, 20, 0.55);
+  background: rgba(23, 24, 21, 0.55);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   animation: overlayIn 0.2s ease backwards;
@@ -33,8 +33,8 @@
   padding: 28px;
   border-radius: var(--radius, 28px);
   background: #ffffff;
-  border: 1px solid rgba(21, 20, 20, 0.08);
-  box-shadow: 0 30px 70px rgba(21, 20, 20, 0.3);
+  border: 1px solid rgba(23, 24, 21, 0.08);
+  box-shadow: 0 30px 70px rgba(23, 24, 21, 0.3);
   color-scheme: light;
   font-family: inherit;
   animation: dialogIn 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
@@ -53,7 +53,7 @@
   margin: 0 0 22px;
   font-size: 22px;
   font-weight: 800;
-  color: #151414;
+  color: #171815;
 }
 
 .form {
@@ -72,7 +72,7 @@
 .label {
   font-size: 14px;
   font-weight: 700;
-  color: #151414;
+  color: #171815;
 }
 
 .hint {
@@ -94,7 +94,7 @@
   border: 1px solid #8c8b8e;
   border-radius: var(--radius, 28px);
   background: #ffffff;
-  color: #151414;
+  color: #171815;
   font: inherit;
   font-size: 15px;
   outline: none;
@@ -106,13 +106,13 @@
 }
 
 .input:hover {
-  border-color: #151414;
+  border-color: #171815;
 }
 
 .input:focus-visible {
-  border-color: #151414;
-  outline: 2px solid #151414;
-  box-shadow: 0 0 0 6px rgba(203, 191, 174, 0.55);
+  border-color: #171815;
+  outline: 2px solid #171815;
+  box-shadow: 0 0 0 6px rgba(204, 195, 179, 0.55);
 }
 
 .select {
@@ -132,7 +132,7 @@
 }
 
 .divider {
-  border-top: 1px solid rgba(21, 20, 20, 0.08);
+  border-top: 1px solid rgba(23, 24, 21, 0.08);
   margin: 2px 0;
 }
 
@@ -140,7 +140,7 @@
   margin: -8px 0 0;
   font-size: 14px;
   line-height: 1.45;
-  color: #136a40;
+  color: #007a3d;
   overflow-wrap: anywhere;
 }
 
@@ -148,16 +148,16 @@
   margin: -8px 0 0;
   font-size: 14px;
   line-height: 1.45;
-  color: #7a4f00;
+  color: #b34700;
 }
 
 .error {
   padding: 10px 14px;
   border-radius: var(--radius, 28px);
-  border: 1px solid rgba(163, 32, 26, 0.35);
-  background: #fde7e5;
+  border: 1px solid rgba(217, 0, 0, 0.35);
+  background: #ffdcd9;
   font-size: 14px;
-  color: #a3201a;
+  color: #d90000;
 }
 
 .actions {
@@ -179,26 +179,26 @@
 }
 
 .cancel {
-  border: 1.5px solid #151414;
+  border: 1.5px solid #171815;
   background: #ffffff;
-  color: #151414;
+  color: #171815;
 }
 
 .cancel:hover {
-  background: #151414;
+  background: #171815;
   color: #ffffff;
 }
 
 .submit {
   border: 0;
-  background: #151414;
+  background: #171815;
   color: #ffffff;
 }
 
 .submit:hover:not(:disabled) {
   background: #2e2e30;
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -12px rgba(21, 20, 20, 0.5);
+  box-shadow: 0 12px 24px -12px rgba(23, 24, 21, 0.5);
 }
 
 .cancel:active,
@@ -207,16 +207,16 @@
 }
 
 .submit:disabled {
-  background: #efece6;
+  background: #e9e3d8;
   color: #6e6e73;
   cursor: not-allowed;
 }
 
 .cancel:focus-visible,
 .submit:focus-visible {
-  outline: 2px solid #151414;
+  outline: 2px solid #171815;
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px rgba(203, 191, 174, 0.55);
+  box-shadow: 0 0 0 5px rgba(204, 195, 179, 0.55);
 }
 
 @media (max-width: 480px) {

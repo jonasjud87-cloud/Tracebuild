@@ -31,7 +31,7 @@ interface Props {
   onClose: () => void;
 }
 
-const FIELD = "w-full rounded-xl border border-[#8c8b8e] bg-white px-3 py-2.5 text-sm text-[#151414] placeholder:text-[#5f5f64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414] disabled:opacity-60";
+const FIELD = "w-full rounded-xl border border-[#8c8b8e] bg-white px-3 py-2.5 text-sm text-[#171815] placeholder:text-[#5f5f64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815] disabled:opacity-60";
 const LABEL = "mb-1.5 block text-[13px] font-semibold uppercase tracking-wider text-[#5f5f64]";
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -143,7 +143,7 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
         aria-labelledby="ann-form-title"
         className="tba-pop max-h-full w-full max-w-xl overflow-y-auto tba-glass tba-glass--modal rounded-2xl p-6 "
       >
-        <h2 id="ann-form-title" className="mb-5 text-lg font-bold text-[#151414]">
+        <h2 id="ann-form-title" className="mb-5 text-lg font-bold text-[#171815]">
           {existing ? "Ankündigung bearbeiten" : "Neue Ankündigung"}
         </h2>
 
@@ -227,7 +227,7 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
                       setStartNow(e.target.checked);
                       if (!e.target.checked && !startsAt) setStartsAt(isoToLocalInput(new Date().toISOString()));
                     }}
-                    className="h-4 w-4 accent-[#151414]"
+                    className="h-4 w-4 accent-[#171815]"
                   />
                   Sofort
                 </label>
@@ -251,11 +251,11 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
 
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <label className="flex items-center gap-2 text-sm text-[#46464a]">
-              <input type="checkbox" checked={dismissible} disabled={saving} onChange={e => setDismissible(e.target.checked)} className="h-4 w-4 accent-[#151414]" />
+              <input type="checkbox" checked={dismissible} disabled={saving} onChange={e => setDismissible(e.target.checked)} className="h-4 w-4 accent-[#171815]" />
               Nutzer dürfen ausblenden
             </label>
             <label className="flex items-center gap-2 text-sm text-[#46464a]">
-              <input type="checkbox" checked={active} disabled={saving} onChange={e => setActive(e.target.checked)} className="h-4 w-4 accent-[#151414]" />
+              <input type="checkbox" checked={active} disabled={saving} onChange={e => setActive(e.target.checked)} className="h-4 w-4 accent-[#171815]" />
               Aktiv
             </label>
           </div>
@@ -276,14 +276,14 @@ export default function AnnouncementFormDialog({ existing, orgs, orgsLoading, sa
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="flex-1 rounded-xl border-[1.5px] border-[#151414] py-2.5 text-sm font-medium text-[#151414] hover:bg-[#151414] hover:text-white disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+              className="flex-1 rounded-xl border-[1.5px] border-[#171815] py-2.5 text-sm font-medium text-[#171815] hover:bg-[#171815] hover:text-white disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
             >
               Abbrechen
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 rounded-xl tba-btn bg-[#151414] hover:bg-[#2e2e30] py-2.5 text-sm font-semibold text-white disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+              className="flex-1 rounded-xl tba-btn bg-[#171815] hover:bg-[#2e2e30] py-2.5 text-sm font-semibold text-white disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
             >
               {saving ? "Speichern …" : existing ? "Änderungen speichern" : "Ankündigung erstellen"}
             </button>

@@ -47,9 +47,9 @@ const ROLE_LABELS: Record<UserRole, string> = {
 
 const ROLE_STYLE: Record<UserRole, string> = {
   super_admin:     "bg-[#d90000] text-[#ffffff]",
-  org_admin:       "bg-[#ff9500] text-[#151414]",
-  project_manager: "bg-[#cbbfae]/30 text-[#5f5f64]",
-  member:          "bg-[rgba(21,20,20,0.08)] text-[#46464a]",
+  org_admin:       "bg-[#ff9500] text-[#171815]",
+  project_manager: "bg-[#ccc3b3]/30 text-[#5f5f64]",
+  member:          "bg-[rgba(23,24,21,0.08)] text-[#46464a]",
 };
 
 const ASSIGNABLE_ROLES: UserRole[] = ["org_admin", "project_manager", "member"];
@@ -85,12 +85,12 @@ function ConfirmModal({
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="tba-glass tba-glass--modal rounded-2xl tbb-rise w-full max-w-sm p-7">
-        <h3 className="text-base font-bold text-[#151414] text-center mb-2">{title}</h3>
+        <h3 className="text-base font-bold text-[#171815] text-center mb-2">{title}</h3>
         <p className="text-sm text-[#46464a] text-center mb-6">{description}</p>
         <div className="flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 border border-[#8c8b8e] rounded-xl py-2.5 text-sm font-medium text-[#151414] hover:bg-[#f4efe6] transition-colors"
+            className="flex-1 border border-[#8c8b8e] rounded-xl py-2.5 text-sm font-medium text-[#171815] hover:bg-[#f4efe6] transition-colors"
           >
             Abbrechen
           </button>
@@ -145,10 +145,10 @@ function InviteModal({
   }
 
   const iCls = [
-    "w-full rounded-xl px-3 py-2.5 text-sm text-[#151414]",
+    "w-full rounded-xl px-3 py-2.5 text-sm text-[#171815]",
     "bg-white border border-[#8c8b8e]",
     "placeholder:text-[#5f5f64]",
-    "focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414]",
+    "focus:outline-none focus:ring-2 focus:ring-[#ccc3b3]/55 focus:border-[#171815]",
     "transition-colors",
   ].join(" ");
 
@@ -158,7 +158,7 @@ function InviteModal({
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="tba-glass tba-glass--modal rounded-2xl tbb-rise w-full max-w-sm p-7">
-        <h3 className="text-base font-bold text-[#151414] mb-5">Mitglied einladen</h3>
+        <h3 className="text-base font-bold text-[#171815] mb-5">Mitglied einladen</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-semibold text-[#5f5f64] mb-1.5">Name</label>
@@ -200,14 +200,14 @@ function InviteModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 border border-[#8c8b8e] rounded-xl py-2.5 text-sm font-medium text-[#151414] hover:bg-[#f4efe6] transition-colors"
+              className="flex-1 border border-[#8c8b8e] rounded-xl py-2.5 text-sm font-medium text-[#171815] hover:bg-[#f4efe6] transition-colors"
             >
               Abbrechen
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 bg-[#151414] hover:bg-[#2e2e30] text-white rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50 transition-colors"
+              className="flex-1 bg-[#171815] hover:bg-[#2e2e30] text-white rounded-xl py-2.5 text-sm font-semibold disabled:opacity-50 transition-colors"
             >
               {loading ? "Senden…" : "Einladen"}
             </button>
@@ -294,9 +294,9 @@ function MembersPanel({
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[13px] font-semibold text-[#46464a] uppercase tracking-widest">Mitglieder</p>
-            <h3 className="text-base font-bold text-[#151414] mt-0.5">{project.name}</h3>
+            <h3 className="text-base font-bold text-[#171815] mt-0.5">{project.name}</h3>
           </div>
-          <button onClick={onClose} aria-label="Schliessen" className="text-[#5f5f64] hover:text-[#151414] transition-colors">
+          <button onClick={onClose} aria-label="Schliessen" className="text-[#5f5f64] hover:text-[#171815] transition-colors">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <path d="M2 2L16 16M16 2L2 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
@@ -309,7 +309,7 @@ function MembersPanel({
             <select
               value={selectedUserId}
               onChange={e => setSelectedUserId(e.target.value)}
-              className="flex-1 rounded-xl px-3 py-2 text-sm text-[#151414] bg-white border border-[#8c8b8e] focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414] transition-colors appearance-none"
+              className="flex-1 rounded-xl px-3 py-2 text-sm text-[#171815] bg-white border border-[#8c8b8e] focus:outline-none focus:ring-2 focus:ring-[#ccc3b3]/55 focus:border-[#171815] transition-colors appearance-none"
             >
               <option value="">Mitglied hinzufügen…</option>
               {available.map(u => (
@@ -319,7 +319,7 @@ function MembersPanel({
             <button
               onClick={addMember}
               disabled={!selectedUserId || adding}
-              className="px-4 py-2 bg-[#151414] hover:bg-[#2e2e30] text-white text-sm font-semibold rounded-xl disabled:opacity-40 transition-colors"
+              className="px-4 py-2 bg-[#171815] hover:bg-[#2e2e30] text-white text-sm font-semibold rounded-xl disabled:opacity-40 transition-colors"
             >
               +
             </button>
@@ -336,9 +336,9 @@ function MembersPanel({
         ) : (
           <div className="space-y-2">
             {members.map(m => (
-              <div key={m.user_id} className="flex items-center justify-between bg-white rounded-xl px-4 py-3 border border-[rgba(21,20,20,0.08)]">
+              <div key={m.user_id} className="flex items-center justify-between bg-white rounded-xl px-4 py-3 border border-[rgba(23,24,21,0.08)]">
                 <div>
-                  <p className="text-sm font-medium text-[#151414]">{m.users?.email ?? m.user_id}</p>
+                  <p className="text-sm font-medium text-[#171815]">{m.users?.email ?? m.user_id}</p>
                   <RoleBadge role={(m.users?.role ?? "member") as UserRole} />
                 </div>
                 <button
@@ -369,7 +369,7 @@ function Toast({ message, onDone }: { message: string; onDone: () => void }) {
   }, [onDone]);
 
   return (
-    <div className="fixed bottom-6 right-6 z-[60] bg-white border border-[rgba(21,20,20,0.08)] text-[#151414] text-sm px-5 py-3 rounded-2xl shadow-2xl tbb-rise">
+    <div className="fixed bottom-6 right-6 z-[60] bg-white border border-[rgba(23,24,21,0.08)] text-[#171815] text-sm px-5 py-3 rounded-2xl shadow-2xl tbb-rise">
       {message}
     </div>
   );
@@ -481,7 +481,7 @@ export default function OrgAdminPage() {
   if (authorized === null) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#cbbfae]/60 border-t-[#151414] rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#ccc3b3]/60 border-t-[#171815] rounded-full animate-spin" />
       </div>
     );
   }
@@ -535,7 +535,7 @@ export default function OrgAdminPage() {
       )}
 
       {/* Header */}
-      <header className="tba-onblack bg-[#151414] border-b border-[rgba(255,255,255,0.12)] sticky top-0 z-10">
+      <header className="tba-onblack bg-[#171815] border-b border-[rgba(255,255,255,0.12)] sticky top-0 z-10">
         <div className="max-w-[1680px] mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -576,8 +576,8 @@ export default function OrgAdminPage() {
               onClick={() => setTab(t)}
               className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
                 tab === t
-                  ? "bg-[linear-gradient(135deg,#cbbfae,#cbbfae)] text-[#151414]"
-                  : "text-[#46464a] hover:text-[#151414]"
+                  ? "bg-[linear-gradient(135deg,#ccc3b3,#ccc3b3)] text-[#171815]"
+                  : "text-[#46464a] hover:text-[#171815]"
               }`}
             >
               {t === "projects" ? `Projekte (${projects.length})` : `Mitglieder (${users.length})`}
@@ -589,7 +589,7 @@ export default function OrgAdminPage() {
         {tab === "projects" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#151414]">Alle Projekte</h2>
+              <h2 className="text-base font-semibold text-[#171815]">Alle Projekte</h2>
             </div>
 
             {loading ? (
@@ -607,7 +607,7 @@ export default function OrgAdminPage() {
                 <div className="overflow-x-auto tba-scroll-x">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
+                    <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Projekt</th>
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden sm:table-cell">Ort</th>
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden md:table-cell">Pläne</th>
@@ -618,12 +618,12 @@ export default function OrgAdminPage() {
                   </thead>
                   <tbody>
                     {projects.map((p, i) => (
-                      <tr key={p.id} className={`tba-row transition-colors ${i < projects.length - 1 ? "border-b border-[rgba(21,20,20,0.08)]" : ""}`}>
+                      <tr key={p.id} className={`tba-row transition-colors ${i < projects.length - 1 ? "border-b border-[rgba(23,24,21,0.08)]" : ""}`}>
                         <td className="px-4 py-3 max-w-[280px]">
                           <button
                             onClick={() => router.push(`/projects/${p.id}/norms`)}
                             title={p.name}
-                            className="block max-w-full truncate font-semibold text-[#151414] hover:text-[#5f5f64] transition-colors text-left"
+                            className="block max-w-full truncate font-semibold text-[#171815] hover:text-[#5f5f64] transition-colors text-left"
                           >
                             {p.name}
                           </button>
@@ -655,7 +655,7 @@ export default function OrgAdminPage() {
                           <div className="flex items-center gap-2 justify-end">
                             <button
                               onClick={() => setMembersProject(p)}
-                              className="text-sm font-medium text-[#5f5f64] hover:text-[#5f5f64] transition-colors px-2 py-1 rounded-lg hover:bg-[#cbbfae]/25"
+                              className="text-sm font-medium text-[#5f5f64] hover:text-[#5f5f64] transition-colors px-2 py-1 rounded-lg hover:bg-[#ccc3b3]/25"
                             >
                               Mitglieder
                             </button>
@@ -684,10 +684,10 @@ export default function OrgAdminPage() {
         {tab === "members" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#151414]">Mitglieder der Organisation</h2>
+              <h2 className="text-base font-semibold text-[#171815]">Mitglieder der Organisation</h2>
               <button
                 onClick={() => setInviteOpen(true)}
-                className="flex items-center gap-1.5 bg-[#151414] hover:bg-[#2e2e30] text-white text-sm font-semibold px-4 py-2.5 rounded-xl active:scale-[0.97] transition-all shadow-sm shadow-[#cbbfae]/25"
+                className="flex items-center gap-1.5 bg-[#171815] hover:bg-[#2e2e30] text-white text-sm font-semibold px-4 py-2.5 rounded-xl active:scale-[0.97] transition-all shadow-sm shadow-[#ccc3b3]/25"
               >
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
                   <path d="M5.5 1V10M1 5.5H10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -711,7 +711,7 @@ export default function OrgAdminPage() {
                 <div className="overflow-x-auto tba-scroll-x">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
+                    <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Name</th>
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">E-Mail</th>
                       <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Rolle</th>
@@ -721,14 +721,14 @@ export default function OrgAdminPage() {
                   </thead>
                   <tbody>
                     {users.map((u, i) => (
-                      <tr key={u.id} className={`tba-row transition-colors ${i < users.length - 1 ? "border-b border-[rgba(21,20,20,0.08)]" : ""}`}>
-                        <td className="px-4 py-3 font-medium text-[#151414] max-w-[200px] truncate" title={u.name ?? undefined}>{u.name ?? "—"}</td>
+                      <tr key={u.id} className={`tba-row transition-colors ${i < users.length - 1 ? "border-b border-[rgba(23,24,21,0.08)]" : ""}`}>
+                        <td className="px-4 py-3 font-medium text-[#171815] max-w-[200px] truncate" title={u.name ?? undefined}>{u.name ?? "—"}</td>
                         <td className="px-4 py-3 text-[#46464a] max-w-[260px] truncate" title={u.email}>{u.email}</td>
                         <td className="px-4 py-3">
                           <select
                             value={u.role}
                             onChange={e => handleRoleChange(u.id, e.target.value as UserRole)}
-                            className="border border-[#8c8b8e] rounded-lg px-2 py-1.5 text-sm bg-white text-[#151414] focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414] transition-colors appearance-none"
+                            className="border border-[#8c8b8e] rounded-lg px-2 py-1.5 text-sm bg-white text-[#171815] focus:outline-none focus:ring-2 focus:ring-[#ccc3b3]/55 focus:border-[#171815] transition-colors appearance-none"
                           >
                             {ASSIGNABLE_ROLES.map(r => (
                               <option key={r} value={r}>{ROLE_LABELS[r]}</option>

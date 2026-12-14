@@ -28,10 +28,10 @@ const NORMS_URL = "/api/v1/admin/norms?platform_only=true&limit=500";
 
 const loadOverview = () => fetchEnvelope<NormWatchOverview>(OVERVIEW_URL, "Normabgleich konnte nicht geladen werden.");
 
-const btn = `rounded-xl border border-[#8c8b8e] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#151414] hover:border-[#151414] disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
-const btnDark = `rounded-xl bg-[#151414] px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-[#2e2e30] disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
+const btn = `rounded-xl border border-[#8c8b8e] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#171815] hover:border-[#171815] disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
+const btnDark = `rounded-xl bg-[#171815] px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-[#2e2e30] disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`;
 const inputCls =
-  "w-full rounded-lg border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#151414] focus:border-[#151414] focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55";
+  "w-full rounded-lg border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#171815] focus:border-[#171815] focus:outline-none focus:ring-2 focus:ring-[#ccc3b3]/55";
 
 function checkMessage(s: CheckSummary): string {
   const parts = [`${s.checked} Quellen geprüft`];
@@ -67,16 +67,16 @@ function DraftBox({
   const warning = draftWarning(d);
   const open = d.status === "draft";
   return (
-    <div className="space-y-3 rounded-xl border border-[rgba(21,20,20,.12)] bg-white/70 p-4">
+    <div className="space-y-3 rounded-xl border border-[rgba(23,24,21,.12)] bg-white/70 p-4">
       {warning && (
-        <p role="alert" className="rounded-lg bg-[#ff9500] px-3 py-2 text-sm font-semibold text-[#151414]">
+        <p role="alert" className="rounded-lg bg-[#ff9500] px-3 py-2 text-sm font-semibold text-[#171815]">
           {warning} Bitte vor der Freigabe prüfen.
         </p>
       )}
       {!open && <p className="text-sm font-semibold text-[#d90000]">Dieser Entwurf ist bereits entschieden.</p>}
       {d.diff.note && <p className="text-[13px] text-[var(--tba-text-2,#46464a)]">{d.diff.note}</p>}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-sm font-semibold text-[#151414]">
+        <p className="text-sm font-semibold text-[#171815]">
           {d.appliedLabel ?? "Bisheriger Stand"} → {d.remoteLabel}
         </p>
         <p className="text-[13px] text-[var(--tba-text-2,#46464a)]">
@@ -91,7 +91,7 @@ function DraftBox({
       {d.diff.samplesAdded.length > 0 && (
         <div>
           <p className="mb-1 text-[13px] font-semibold text-[#007a3d]">Neu in der Fassung</p>
-          <ul className="space-y-1 text-[13px] text-[#151414]">
+          <ul className="space-y-1 text-[13px] text-[#171815]">
             {d.diff.samplesAdded.map((s, i) => (
               <li key={i} className="rounded-md bg-[#007a3d]/10 px-2 py-1">{s}</li>
             ))}
@@ -101,7 +101,7 @@ function DraftBox({
       {d.diff.samplesRemoved.length > 0 && (
         <div>
           <p className="mb-1 text-[13px] font-semibold text-[#d90000]">Nur im bisherigen Text</p>
-          <ul className="space-y-1 text-[13px] text-[#151414]">
+          <ul className="space-y-1 text-[13px] text-[#171815]">
             {d.diff.samplesRemoved.map((s, i) => (
               <li key={i} className="rounded-md bg-[#d90000]/10 px-2 py-1">{s}</li>
             ))}
@@ -153,7 +153,7 @@ function SourceRow({
     <li className="space-y-3 py-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="min-w-[200px] flex-1">
-          <p className="text-sm font-semibold text-[#151414]">{source.label}</p>
+          <p className="text-sm font-semibold text-[#171815]">{source.label}</p>
           <p className="text-[13px] text-[var(--tba-text-2,#46464a)]">
             {PROVIDER_LABEL[source.provider]} {source.identifier}
             {source.normTitle ? ` · ${source.normTitle}` : ""}
@@ -332,7 +332,7 @@ export default function NormWatchPanel() {
     <section id="norm-watch" className="scroll-mt-24">
       <Card
         title="Normabgleich"
-        subtitle="Bundes- und Kantonsnormen werden wöchentlich mit Fedlex und der Gesetzessammlung SG verglichen. Neue Fassungen erscheinen als Entwurf und werden erst nach deiner Freigabe ersetzt."
+        subtitle="Bundes- und Kantonsnormen werden wöchentlich mit Fedlex und der Gesetzessammlung SG verglichen. Neue Fassungen erscheinen als Entwurf und werden erst nach Ihrer Freigabe ersetzt."
         action={
           <div className="flex flex-wrap gap-2">
             <button type="button" className={btn} disabled={working} onClick={() => setShowAdd((v) => !v)} aria-expanded={showAdd}>
@@ -347,22 +347,22 @@ export default function NormWatchPanel() {
         {banner && (
           <p
             role={banner.tone === "error" ? "alert" : "status"}
-            className={`mb-3 rounded-lg px-3 py-2 text-sm ${banner.tone === "error" ? "bg-[#d90000] text-[#ffffff]" : "bg-[#00a651] text-[#151414]"}`}
+            className={`mb-3 rounded-lg px-3 py-2 text-sm ${banner.tone === "error" ? "bg-[#d90000] text-[#ffffff]" : "bg-[#00a651] text-[#171815]"}`}
           >
             {banner.text}
           </p>
         )}
 
         {showAdd && (
-          <form ref={formRef} onSubmit={addSource} className="mb-4 grid gap-3 rounded-xl border border-[rgba(21,20,20,.12)] bg-white/70 p-4 sm:grid-cols-2">
-            <label className="text-[13px] font-semibold text-[#151414]">
+          <form ref={formRef} onSubmit={addSource} className="mb-4 grid gap-3 rounded-xl border border-[rgba(23,24,21,.12)] bg-white/70 p-4 sm:grid-cols-2">
+            <label className="text-[13px] font-semibold text-[#171815]">
               Quelle
               <select className={`${inputCls} mt-1`} value={form.provider} onChange={(e) => setForm({ ...form, provider: e.target.value })}>
                 <option value="fedlex">Bund (Fedlex, SR-Nummer)</option>
                 <option value="sg">Kanton St. Gallen (sGS-Nummer)</option>
               </select>
             </label>
-            <label className="text-[13px] font-semibold text-[#151414]">
+            <label className="text-[13px] font-semibold text-[#171815]">
               Nummer
               <input
                 className={`${inputCls} mt-1`}
@@ -372,7 +372,7 @@ export default function NormWatchPanel() {
                 required
               />
             </label>
-            <label className="text-[13px] font-semibold text-[#151414] sm:col-span-2">
+            <label className="text-[13px] font-semibold text-[#171815] sm:col-span-2">
               Bezeichnung (wird im Titel der Norm verwendet)
               <input
                 className={`${inputCls} mt-1`}
@@ -382,7 +382,7 @@ export default function NormWatchPanel() {
                 required
               />
             </label>
-            <label className="text-[13px] font-semibold text-[#151414] sm:col-span-2">
+            <label className="text-[13px] font-semibold text-[#171815] sm:col-span-2">
               Bestehende Norm zuordnen (optional)
               <select className={`${inputCls} mt-1`} value={form.normId} onChange={(e) => setForm({ ...form, normId: e.target.value })}>
                 <option value="">Keine, beim ersten Abgleich neu anlegen</option>
@@ -433,7 +433,7 @@ export default function NormWatchPanel() {
                           </span>
                         )}
                       </header>
-                      <ul className="divide-y divide-[rgba(21,20,20,.08)] bg-white px-4">
+                      <ul className="divide-y divide-[rgba(23,24,21,.08)] bg-white px-4">
                 {g.items.map((s) => (
                   <SourceRow
                     key={s.id}
@@ -472,24 +472,24 @@ export default function NormWatchPanel() {
               </div>
             )}
             {unwatchedCount > 0 && (
-              <details className="mt-5 rounded-xl border border-[rgba(21,20,20,.12)] bg-white/60 p-4">
-                <summary className={`cursor-pointer text-sm font-semibold text-[#151414] ${focusRing}`}>
+              <details className="mt-5 rounded-xl border border-[rgba(23,24,21,.12)] bg-white/60 p-4">
+                <summary className={`cursor-pointer text-sm font-semibold text-[#171815] ${focusRing}`}>
                   Manuell hinterlegt, ohne Abgleich ({unwatchedCount})
                 </summary>
                 <p className="mt-2 text-[13px] text-[var(--tba-text-2,#46464a)]">
-                  Diese Bundes- und Kantonsnormen wurden von Hand hochgeladen und werden nicht auf neue Fassungen geprüft. Mit «Abgleich einrichten» legst du eine Quelle dafür an.
+                  Diese Bundes- und Kantonsnormen wurden von Hand hochgeladen und werden nicht auf neue Fassungen geprüft. Mit «Abgleich einrichten» legen Sie eine Quelle dafür an.
                 </p>
                 <div className="mt-3 space-y-4">
                   {unwatched.map((g) => (
                     <div key={g.key}>
                       <h4 className="text-[13px] font-bold uppercase tracking-wide text-[var(--tba-text-2,#46464a)]">{g.label}</h4>
-                      <ul className="divide-y divide-[rgba(21,20,20,.08)]">
+                      <ul className="divide-y divide-[rgba(23,24,21,.08)]">
                         {g.items.map((n) => {
                           const provider = supportedProvider(n.jurisdictionType, n.jurisdictionName);
                           return (
                             <li key={n.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                               <div className="min-w-0 flex-1">
-                                <p className="truncate text-sm font-medium text-[#151414]">{n.title}</p>
+                                <p className="truncate text-sm font-medium text-[#171815]">{n.title}</p>
                                 <p className="text-[13px] text-[var(--tba-text-2,#46464a)]">{groupLabel(n.jurisdictionType, n.jurisdictionName)}</p>
                               </div>
                               {provider ? (

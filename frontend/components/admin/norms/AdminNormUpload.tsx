@@ -80,14 +80,14 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
     <section aria-labelledby="norm-upload-title" className="tba-glass tba-glass--flat rounded-[var(--radius)] p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h3 id="norm-upload-title" className="text-base font-semibold text-[#151414]">
+          <h3 id="norm-upload-title" className="text-base font-semibold text-[#171815]">
             Plattformweite Norm hochladen
           </h3>
           <p className="mt-1 text-sm text-[#5f5f64]">
             Sichtbar für alle Organisationen. Bundes- und Kantonsnormen besser über «Rechtsquellen» anbinden, damit sie aktuell bleiben.
           </p>
         </div>
-        <button type="button" onClick={onClose} className="text-sm font-semibold text-[#5f5f64] hover:text-[#151414]">
+        <button type="button" onClick={onClose} className="text-sm font-semibold text-[#5f5f64] hover:text-[#171815]">
           Schliessen
         </button>
       </div>
@@ -102,7 +102,7 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
           onDrop={handleDrop}
           onClick={() => fileRef.current?.click()}
           className={`flex min-h-[140px] cursor-pointer items-center justify-center rounded-xl border-2 border-dashed p-4 text-center transition-colors ${
-            dragOver ? "border-[#cbbfae] bg-[#cbbfae]/30" : "border-[#8c8b8e] hover:border-[#151414]"
+            dragOver ? "border-[#ccc3b3] bg-[#ccc3b3]/30" : "border-[#8c8b8e] hover:border-[#171815]"
           }`}
         >
           <input ref={fileRef} type="file" accept=".pdf,.txt" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
@@ -208,7 +208,7 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
             </p>
           )}
           {success && (
-            <p role="status" className="rounded-lg border border-transparent bg-[#00a651] px-3 py-2 text-sm text-[#151414] sm:col-span-2">
+            <p role="status" className="rounded-lg border border-transparent bg-[#00a651] px-3 py-2 text-sm text-[#171815] sm:col-span-2">
               {success}
             </p>
           )}
@@ -217,7 +217,7 @@ export default function AdminNormUpload({ onUploaded, onClose }: Props) {
             <button
               type="submit"
               disabled={uploading || !file}
-              className="rounded-lg bg-[#151414] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2e2e30] disabled:opacity-50"
+              className="rounded-lg bg-[#171815] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2e2e30] disabled:opacity-50"
             >
               {uploading ? "Wird verarbeitet…" : "Plattformweit hochladen"}
             </button>

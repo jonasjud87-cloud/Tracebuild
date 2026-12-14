@@ -19,11 +19,11 @@ interface Props {
 type KnownPlan = PlanTier | "free" | "pro";
 
 const planMeta: Record<KnownPlan, { label: string; cls: string }> = {
-  starter:    { label: "Starter",    cls: "bg-[rgba(21,20,20,0.08)] text-[#46464a]"  },
-  free:       { label: "Starter",    cls: "bg-[rgba(21,20,20,0.08)] text-[#46464a]"  },
-  business:   { label: "Business",   cls: "bg-[#cbbfae]/30 text-[#46464a]"               },
-  pro:        { label: "Business",   cls: "bg-[#cbbfae]/30 text-[#46464a]"               },
-  enterprise: { label: "Enterprise", cls: "bg-[#cbbfae]/30 text-[#5f5f64]"          },
+  starter:    { label: "Starter",    cls: "bg-[rgba(23,24,21,0.08)] text-[#46464a]"  },
+  free:       { label: "Starter",    cls: "bg-[rgba(23,24,21,0.08)] text-[#46464a]"  },
+  business:   { label: "Business",   cls: "bg-[#ccc3b3]/30 text-[#46464a]"               },
+  pro:        { label: "Business",   cls: "bg-[#ccc3b3]/30 text-[#46464a]"               },
+  enterprise: { label: "Enterprise", cls: "bg-[#ccc3b3]/30 text-[#5f5f64]"          },
 };
 
 type StatusCfg = { dot: string; label: string; textCls: string };
@@ -77,12 +77,12 @@ function OrgMenu({
     <div
       ref={ref}
       style={{ position: "fixed", top: pos.top, right: pos.right, zIndex: 9999 }}
-      className="bg-white border border-[rgba(21,20,20,0.08)] rounded-xl shadow-2xl py-1.5 min-w-[172px]"
+      className="bg-white border border-[rgba(23,24,21,0.08)] rounded-xl shadow-2xl py-1.5 min-w-[172px]"
       onClick={e => e.stopPropagation()}
     >
       <button
         onClick={() => { closeMenu(); onOpen(org); }}
-        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#151414] hover:bg-[#f4efe6] transition-colors text-left"
+        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#171815] hover:bg-[#f4efe6] transition-colors text-left"
       >
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
           <path d="M2 6.5H11M7.5 3L11 6.5L7.5 10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -90,11 +90,11 @@ function OrgMenu({
         Öffnen
       </button>
 
-      <div className="my-1 h-px bg-[rgba(21,20,20,0.08)]" />
+      <div className="my-1 h-px bg-[rgba(23,24,21,0.08)]" />
 
       <button
         onClick={() => { closeMenu(); onEdit(org); }}
-        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#151414] hover:bg-[#f4efe6] transition-colors text-left"
+        className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#171815] hover:bg-[#f4efe6] transition-colors text-left"
       >
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
           <path d="M9 1.5L11.5 4L4.5 11H2V8.5L9 1.5Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" />
@@ -154,7 +154,7 @@ function OrgMenu({
 
       {!org.isDefault && (
         <>
-          <div className="my-1 h-px bg-[rgba(21,20,20,0.08)]" />
+          <div className="my-1 h-px bg-[rgba(23,24,21,0.08)]" />
           <button
             onClick={() => { closeMenu(); onDelete(org); }}
             className="w-full flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#d90000] hover:bg-[#ffdcd9] transition-colors text-left"
@@ -198,7 +198,7 @@ export default function OrgTable({
       <div className="overflow-x-auto tba-scroll-x">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
+            <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
               {headers.map((h, i) => (
                 <th
                   key={i}
@@ -223,7 +223,7 @@ export default function OrgTable({
               return (
                 <tr
                   key={org.id}
-                  className={`tba-row transition-colors ${idx < orgs.length - 1 ? "border-b border-[rgba(21,20,20,0.08)]" : ""} ${isArchived ? "opacity-50" : ""}`}
+                  className={`tba-row transition-colors ${idx < orgs.length - 1 ? "border-b border-[rgba(23,24,21,0.08)]" : ""} ${isArchived ? "opacity-50" : ""}`}
                 >
                   <td className="px-4 py-3 max-w-0 w-[34%]">
                     <button
@@ -231,16 +231,16 @@ export default function OrgTable({
                       onClick={() => onDetail?.(org)}
                       className="flex items-center gap-3 text-left w-full group"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#cbbfae]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#cbbfae]/45 transition-colors">
+                      <div className="w-8 h-8 rounded-lg bg-[#ccc3b3]/30 flex items-center justify-center flex-shrink-0 group-hover:bg-[#ccc3b3]/45 transition-colors">
                         <span className="text-sm font-bold text-[#5f5f64]">{initials}</span>
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
-                          <span title={org.name} className={`truncate font-semibold text-[#151414] group-hover:text-[#5f5f64] transition-colors ${isArchived ? "line-through" : ""}`}>
+                          <span title={org.name} className={`truncate font-semibold text-[#171815] group-hover:text-[#5f5f64] transition-colors ${isArchived ? "line-through" : ""}`}>
                             {org.name}
                           </span>
                           {org.isDefault && (
-                            <span className="text-[13px] font-bold text-[#5f5f64] bg-[#cbbfae]/30 px-1.5 py-0.5 rounded uppercase tracking-wider flex-shrink-0">
+                            <span className="text-[13px] font-bold text-[#5f5f64] bg-[#ccc3b3]/30 px-1.5 py-0.5 rounded uppercase tracking-wider flex-shrink-0">
                               Default
                             </span>
                           )}
@@ -285,7 +285,7 @@ export default function OrgTable({
 
                   <td className="px-2.5 py-3 text-right tabular-nums">
                     {costMap?.[org.id] !== undefined
-                      ? <span className="font-medium text-[#151414]">CHF {(costMap[org.id] as number).toFixed(2)}</span>
+                      ? <span className="font-medium text-[#171815]">CHF {(costMap[org.id] as number).toFixed(2)}</span>
                       : <span className="text-[#5f5f64]">—</span>}
                   </td>
 
@@ -302,7 +302,7 @@ export default function OrgTable({
                         if (openMenuId === org.id) { setOpenMenuId(null); }
                         else { openMenu(org.id, e.currentTarget as HTMLButtonElement); }
                       }}
-                      className="w-7 h-7 flex items-center justify-center rounded-lg text-[#5f5f64] hover:text-[#151414] hover:bg-[#f4efe6] transition-colors"
+                      className="w-7 h-7 flex items-center justify-center rounded-lg text-[#5f5f64] hover:text-[#171815] hover:bg-[#f4efe6] transition-colors"
                       title="Aktionen"
                     >
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

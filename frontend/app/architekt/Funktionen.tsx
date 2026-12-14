@@ -29,7 +29,7 @@ const Screen = ({ tab, photo, children }: { tab: string; photo: number; children
       {TABS.map((t) => <span key={t} className={t === tab ? f.tab : undefined}>{t}</span>)}
     </div>
     <div className={f.body}>
-      <div className={f.banner} style={{ backgroundImage: `linear-gradient(90deg, rgba(21,20,20,.92) 35%, rgba(21,20,20,.1)), url(/landing/banner-haus-${photo}.jpg)` }}>{tab}</div>
+      <div className={f.banner} style={{ backgroundImage: `linear-gradient(90deg, rgba(23,24,21,.92) 35%, rgba(23,24,21,.1)), url(/landing/banner-haus-${photo}.jpg)` }}>{tab}</div>
       {children}
     </div>
   </div>
@@ -48,7 +48,7 @@ const VISUALS = [
       ))}
     </div>
     <div className={f.body}>
-      <div className={f.banner} style={{ backgroundImage: "linear-gradient(90deg, rgba(21,20,20,.92) 35%, rgba(21,20,20,.1)), url(/landing/banner-haus-1.jpg)" }}>Projekte</div>
+      <div className={f.banner} style={{ backgroundImage: "linear-gradient(90deg, rgba(23,24,21,.92) 35%, rgba(23,24,21,.1)), url(/landing/banner-haus-1.jpg)" }}>Projekte</div>
       <div className={f.card}>
         <Row i={0} k="Neubau Seeweg" v="In Arbeit" />
         <Row i={1} k="Umbau Schulhaus" v="In Arbeit" />
@@ -112,7 +112,7 @@ const VISUALS = [
     <div className={`${f.card} ${f.chat}`}>
       <p className={`${f.ask} ${f.in}`} style={at(0)}>Welcher Grenzabstand gilt hier?</p>
       <p className={f.in} style={at(3)}>Laut Baureglement Musterdorf 4.00 m in der Zone W2. Bitte im Original nachprüfen.</p>
-      <div className={f.input}>Stell eine Frage<span>Senden</span></div>
+      <div className={f.input}>Stellen Sie eine Frage<span>Senden</span></div>
       <small>Nicht rechtsverbindlich</small>
     </div>
   </Screen>,

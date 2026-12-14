@@ -28,12 +28,12 @@ const SHELL = "tba-glass tba-glass--flat overflow-hidden rounded-2xl";
 
 function Skeleton() {
   return (
-    <div className={`${SHELL} divide-y divide-[rgba(21,20,20,.08)]`} aria-busy="true" aria-label="Lade Analysen">
+    <div className={`${SHELL} divide-y divide-[rgba(23,24,21,.08)]`} aria-busy="true" aria-label="Lade Analysen">
       {Array.from({ length: 6 }, (_, i) => (
         <div key={i} className="flex items-center gap-4 px-4 py-4">
-          <div className="h-5 w-24 animate-pulse rounded-full bg-[rgba(21,20,20,.06)]" />
-          <div className="h-4 flex-1 animate-pulse rounded bg-[rgba(21,20,20,.06)]" />
-          <div className="h-4 w-16 animate-pulse rounded bg-[rgba(21,20,20,.06)]" />
+          <div className="h-5 w-24 animate-pulse rounded-full bg-[rgba(23,24,21,.06)]" />
+          <div className="h-4 flex-1 animate-pulse rounded bg-[rgba(23,24,21,.06)]" />
+          <div className="h-4 w-16 animate-pulse rounded bg-[rgba(23,24,21,.06)]" />
         </div>
       ))}
     </div>
@@ -51,7 +51,7 @@ export default function AnalysesTable(p: Props) {
         <button
           type="button"
           onClick={p.onRetry}
-          className="mt-4 rounded-xl tba-btn bg-[#151414] hover:bg-[#2e2e30] px-4 py-2 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+          className="mt-4 rounded-xl tba-btn bg-[#171815] hover:bg-[#2e2e30] px-4 py-2 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
         >
           Erneut versuchen
         </button>
@@ -80,7 +80,7 @@ export default function AnalysesTable(p: Props) {
           <table className="w-full text-sm">
             <caption className="sr-only">Analysen organisationsübergreifend</caption>
             <thead>
-              <tr className="border-b border-[rgba(21,20,20,.08)] bg-[#f4efe6]">
+              <tr className="border-b border-[rgba(23,24,21,.08)] bg-[#f4efe6]">
                 <th scope="col" className={TH}>Status</th>
                 <th scope="col" className={TH}>Organisation / Projekt</th>
                 <th scope="col" className={TH}>Erstellt</th>
@@ -99,7 +99,7 @@ export default function AnalysesTable(p: Props) {
                   <tr
                     key={row.id}
                     onClick={() => p.onSelect(row)}
-                    className={`tba-row cursor-pointer border-b border-[rgba(21,20,20,.08)] transition-colors last:border-0 ${selected ? "tba-row--selected" : p.highlightOrphans && orphaned ? "bg-[#ff9500]/10 tba-row--orphan" : ""}`}
+                    className={`tba-row cursor-pointer border-b border-[rgba(23,24,21,.08)] transition-colors last:border-0 ${selected ? "tba-row--selected" : p.highlightOrphans && orphaned ? "bg-[#ff9500]/10 tba-row--orphan" : ""}`}
                   >
                     <td className="px-4 py-3 align-top"><StatusBadge status={row.status} orphaned={orphaned} /></td>
                     <td className="max-w-[22rem] px-4 py-3 align-top">
@@ -108,10 +108,10 @@ export default function AnalysesTable(p: Props) {
                         id={`analysis-open-${row.id}`}
                         aria-current={selected ? "true" : undefined}
                         onClick={(e) => { e.stopPropagation(); p.onSelect(row); }}
-                        className="block max-w-full rounded text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+                        className="block max-w-full rounded text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
                         aria-label={`Details öffnen: ${row.orgName}, ${row.projectName}`}
                       >
-                        <span className="block truncate font-medium text-[#151414]">{row.orgName}</span>
+                        <span className="block truncate font-medium text-[#171815]">{row.orgName}</span>
                         <span className="block truncate text-sm text-[#46464a]">{row.projectName}</span>
                       </button>
                       {row.errorText && (
@@ -146,7 +146,7 @@ export default function AnalysesTable(p: Props) {
             type="button"
             onClick={p.onLoadMore}
             disabled={p.loadingMore}
-            className="rounded-xl border-[1.5px] border-[#151414] px-5 py-2.5 text-sm font-semibold text-[#151414] hover:bg-[#151414] hover:text-white disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+            className="rounded-xl border-[1.5px] border-[#171815] px-5 py-2.5 text-sm font-semibold text-[#171815] hover:bg-[#171815] hover:text-white disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
           >
             {p.loadingMore ? "Lade …" : "Weitere laden"}
           </button>

@@ -6,7 +6,7 @@ import { Card, CardSkeleton } from "./CardFrame";
 
 type Alert = { id: string; severity: "critical" | "warning" | "info"; title: string; message: string; orgName: string | null; href: string };
 
-const DOT = { critical: "#d90000", warning: "#ff9500", info: "#cbbfae" };
+const DOT = { critical: "#d90000", warning: "#ff9500", info: "#ccc3b3" };
 
 const QUICK = [
   { label: "Nutzer einladen", href: "/admin/manage?view=Support", d: "M10 11a4 4 0 100-8 4 4 0 000 8zM3 20c0-4 3-6 7-6M18 13v8M14 17h8" },

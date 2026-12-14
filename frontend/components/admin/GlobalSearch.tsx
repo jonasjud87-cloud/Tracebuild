@@ -293,7 +293,7 @@ export default function GlobalSearch() {
             onKeyDown={onDialogKeyDown}
             className="tba-pop tba-glass tba-glass--modal w-full max-w-xl border border-[var(--tba-border,#8c8b8e)] rounded-2xl shadow-2xl overflow-hidden"
           >
-            <div className="tba-ring rounded-t-2xl flex items-center gap-3 px-4 border-b border-[var(--tba-line,rgba(21,20,20,.08))]">
+            <div className="tba-ring rounded-t-2xl flex items-center gap-3 px-4 border-b border-[var(--tba-line,rgba(23,24,21,.08))]">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-[#5f5f64] flex-shrink-0">
                 <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.3" />
                 <path d="M10.5 10.5 14 14" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
@@ -313,7 +313,7 @@ export default function GlobalSearch() {
                 maxLength={80}
                 autoComplete="off"
                 spellCheck={false}
-                className="tba-bare flex-1 h-14 bg-transparent text-sm text-[var(--tba-text,#151414)] placeholder-[#5f5f64] outline-none"
+                className="tba-bare flex-1 h-14 bg-transparent text-sm text-[var(--tba-text,#171815)] placeholder-[#5f5f64] outline-none"
               />
               <kbd className="text-[13px] font-medium text-[var(--tba-text-2,#46464a)] border border-[var(--tba-border,#8c8b8e)] rounded px-1.5 py-0.5">Esc</kbd>
             </div>
@@ -342,13 +342,13 @@ export default function GlobalSearch() {
                             onMouseEnter={() => setActive(index)}
                             onMouseDown={e => e.preventDefault()}
                             onClick={() => go(item.href)}
-                            className={`mx-2 flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer transition-colors ${selected ? "bg-[rgba(203,191,174,.2)]" : ""}`}
+                            className={`mx-2 flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer transition-colors ${selected ? "bg-[rgba(204,195,179,.2)]" : ""}`}
                           >
-                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${selected ? "bg-[var(--tba-bronze,#cbbfae)] text-[#151414]" : "bg-[rgba(203,191,174,.1)] text-[#5f5f64]"}`}>
+                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${selected ? "bg-[var(--tba-bronze,#ccc3b3)] text-[#171815]" : "bg-[rgba(204,195,179,.1)] text-[#5f5f64]"}`}>
                               <KindIcon kind={item.kind} />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="block text-sm text-[var(--tba-text,#151414)] truncate">{item.title}</span>
+                              <span className="block text-sm text-[var(--tba-text,#171815)] truncate">{item.title}</span>
                               {item.sub && <span className="block text-[13px] text-[var(--tba-text-2,#46464a)] truncate">{item.sub}</span>}
                             </span>
                             {selected && <span className="text-[13px] text-[#5f5f64] flex-shrink-0">Enter</span>}
@@ -372,7 +372,7 @@ export default function GlobalSearch() {
               {!statusText && loading && hasResults && <span className="sr-only" role="status">Aktualisiere Ergebnisse</span>}
             </div>
 
-            <div className="hidden sm:flex items-center gap-4 px-4 py-2 border-t border-[var(--tba-line,rgba(21,20,20,.08))] text-[13px] text-[var(--tba-text-2,#46464a)]">
+            <div className="hidden sm:flex items-center gap-4 px-4 py-2 border-t border-[var(--tba-line,rgba(23,24,21,.08))] text-[13px] text-[var(--tba-text-2,#46464a)]">
               <span>↑↓ Navigieren</span>
               <span>Enter Öffnen</span>
               <span>Esc Schliessen</span>

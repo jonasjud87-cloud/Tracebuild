@@ -4,10 +4,10 @@
   min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  color: #151414;
+  color: #171815;
   background:
     radial-gradient(900px 420px at 50% 0%, #ffffff, transparent 70%),
-    #f6f3ee;
+    #f4efe6;
   overflow-x: clip;
 }
 
@@ -60,7 +60,7 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: #151414;
+  color: #171815;
   border-radius: var(--radius, 28px);
   padding: 4px 6px;
   margin: -4px -6px;
@@ -87,7 +87,7 @@
 
 .brandTrace,
 .brandBuild {
-  color: #151414;
+  color: #171815;
   transition: color 0.2s ease;
 }
 
@@ -97,17 +97,17 @@
 }
 
 .brand:focus-visible {
-  outline: 2px solid #151414;
+  outline: 2px solid #171815;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(203, 191, 174, 0.55);
+  box-shadow: 0 0 0 6px rgba(204, 195, 179, 0.55);
 }
 
 .glass {
   position: relative;
   z-index: 10;
-  border: 1px solid rgba(21, 20, 20, 0.08);
+  border: 1px solid rgba(23, 24, 21, 0.08);
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(21, 20, 20, 0.04), 0 10px 30px rgba(21, 20, 20, 0.07);
+  box-shadow: 0 1px 2px rgba(23, 24, 21, 0.04), 0 10px 30px rgba(23, 24, 21, 0.07);
   animation: cardIn 0.6s cubic-bezier(0.22, 0.8, 0.3, 1) both;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -115,7 +115,7 @@
 .glass:hover,
 .glass:focus-within {
   border-color: rgba(156, 143, 123, 0.55);
-  box-shadow: 0 1px 2px rgba(21, 20, 20, 0.04), 0 18px 44px rgba(21, 20, 20, 0.14);
+  box-shadow: 0 1px 2px rgba(23, 24, 21, 0.04), 0 18px 44px rgba(23, 24, 21, 0.14);
 }
 
 .card {
@@ -147,7 +147,7 @@
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #151414;
+  color: #171815;
 }
 
 .subtitle {
@@ -179,7 +179,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #151414;
+  color: #171815;
 }
 
 .control {
@@ -199,7 +199,7 @@
 }
 
 .control:focus-within .icon {
-  color: #151414;
+  color: #171815;
 }
 
 .input {
@@ -210,7 +210,7 @@
   padding: 0 16px 0 46px;
   font-family: inherit;
   font-size: 16px;
-  color: #151414;
+  color: #171815;
   background: #ffffff;
   border: 1px solid #8c8b8e;
   border-radius: var(--radius, 28px);
@@ -237,23 +237,23 @@
 }
 
 .input:hover {
-  border-color: #151414;
+  border-color: #171815;
 }
 
 .input:focus,
 .input:focus-visible {
-  border-color: #151414;
+  border-color: #171815;
   background: #ffffff;
-  outline: 2px solid #151414;
+  outline: 2px solid #171815;
   outline-offset: 0;
-  box-shadow: 0 0 0 6px rgba(203, 191, 174, 0.55);
+  box-shadow: 0 0 0 6px rgba(204, 195, 179, 0.55);
 }
 
 .input:-webkit-autofill,
 .input:-webkit-autofill:hover,
 .input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #151414;
-  caret-color: #151414;
+  -webkit-text-fill-color: #171815;
+  caret-color: #171815;
   -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
   transition: background-color 9999s ease-out 0s;
 }
@@ -278,12 +278,12 @@
 }
 
 .eye:hover {
-  color: #151414;
-  background: rgba(203, 191, 174, 0.32);
+  color: #171815;
+  background: rgba(204, 195, 179, 0.32);
 }
 
 .eye:focus-visible {
-  outline: 2px solid #151414;
+  outline: 2px solid #171815;
   outline-offset: 1px;
 }
 
@@ -303,15 +303,15 @@
 }
 
 .error {
-  color: #a3201a;
-  background: #fde7e5;
-  border: 1px solid rgba(163, 32, 26, 0.35);
+  color: #d90000;
+  background: #ffdcd9;
+  border: 1px solid rgba(217, 0, 0, 0.35);
 }
 
 .info {
-  color: #136a40;
-  background: #e4f3ea;
-  border: 1px solid rgba(19, 106, 64, 0.35);
+  color: #007a3d;
+  background: #d3f5e2;
+  border: 1px solid rgba(0, 166, 81, 0.35);
 }
 
 .submit {
@@ -328,26 +328,26 @@
   border: 0;
   border-radius: 999px;
   cursor: pointer;
-  background: #151414;
-  box-shadow: 0 10px 24px -10px rgba(21, 20, 20, 0.45);
+  background: #171815;
+  box-shadow: 0 10px 24px -10px rgba(23, 24, 21, 0.45);
   transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
 .submit:hover:not(:disabled) {
   background: #2e2e30;
   transform: translateY(-2px);
-  box-shadow: 0 16px 30px -10px rgba(21, 20, 20, 0.5);
+  box-shadow: 0 16px 30px -10px rgba(23, 24, 21, 0.5);
 }
 
 .submit:active:not(:disabled) {
   transform: translateY(0) scale(0.99);
-  background: #151414;
+  background: #171815;
 }
 
 .submit:focus-visible {
-  outline: 2px solid #151414;
+  outline: 2px solid #171815;
   outline-offset: 3px;
-  box-shadow: 0 0 0 7px rgba(203, 191, 174, 0.55);
+  box-shadow: 0 0 0 7px rgba(204, 195, 179, 0.55);
 }
 
 .submit:disabled {
@@ -363,7 +363,7 @@
 }
 
 .link {
-  color: #151414;
+  color: #171815;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -376,7 +376,7 @@
 }
 
 .link:focus-visible {
-  outline: 2px solid #151414;
+  outline: 2px solid #171815;
   outline-offset: 3px;
 }
 
@@ -391,8 +391,8 @@
 .spinner {
   width: 28px;
   height: 28px;
-  border: 2px solid rgba(21, 20, 20, 0.14);
-  border-top-color: #151414;
+  border: 2px solid rgba(23, 24, 21, 0.14);
+  border-top-color: #171815;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -448,7 +448,7 @@
 @media (min-width: 960px) {
   .shell {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    background: #f6f3ee;
+    background: #f4efe6;
   }
   .photo {
     display: block;
@@ -457,7 +457,7 @@
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
-    background: #151414;
+    background: #171815;
     border-radius: 0 var(--radius, 28px) var(--radius, 28px) 0;
   }
   .photoImg {
@@ -471,8 +471,8 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(21, 20, 20, 0.72) 0%, rgba(21, 20, 20, 0) 30%),
-      linear-gradient(90deg, rgba(21, 20, 20, 0.5) 0%, rgba(21, 20, 20, 0) 65%);
+      linear-gradient(180deg, rgba(23, 24, 21, 0.72) 0%, rgba(23, 24, 21, 0) 30%),
+      linear-gradient(90deg, rgba(23, 24, 21, 0.5) 0%, rgba(23, 24, 21, 0) 65%);
   }
   .photoPortal {
     background-image: url(/landing/company/portal-login.jpg);
@@ -480,7 +480,7 @@
     opacity: 1;
   }
   .photoShadePortal {
-    background: linear-gradient(180deg, rgba(21, 20, 20, 0.6) 0%, rgba(21, 20, 20, 0) 22%);
+    background: linear-gradient(180deg, rgba(23, 24, 21, 0.6) 0%, rgba(23, 24, 21, 0) 22%);
   }
   .stage {
     padding: 48px;
@@ -495,10 +495,10 @@
   }
   .brand:hover .brandTrace,
   .brand:hover .brandBuild {
-    color: #cbbfae;
+    color: #ccc3b3;
   }
   .brand:focus-visible {
-    outline-color: #cbbfae;
+    outline-color: #ccc3b3;
     box-shadow: none;
   }
 }

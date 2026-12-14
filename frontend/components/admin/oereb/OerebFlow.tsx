@@ -18,7 +18,7 @@ interface Step {
   action?: { label: string; tab: OerebTab };
 }
 
-const LINK = "text-sm font-semibold text-[#151414] underline underline-offset-2 hover:text-[#46464a]";
+const LINK = "text-sm font-semibold text-[#171815] underline underline-offset-2 hover:text-[#46464a]";
 
 export default function OerebFlow({ summary, mappingCount, onGo }: Props) {
   const steps: Step[] = [
@@ -37,7 +37,7 @@ export default function OerebFlow({ summary, mappingCount, onGo }: Props) {
     },
     {
       title: "Als Norm speichern",
-      text: "Gewählte Reglemente werden gelesen und als Norm der Gemeinde gespeichert. Unsichere Fälle brauchen deinen Entscheid.",
+      text: "Gewählte Reglemente werden gelesen und als Norm der Gemeinde gespeichert. Unsichere Fälle brauchen Ihren Entscheid.",
       figure: String(summary.imported),
       metric: "importiert",
       action: { label: "Dokumente", tab: "dokumente" },
@@ -58,14 +58,14 @@ export default function OerebFlow({ summary, mappingCount, onGo }: Props) {
   ];
 
   return (
-    <section aria-label="Ablauf" className="rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white p-5">
+    <section aria-label="Ablauf" className="rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white p-5">
       <ol className="tba-flow">
         {steps.map((step, index) => (
           <li key={step.title}>
             <span aria-hidden="true" className="tba-flow__no">{index + 1}</span>
-            <span className="text-[15px] font-bold text-[#151414]">{step.title}</span>
+            <span className="text-[15px] font-bold text-[#171815]">{step.title}</span>
             <span className="mt-1 flex min-h-[32px] items-baseline gap-1.5 text-sm text-[#46464a]">
-              {step.figure && <strong className="text-2xl font-extrabold tabular-nums text-[#151414]">{step.figure}</strong>}
+              {step.figure && <strong className="text-2xl font-extrabold tabular-nums text-[#171815]">{step.figure}</strong>}
               {step.metric}
             </span>
             {step.action ? (
@@ -76,11 +76,11 @@ export default function OerebFlow({ summary, mappingCount, onGo }: Props) {
           </li>
         ))}
       </ol>
-      <details className="mt-4 border-t border-[rgba(21,20,20,.08)] pt-3">
-        <summary className="cursor-pointer text-sm font-semibold text-[#46464a] hover:text-[#151414]">Was passiert in den Schritten?</summary>
+      <details className="mt-4 border-t border-[rgba(23,24,21,.08)] pt-3">
+        <summary className="cursor-pointer text-sm font-semibold text-[#46464a] hover:text-[#171815]">Was passiert in den Schritten?</summary>
         <ol className="mt-3 max-w-3xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#46464a]">
           {steps.map((step) => (
-            <li key={step.title}><strong className="text-[#151414]">{step.title}:</strong> {step.text}</li>
+            <li key={step.title}><strong className="text-[#171815]">{step.title}:</strong> {step.text}</li>
           ))}
         </ol>
       </details>

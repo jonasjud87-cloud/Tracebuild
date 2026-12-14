@@ -207,7 +207,7 @@ export default function OerebImportsManager() {
       {overviewError && (
         <div role="alert" className="rounded-xl border border-[#d90000]/30 bg-[#ffdcd9] px-4 py-3 text-sm text-[#d90000]">
           {overviewError}{" "}
-          <button type="button" onClick={() => void loadOverview()} className="underline underline-offset-2 hover:text-[#151414]">Erneut versuchen</button>
+          <button type="button" onClick={() => void loadOverview()} className="underline underline-offset-2 hover:text-[#171815]">Erneut versuchen</button>
         </div>
       )}
       {overview && !overview.available && (
@@ -218,19 +218,19 @@ export default function OerebImportsManager() {
         {tab === "uebersicht" && (
           <>
             {!overview && !overviewError && (
-              <div aria-busy="true" aria-label="Überblick wird geladen" className="h-64 animate-pulse rounded-2xl border border-[rgba(21,20,20,0.08)] bg-white" />
+              <div aria-busy="true" aria-label="Überblick wird geladen" className="h-64 animate-pulse rounded-2xl border border-[rgba(23,24,21,0.08)] bg-white" />
             )}
             {ready && (
               <>
                 <OerebFlow summary={summary} mappingCount={mappingCount} onGo={changeTab} />
 
                 {summary.attention > 0 && (
-                  <section aria-label="Braucht deinen Entscheid" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[20px] border border-[#ff9500]/40 bg-[#ffe7bf] px-5 py-3">
+                  <section aria-label="Braucht Ihren Entscheid" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[20px] border border-[#ff9500]/40 bg-[#ffe7bf] px-5 py-3">
                     <p className="mr-auto text-[15px] font-semibold text-[#b34700]">
-                      {summary.attention} {summary.attention === 1 ? "Dokument braucht" : "Dokumente brauchen"} deinen Entscheid
+                      {summary.attention} {summary.attention === 1 ? "Dokument braucht" : "Dokumente brauchen"} Ihren Entscheid
                     </p>
                     {summary.attentionCantons.map((c) => (
-                      <button key={c.canton} type="button" onClick={() => openCanton(c.canton)} className="rounded-xl bg-[#151414] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30]">
+                      <button key={c.canton} type="button" onClick={() => openCanton(c.canton)} className="rounded-xl bg-[#171815] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30]">
                         {c.canton} prüfen ({c.count})
                       </button>
                     ))}
@@ -239,7 +239,7 @@ export default function OerebImportsManager() {
 
                 {overview.truncated && <p className="text-sm text-[#b34700]">Es gibt mehr Dokumente, als gezählt wurden. Die Zahlen sind Untergrenzen.</p>}
                 <div>
-                  <h2 className="mb-2 text-base font-bold text-[#151414]">Stand je Kanton</h2>
+                  <h2 className="mb-2 text-base font-bold text-[#171815]">Stand je Kanton</h2>
                   <CantonTable cantons={overview.cantons} selected={canton} onSelect={openCanton} />
                   <p className="mt-2 text-sm text-[#5f5f64]">
                     «Aktiv» heisst, dass der Import für den Kanton läuft. Ein Klick auf den Kanton öffnet seine Dokumente.
@@ -252,7 +252,7 @@ export default function OerebImportsManager() {
 
         {tab === "dokumente" && ready && (
           <>
-            <div className="tba-filters rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white p-4">
+            <div className="tba-filters rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white p-4">
               <CantonPicker cantons={overview.cantons} value={canton} onChange={selectCanton} />
               <label className="min-w-0 text-sm text-[#5f5f64]">
                 <span className="mb-1 block">Gemeinde</span>
@@ -298,22 +298,22 @@ export default function OerebImportsManager() {
               <div className="space-y-4">
                 {groups.map((group) => (
                   <section key={group.key} aria-label={`Gemeinde ${group.name}`} className={PANEL}>
-                    <h2 className="border-b border-[rgba(21,20,20,0.08)] px-4 py-2 text-sm font-semibold text-[#151414]">
+                    <h2 className="border-b border-[rgba(23,24,21,0.08)] px-4 py-2 text-sm font-semibold text-[#171815]">
                       {group.name} <span className="font-normal text-[#5f5f64]">BFS {group.key}</span>
                     </h2>
                     {group.shown.length > 0 && (
-                      <ul className="divide-y divide-[rgba(21,20,20,0.08)]">
+                      <ul className="divide-y divide-[rgba(23,24,21,0.08)]">
                         {group.shown.map(({ doc, category }) => (
                           <DocumentRow key={doc.id} doc={doc} category={category} busy={busy} onDecide={(d, decision) => setPending({ doc: d, decision })} />
                         ))}
                       </ul>
                     )}
                     {group.skipped.length > 0 && (
-                      <details className={group.shown.length > 0 ? "border-t border-[rgba(21,20,20,0.08)]" : ""}>
-                        <summary className="cursor-pointer px-4 py-2 text-sm text-[#5f5f64] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]">
+                      <details className={group.shown.length > 0 ? "border-t border-[rgba(23,24,21,0.08)]" : ""}>
+                        <summary className="cursor-pointer px-4 py-2 text-sm text-[#5f5f64] hover:text-[#171815] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]">
                           {group.skipped.length} bewusst ausgelassen ({skippedBreakdown(group.skipped.map((e) => e.category))})
                         </summary>
-                        <ul className="divide-y divide-[rgba(21,20,20,0.08)] border-t border-[rgba(21,20,20,0.08)]">
+                        <ul className="divide-y divide-[rgba(23,24,21,0.08)] border-t border-[rgba(23,24,21,0.08)]">
                           {group.skipped.map(({ doc, category }) => (
                             <DocumentRow key={doc.id} doc={doc} category={category} busy={busy} onDecide={(d, decision) => setPending({ doc: d, decision })} />
                           ))}
@@ -336,7 +336,7 @@ export default function OerebImportsManager() {
 
         {tab === "regeln" && ready && (
           <>
-            <div className="flex flex-wrap items-end gap-4 rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white p-4">
+            <div className="flex flex-wrap items-end gap-4 rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white p-4">
               <CantonPicker cantons={overview.cantons} value={canton} onChange={selectCanton} />
               <p className="min-w-[240px] flex-1 pb-1 text-sm text-[#5f5f64]">
                 Diese Regeln entscheiden ohne KI, was importiert wird. Die Zeile des Kantons geht vor «default», diese vor dem Standard im Code.

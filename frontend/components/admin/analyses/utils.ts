@@ -38,19 +38,19 @@ export interface StatusMeta {
 
 export function statusMeta(status: string, orphaned: boolean): StatusMeta {
   if (status === "running" && orphaned) {
-    return { tone: "orphaned", label: "Verwaist", badge: "bg-[#ff9500] text-[#151414] border-transparent" };
+    return { tone: "orphaned", label: "Verwaist", badge: "bg-[#ff9500] text-[#171815] border-transparent" };
   }
   switch (status) {
     case "running":
-      return { tone: "running", label: "Laufend", badge: "bg-[#151414] text-white border-[#151414]" };
+      return { tone: "running", label: "Laufend", badge: "bg-[#171815] text-white border-[#171815]" };
     case "error":
       return { tone: "error", label: "Fehlgeschlagen", badge: "bg-[#d90000] text-[#ffffff] border-transparent" };
     case "cancelled":
-      return { tone: "cancelled", label: "Abgebrochen", badge: "bg-[rgba(21,20,20,.05)] text-[#46464a] border-[rgba(21,20,20,.1)]" };
+      return { tone: "cancelled", label: "Abgebrochen", badge: "bg-[rgba(23,24,21,.05)] text-[#46464a] border-[rgba(23,24,21,.1)]" };
     case "done":
-      return { tone: "done", label: "Abgeschlossen", badge: "bg-[#00a651] text-[#151414] border-transparent" };
+      return { tone: "done", label: "Abgeschlossen", badge: "bg-[#00a651] text-[#171815] border-transparent" };
     default:
-      return { tone: "neutral", label: status || "Unbekannt", badge: "bg-[rgba(21,20,20,.05)] text-[#46464a] border-[rgba(21,20,20,.1)]" };
+      return { tone: "neutral", label: status || "Unbekannt", badge: "bg-[rgba(23,24,21,.05)] text-[#46464a] border-[rgba(23,24,21,.1)]" };
   }
 }
 

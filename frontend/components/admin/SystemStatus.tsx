@@ -23,7 +23,7 @@ function RefreshBtn({ loading, onRefresh }: { loading?: boolean; onRefresh?: () 
       onClick={onRefresh}
       disabled={loading}
       title="Erneut prüfen"
-      className="text-[#5f5f64] hover:text-[var(--tba-text,#151414)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+      className="text-[#5f5f64] hover:text-[var(--tba-text,#171815)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
     >
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className={loading ? "animate-spin" : ""}>
         <path d="M10.5 6A4.5 4.5 0 1 1 9.16 2.84M10.5 1.5v3h-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -36,13 +36,13 @@ export default function SystemStatus({ services, checkedAt, loading, onRefresh }
   if (services.length === 0) {
     return (
       <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
-        <div className="px-5 py-4 border-b border-[rgba(21,20,20,.1)] flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[var(--tba-text,#151414)]">Systemstatus</h3>
+        <div className="px-5 py-4 border-b border-[rgba(23,24,21,.1)] flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-[var(--tba-text,#171815)]">Systemstatus</h3>
           <RefreshBtn loading={loading} onRefresh={onRefresh} />
         </div>
         <div className="p-5 space-y-2">
           {loading ? (
-            [1, 2, 3].map(i => <div key={i} className="h-9 bg-[rgba(21,20,20,.05)] rounded-lg animate-pulse" />)
+            [1, 2, 3].map(i => <div key={i} className="h-9 bg-[rgba(23,24,21,.05)] rounded-lg animate-pulse" />)
           ) : (
             <p className="text-[13px] text-[#5f5f64]">Status konnte nicht geladen werden.</p>
           )}
@@ -57,14 +57,14 @@ export default function SystemStatus({ services, checkedAt, loading, onRefresh }
   const bannerCls   = hasOffline
     ? "bg-[#d90000] text-[#ffffff]"
     : hasDegraded
-      ? "bg-[#ff9500] text-[#151414]"
-      : "bg-[#00a651] text-[#151414]";
+      ? "bg-[#ff9500] text-[#171815]"
+      : "bg-[#00a651] text-[#171815]";
   const bannerDot = hasOffline ? "bg-[#d90000]" : hasDegraded ? "bg-[#ff9500]" : "bg-[#00a651]";
 
   return (
     <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
-      <div className="px-5 py-4 border-b border-[rgba(21,20,20,.1)] flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-[var(--tba-text,#151414)]">Systemstatus</h3>
+      <div className="px-5 py-4 border-b border-[rgba(23,24,21,.1)] flex items-center justify-between gap-2">
+        <h3 className="text-sm font-semibold text-[var(--tba-text,#171815)]">Systemstatus</h3>
         <div className="flex items-center gap-3">
           <span className={`inline-flex items-center gap-1.5 text-[13px] font-semibold px-2 py-0.5 rounded-full ${bannerCls}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${bannerDot}`} />
@@ -74,14 +74,14 @@ export default function SystemStatus({ services, checkedAt, loading, onRefresh }
         </div>
       </div>
 
-      <div className="divide-y divide-[rgba(21,20,20,.08)]">
+      <div className="divide-y divide-[rgba(23,24,21,.08)]">
         {services.map(service => {
           const cfg = statusCfg[service.status];
           return (
             <div key={service.key} className="flex items-center gap-3 px-5 py-3 hover:bg-[#f4efe6] transition-colors">
               <span className={`w-2 h-2 rounded-full flex-shrink-0 ${cfg.dot}`} />
               <div className="flex-1 min-w-0">
-                <p className="text-sm text-[var(--tba-text,#151414)] font-medium truncate">{service.name}</p>
+                <p className="text-sm text-[var(--tba-text,#171815)] font-medium truncate">{service.name}</p>
                 {service.status !== "online" && service.note && (
                   <p className="text-[13px] text-[#5f5f64] truncate mt-0.5">{service.note}</p>
                 )}
@@ -101,7 +101,7 @@ export default function SystemStatus({ services, checkedAt, loading, onRefresh }
         })}
       </div>
 
-      <div className="px-5 py-3 border-t border-[rgba(21,20,20,.1)] bg-[rgba(21,20,20,.05)]">
+      <div className="px-5 py-3 border-t border-[rgba(23,24,21,.1)] bg-[rgba(23,24,21,.05)]">
         <p className="text-[13px] text-[#5f5f64]">
           {loading
             ? "Wird geprüft…"

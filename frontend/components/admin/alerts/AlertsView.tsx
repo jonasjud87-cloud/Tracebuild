@@ -27,13 +27,13 @@ const SEVERITIES: Severity[] = ["critical", "warning", "info"];
 const SEVERITY_LABEL: Record<Severity, string> = { critical: "Kritisch", warning: "Warnung", info: "Info" };
 const SEVERITY_CHIP: Record<Severity, string> = {
   critical: "bg-[#d90000] text-[#ffffff]",
-  warning: "bg-[#ff9500] text-[#151414]",
+  warning: "bg-[#ff9500] text-[#171815]",
   info: "bg-[#f4efe6] text-[#46464a]",
 };
 
-const CARD = "rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white";
-const BTN = "rounded-lg border border-[rgba(21,20,20,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#151414] transition-colors hover:border-[#151414] hover:bg-[#151414] hover:text-white disabled:pointer-events-none disabled:opacity-35";
-const DANGER = "rounded-lg border border-[rgba(163,32,26,.35)] px-3 py-1.5 text-[13px] font-semibold text-[#d90000] transition-colors hover:bg-[#ffdcd9] disabled:pointer-events-none disabled:opacity-35";
+const CARD = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
+const BTN = "rounded-lg border border-[rgba(23,24,21,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white disabled:pointer-events-none disabled:opacity-35";
+const DANGER = "rounded-lg border border-[rgba(217,0,0,.35)] px-3 py-1.5 text-[13px] font-semibold text-[#d90000] transition-colors hover:bg-[#ffdcd9] disabled:pointer-events-none disabled:opacity-35";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -149,7 +149,7 @@ export default function AlertsView() {
               type="button"
               aria-pressed={severity === s}
               onClick={() => setSeverity(s)}
-              className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors ${severity === s ? "bg-[#151414] text-white" : "text-[#46464a] hover:bg-white"}`}
+              className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors ${severity === s ? "bg-[#171815] text-white" : "text-[#46464a] hover:bg-white"}`}
             >
               {s === "all" ? "Alle" : SEVERITY_LABEL[s]}
               <span className="ml-1.5 tabular-nums opacity-70">{s === "all" ? source.length : source.filter(a => a.severity === s).length}</span>
@@ -158,8 +158,8 @@ export default function AlertsView() {
         </div>
         {list.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
-            <label className="mr-1 flex items-center gap-2 text-sm text-[#151414]">
-              <input type="checkbox" className="h-4 w-4 accent-[#151414]" checked={allSelected} onChange={toggleAll} />
+            <label className="mr-1 flex items-center gap-2 text-sm text-[#171815]">
+              <input type="checkbox" className="h-4 w-4 accent-[#171815]" checked={allSelected} onChange={toggleAll} />
               {selectedIds.length ? `${selectedIds.length} ausgewählt` : "Alle auswählen"}
             </label>
             {selectedIds.length > 0 && (
@@ -184,21 +184,21 @@ export default function AlertsView() {
       )}
 
       {list.length > 0 && (
-        <ul className={`${CARD} divide-y divide-[rgba(21,20,20,.09)] overflow-hidden`}>
+        <ul className={`${CARD} divide-y divide-[rgba(23,24,21,.09)] overflow-hidden`}>
           {list.map(a => (
-            <li key={a.id} className={`grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-3 px-5 py-4 min-[1100px]:grid-cols-[auto_minmax(0,1fr)_auto] min-[1100px]:items-center ${selected.has(a.id) ? "bg-[#faf7f1]" : ""}`}>
-              <input type="checkbox" className="mt-1 h-4 w-4 accent-[#151414] min-[1100px]:mt-0" checked={selected.has(a.id)} onChange={() => toggle(a.id)} aria-label={`${a.title} auswählen`} />
+            <li key={a.id} className={`grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-3 px-5 py-4 min-[1100px]:grid-cols-[auto_minmax(0,1fr)_auto] min-[1100px]:items-center ${selected.has(a.id) ? "bg-[#f4efe6]" : ""}`}>
+              <input type="checkbox" className="mt-1 h-4 w-4 accent-[#171815] min-[1100px]:mt-0" checked={selected.has(a.id)} onChange={() => toggle(a.id)} aria-label={`${a.title} auswählen`} />
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="mr-1 text-[15px] font-bold text-[#151414]">{a.title}</p>
+                  <p className="mr-1 text-[15px] font-bold text-[#171815]">{a.title}</p>
                   <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${SEVERITY_CHIP[a.severity]}`}>{SEVERITY_LABEL[a.severity]}</span>
                 </div>
                 <p className="mt-1 text-sm text-[#46464a]" style={{ overflowWrap: "anywhere" }}>{a.message}</p>
                 <dl className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
                   {a.orgName && (
-                    <div className="flex gap-1.5"><dt className="text-[#5f5f64]">Organisation</dt><dd className="font-medium text-[#151414]">{a.orgName}</dd></div>
+                    <div className="flex gap-1.5"><dt className="text-[#5f5f64]">Organisation</dt><dd className="font-medium text-[#171815]">{a.orgName}</dd></div>
                   )}
-                  <div className="flex gap-1.5"><dt className="text-[#5f5f64]">Seit</dt><dd className="font-medium tabular-nums text-[#151414]">{formatDate(a.createdAt)}</dd></div>
+                  <div className="flex gap-1.5"><dt className="text-[#5f5f64]">Seit</dt><dd className="font-medium tabular-nums text-[#171815]">{formatDate(a.createdAt)}</dd></div>
                 </dl>
               </div>
               <div className="col-start-2 flex flex-wrap gap-1.5 min-[1100px]:col-start-auto">

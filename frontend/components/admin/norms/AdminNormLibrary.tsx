@@ -64,7 +64,7 @@ export default function AdminNormLibrary({ norms, loading, watchedIds, digests, 
       {/* Eine Werkzeugleiste: oben Ebene und Hochladen, darunter Suche und Filter */}
       <div className="tba-glass tba-glass--flat space-y-3 rounded-[24px] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex flex-wrap gap-1 rounded-2xl bg-[#f1ece3] p-1" role="tablist" aria-label="Ebene">
+          <div className="inline-flex flex-wrap gap-1 rounded-2xl bg-[#e9e3d8] p-1" role="tablist" aria-label="Ebene">
             {LEVELS.map((level) => {
               const selected = filter.level === level.id;
               return (
@@ -74,7 +74,7 @@ export default function AdminNormLibrary({ norms, loading, watchedIds, digests, 
                   role="tab"
                   aria-selected={selected}
                   onClick={() => patch({ level: level.id, canton: "" })}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${selected ? "bg-[#151414] text-white shadow" : "text-[#151414] hover:bg-white"}`}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${selected ? "bg-[#171815] text-white shadow" : "text-[#171815] hover:bg-white"}`}
                 >
                   {level.label}
                   <span className={`text-[13px] tabular-nums ${selected ? "text-white/75" : "text-[#5f5f64]"}`}>{counts[level.id]}</span>
@@ -86,7 +86,7 @@ export default function AdminNormLibrary({ norms, loading, watchedIds, digests, 
             type="button"
             onClick={() => setUploadOpen((v) => !v)}
             aria-expanded={uploadOpen}
-            className="rounded-xl bg-[#151414] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30]"
+            className="rounded-xl bg-[#171815] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30]"
           >
             + Norm hochladen
           </button>
@@ -134,7 +134,7 @@ export default function AdminNormLibrary({ norms, loading, watchedIds, digests, 
         {filtered && (
           <p className="flex items-center gap-3 text-sm text-[#46464a]">
             {shown} von {norms.length} Normen
-            <button type="button" onClick={() => setFilter(EMPTY_LIBRARY_FILTER)} className="font-semibold text-[#151414] underline underline-offset-2">
+            <button type="button" onClick={() => setFilter(EMPTY_LIBRARY_FILTER)} className="font-semibold text-[#171815] underline underline-offset-2">
               Filter zurücksetzen
             </button>
           </p>
@@ -146,11 +146,11 @@ export default function AdminNormLibrary({ norms, loading, watchedIds, digests, 
       {loading ? (
         <div className="space-y-2" aria-busy="true">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-16 animate-pulse rounded-xl bg-[rgba(21,20,20,.05)] motion-reduce:animate-none" />
+            <div key={i} className="h-16 animate-pulse rounded-xl bg-[rgba(23,24,21,.05)] motion-reduce:animate-none" />
           ))}
         </div>
       ) : shown === 0 ? (
-        <p className="rounded-xl border border-[rgba(21,20,20,0.08)] bg-white p-8 text-center text-sm text-[#46464a]">
+        <p className="rounded-xl border border-[rgba(23,24,21,0.08)] bg-white p-8 text-center text-sm text-[#46464a]">
           {norms.length === 0 ? "Noch keine plattformweiten Normen." : "Keine Normen für diese Auswahl."}
         </p>
       ) : (

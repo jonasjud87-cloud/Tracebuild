@@ -82,7 +82,7 @@ export interface GroupTone {
 }
 
 export function groupTone(label: string): GroupTone {
-  if (label === "Bund") return { bar: "bg-[#151414] text-white", sub: "text-white/80", edge: "border-[#151414]" };
-  if (label.startsWith("Kanton")) return { bar: "bg-[#CBBFAE] text-[#151414]", sub: "text-[#46464a]", edge: "border-[#CBBFAE]" };
-  return { bar: "bg-[rgba(21,20,20,.1)] text-[#151414]", sub: "text-[#46464a]", edge: "border-[rgba(21,20,20,.25)]" };
+  if (label === "Bund") return { bar: "bg-[#171815] text-white", sub: "text-white/80", edge: "border-[#171815]" };
+  if (label.startsWith("Kanton")) return { bar: "bg-[#ccc3b3] text-[#171815]", sub: "text-[#46464a]", edge: "border-[#ccc3b3]" };
+  return { bar: "bg-[rgba(23,24,21,.1)] text-[#171815]", sub: "text-[#46464a]", edge: "border-[rgba(23,24,21,.25)]" };
 }

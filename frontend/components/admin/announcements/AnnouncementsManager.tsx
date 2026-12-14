@@ -14,24 +14,24 @@ import { EMPTY_FILTER, audienceOptions, filterAnnouncements, isFiltered, type An
 const API = "/api/v1/admin/announcements";
 
 const TYPE_BADGE: Record<AnnouncementType, string> = {
-  info: "border-[#CBBFAE]/30 bg-[#CBBFAE]/10 text-[#5f5f64]",
-  warning: "border-transparent bg-[#ff9500] text-[#151414]",
-  maintenance: "border-transparent bg-[#ff9500] text-[#151414]",
+  info: "border-[#ccc3b3]/30 bg-[#ccc3b3]/10 text-[#5f5f64]",
+  warning: "border-transparent bg-[#ff9500] text-[#171815]",
+  maintenance: "border-transparent bg-[#ff9500] text-[#171815]",
   critical: "border-transparent bg-[#d90000] text-[#ffffff]",
 };
 
 const STATE_BADGE: Record<AnnouncementState, { label: string; cls: string }> = {
-  scheduled: { label: "Geplant", cls: "border-[#CBBFAE]/30 bg-[#CBBFAE]/10 text-[#5f5f64]" },
-  live: { label: "Live", cls: "border-transparent bg-[#00a651] text-[#151414]" },
-  expired: { label: "Abgelaufen", cls: "border-[#8c8b8e] bg-[rgba(21,20,20,.05)] text-[#5f5f64]" },
-  disabled: { label: "Deaktiviert", cls: "border-[#8c8b8e] bg-[rgba(21,20,20,.05)] text-[#5f5f64]" },
+  scheduled: { label: "Geplant", cls: "border-[#ccc3b3]/30 bg-[#ccc3b3]/10 text-[#5f5f64]" },
+  live: { label: "Live", cls: "border-transparent bg-[#00a651] text-[#171815]" },
+  expired: { label: "Abgelaufen", cls: "border-[#8c8b8e] bg-[rgba(23,24,21,.05)] text-[#5f5f64]" },
+  disabled: { label: "Deaktiviert", cls: "border-[#8c8b8e] bg-[rgba(23,24,21,.05)] text-[#5f5f64]" },
 };
 
-const FIELD = "rounded-xl border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#151414] focus:outline-none focus:ring-2 focus:ring-[rgba(203,191,174,.55)] focus:border-[#151414]";
+const FIELD = "rounded-xl border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#171815] focus:outline-none focus:ring-2 focus:ring-[rgba(204,195,179,.55)] focus:border-[#171815]";
 const LABEL = "mb-1 block text-sm text-[#5f5f64]";
 
-const ACTION_BTN = "rounded-lg border border-[rgba(21,20,20,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#151414] transition-colors hover:border-[#151414] hover:bg-[#151414] hover:text-white disabled:pointer-events-none disabled:opacity-35";
-const PANEL = "rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white";
+const ACTION_BTN = "rounded-lg border border-[rgba(23,24,21,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white disabled:pointer-events-none disabled:opacity-35";
+const PANEL = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
 
 function typeLabel(t: AnnouncementType) {
   return TYPE_OPTIONS.find(o => o.value === t)?.label ?? t;
@@ -66,7 +66,7 @@ function Skeleton() {
   return (
     <div className="space-y-3" aria-busy="true" aria-label="Ankündigungen werden geladen">
       {[0, 1, 2].map(i => (
-        <div key={i} className="h-24 animate-pulse rounded-2xl border border-[rgba(21,20,20,.08)] bg-[rgba(21,20,20,.05)]" />
+        <div key={i} className="h-24 animate-pulse rounded-2xl border border-[rgba(23,24,21,.08)] bg-[rgba(23,24,21,.05)]" />
       ))}
     </div>
   );
@@ -209,11 +209,11 @@ export default function AnnouncementsManager() {
       />
 
       {items.length > 0 && (
-        <div role="group" aria-label="Nach Status filtern" className={`${PANEL} grid grid-cols-2 gap-px overflow-hidden bg-[rgba(21,20,20,.09)] min-[900px]:grid-cols-5`}>
+        <div role="group" aria-label="Nach Status filtern" className={`${PANEL} grid grid-cols-2 gap-px overflow-hidden bg-[rgba(23,24,21,.09)] min-[900px]:grid-cols-5`}>
           {([["all", "Gesamt"], ["live", "Live"], ["scheduled", "Geplant"], ["expired", "Abgelaufen"], ["disabled", "Deaktiviert"]] as const).map(([key, label]) => {
             const active = filter.state === key;
             return (
-              <button key={key} type="button" aria-pressed={active} onClick={() => setFilter(f => ({ ...f, state: key }))} className={`px-5 py-4 text-left transition-colors max-[899px]:first:col-span-2 ${active ? "bg-[#151414] text-white" : "bg-white text-[#151414] hover:bg-[#faf7f1]"}`}>
+              <button key={key} type="button" aria-pressed={active} onClick={() => setFilter(f => ({ ...f, state: key }))} className={`px-5 py-4 text-left transition-colors max-[899px]:first:col-span-2 ${active ? "bg-[#171815] text-white" : "bg-white text-[#171815] hover:bg-[#f4efe6]"}`}>
                 <span className="block text-[28px] font-extrabold leading-none tabular-nums">{key === "all" ? items.length : items.filter(a => a.state === key).length}</span>
                 <span className={`mt-1.5 block text-sm ${active ? "text-white/75" : "text-[#46464a]"}`}>{label}</span>
               </button>
@@ -230,13 +230,13 @@ export default function AnnouncementsManager() {
           <button type="button" onClick={load} className={ACTION_BTN}>Erneut versuchen</button>
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#8c8b8e] bg-[rgba(21,20,20,.05)] p-10 text-center">
-          <p className="mb-1 text-base font-semibold text-[#151414]">Noch keine Ankündigungen</p>
+        <div className="rounded-2xl border border-dashed border-[#8c8b8e] bg-[rgba(23,24,21,.05)] p-10 text-center">
+          <p className="mb-1 text-base font-semibold text-[#171815]">Noch keine Ankündigungen</p>
           <p className="mb-5 text-sm text-[#5f5f64]">Legen Sie die erste Ankündigung an, um Nutzer über Wartungen oder Änderungen zu informieren.</p>
           <button
             type="button"
             onClick={openCreate}
-            className="rounded-xl tba-btn bg-[#151414] hover:bg-[#2e2e30] px-4 py-2.5 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+            className="rounded-xl tba-btn bg-[#171815] hover:bg-[#2e2e30] px-4 py-2.5 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
           >
             Neue Ankündigung
           </button>
@@ -267,16 +267,16 @@ export default function AnnouncementsManager() {
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px]">
             <p className="text-[#5f5f64]" aria-live="polite">{visible.length} von {items.length} Ankündigungen</p>
             {isFiltered(filter) && (
-              <button type="button" onClick={() => setFilter(EMPTY_FILTER)} className="font-semibold text-[#151414] underline underline-offset-4">Filter zurücksetzen</button>
+              <button type="button" onClick={() => setFilter(EMPTY_FILTER)} className="font-semibold text-[#171815] underline underline-offset-4">Filter zurücksetzen</button>
             )}
           </div>
         </div>
         {visible.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#8c8b8e] bg-[rgba(21,20,20,.05)] p-8 text-center text-sm text-[#46464a]">
+          <div className="rounded-2xl border border-dashed border-[#8c8b8e] bg-[rgba(23,24,21,.05)] p-8 text-center text-sm text-[#46464a]">
             Keine Ankündigung passt zu diesen Filtern.
           </div>
         ) : (
-        <ul className={`${PANEL} divide-y divide-[rgba(21,20,20,.09)] overflow-hidden`} aria-busy={loading}>
+        <ul className={`${PANEL} divide-y divide-[rgba(23,24,21,.09)] overflow-hidden`} aria-busy={loading}>
           {visible.map(a => {
             const st = STATE_BADGE[a.state];
             const busy = busyId === a.id;
@@ -284,7 +284,7 @@ export default function AnnouncementsManager() {
               <li key={a.id} className="grid gap-x-6 gap-y-3 px-5 py-4 min-[1100px]:grid-cols-[minmax(0,1fr)_auto] min-[1100px]:items-center">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="mr-1 text-[15px] font-bold text-[#151414]" style={{ overflowWrap: "anywhere" }}>{a.title}</h2>
+                    <h2 className="mr-1 text-[15px] font-bold text-[#171815]" style={{ overflowWrap: "anywhere" }}>{a.title}</h2>
                     <span className={`rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${st.cls}`}>{st.label}</span>
                     <span className={`rounded-full border px-2.5 py-0.5 text-[12px] font-semibold ${TYPE_BADGE[a.type]}`}>{typeLabel(a.type)}</span>
                   </div>
@@ -298,7 +298,7 @@ export default function AnnouncementsManager() {
                     ].map(([label, value]) => (
                       <div key={label} className="flex gap-1.5">
                         <dt className="text-[#5f5f64]">{label}</dt>
-                        <dd className="font-medium text-[#151414]" style={{ overflowWrap: "anywhere" }}>{value}</dd>
+                        <dd className="font-medium text-[#171815]" style={{ overflowWrap: "anywhere" }}>{value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -308,7 +308,7 @@ export default function AnnouncementsManager() {
                   <button type="button" onClick={() => toggleActive(a)} disabled={busy} className={ACTION_BTN}>
                     {busy ? "Bitte warten …" : a.active ? "Deaktivieren" : "Aktivieren"}
                   </button>
-                  <button type="button" onClick={() => setDeleting(a)} disabled={busy} className="rounded-lg border border-[rgba(163,32,26,.35)] px-3 py-1.5 text-[13px] font-semibold text-[#d90000] transition-colors hover:bg-[#ffdcd9] disabled:pointer-events-none disabled:opacity-35">Löschen</button>
+                  <button type="button" onClick={() => setDeleting(a)} disabled={busy} className="rounded-lg border border-[rgba(217,0,0,.35)] px-3 py-1.5 text-[13px] font-semibold text-[#d90000] transition-colors hover:bg-[#ffdcd9] disabled:pointer-events-none disabled:opacity-35">Löschen</button>
                 </div>
               </li>
             );

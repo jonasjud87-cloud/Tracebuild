@@ -120,7 +120,7 @@ export default function AnalysesMonitor({ embedded = false }: { embedded?: boole
                     role="switch"
                     checked={autoRefresh}
                     onChange={(e) => setAutoRefresh(e.target.checked)}
-                    className="h-4 w-4 accent-[#cbbfae]"
+                    className="h-4 w-4 accent-[#ccc3b3]"
                   />
                   Auto-Refresh ({AUTO_REFRESH_MS / 1000} s)
                 </label>
@@ -141,7 +141,7 @@ export default function AnalysesMonitor({ embedded = false }: { embedded?: boole
         )}
         {embedded && <header className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <Title className={embedded ? "text-base font-semibold text-[#151414]" : "text-2xl font-bold text-[#151414]"}>{embedded ? "Analysen im Überblick" : "Analysen-Monitor"}</Title>
+            <Title className={embedded ? "text-base font-semibold text-[#171815]" : "text-2xl font-bold text-[#171815]"}>{embedded ? "Analysen im Überblick" : "Analysen-Monitor"}</Title>
             <p className="mt-1 text-[13px] text-[#5f5f64]" aria-live="polite">
               {m.lastUpdated ? `Zuletzt aktualisiert ${formatAgo(new Date(m.lastUpdated).toISOString(), now)}` : "Wird geladen …"}
             </p>
@@ -153,7 +153,7 @@ export default function AnalysesMonitor({ embedded = false }: { embedded?: boole
                 role="switch"
                 checked={autoRefresh}
                 onChange={(e) => setAutoRefresh(e.target.checked)}
-                className="h-4 w-4 accent-[#151414]"
+                className="h-4 w-4 accent-[#171815]"
               />
               Auto-Refresh ({AUTO_REFRESH_MS / 1000} s)
             </label>
@@ -161,7 +161,7 @@ export default function AnalysesMonitor({ embedded = false }: { embedded?: boole
               type="button"
               onClick={() => void m.refresh()}
               disabled={m.refreshing}
-              className="flex items-center gap-2 rounded-xl tba-btn bg-[#151414] hover:bg-[#2e2e30] px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+              className="flex items-center gap-2 rounded-xl tba-btn bg-[#171815] hover:bg-[#2e2e30] px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className={m.refreshing ? "animate-spin" : ""}>
                 <path d="M12 7a5 5 0 1 1-1.6-3.7M12 2v3H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -204,7 +204,7 @@ export default function AnalysesMonitor({ embedded = false }: { embedded?: boole
               <button
                 type="button"
                 onClick={() => setHighlightOrphans(false)}
-                className="rounded px-1.5 py-1 text-[#46464a] underline hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+                className="rounded px-1.5 py-1 text-[#46464a] underline hover:text-[#171815] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
               >
                 Hervorhebung entfernen
               </button>
@@ -216,7 +216,7 @@ export default function AnalysesMonitor({ embedded = false }: { embedded?: boole
               <button
                 type="button"
                 onClick={() => void m.refresh()}
-                className="rounded-lg border border-[#ff9500]/40 px-2.5 py-1 font-semibold hover:bg-[#ff9500]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+                className="rounded-lg border border-[#ff9500]/40 px-2.5 py-1 font-semibold hover:bg-[#ff9500]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
               >
                 Zurücksetzen und neu laden
               </button>

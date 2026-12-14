@@ -9,8 +9,8 @@ const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const STEPS = [
   ["01", "PDF hochladen", "Tracebuild prüft den Plan gegen relevante Normen und Vorschriften."],
-  ["02", "Klare Übersicht", "Du erkennst sofort, was passt, kritisch ist oder geprüft werden sollte."],
-  ["03", "Volle Kontrolle", "Deine Zeichnung bleibt unverändert. Die Freigabe liegt bei euch."],
+  ["02", "Klare Übersicht", "Sie erkennen sofort, was passt, kritisch ist oder geprüft werden sollte."],
+  ["03", "Volle Kontrolle", "Ihre Zeichnung bleibt unverändert. Die Freigabe liegt bei Ihnen."],
 ];
 
 const ART = [
@@ -24,7 +24,7 @@ const ART = [
   </svg>,
   // drei Befunde schieben nacheinander herein
   <svg key="liste" viewBox="0 0 160 180" className={s.art} aria-hidden="true">
-    {[["#8fbf8a", "Passt"], ["#e5926c", "Kritisch"], ["#e8cf8e", "Prüfen"]].map(([color, label], i) => (
+    {[["#2ee87f", "Passt"], ["#ff5a4f", "Kritisch"], ["#ff9500", "Prüfen"]].map(([color, label], i) => (
       <g key={label} className={s.row} style={at(i)}>
         <rect x="6" y={20 + i * 50} width="148" height="40" rx="12" className={s.pill} />
         <circle cx="28" cy={40 + i * 50} r="7" fill={color} stroke="none" />
@@ -43,8 +43,8 @@ const ART = [
 
 const QUALITY = [
   ["Eure Daten sind sicher.", "Verschlüsselt und zugriffskontrolliert", "security"],
-  ["Tracebuild prüft. Ihr entscheidet.", "Am Plan ändert sich nichts, die Freigabe bleibt bei euch", "decision"],
-  ["Ändert sich was, sagen wir Bescheid.", "Wir behalten die Vorgaben für euch im Auge", "model"],
+  ["Tracebuild prüft. Sie entscheiden.", "Am Plan ändert sich nichts, die Freigabe bleibt bei Ihnen", "decision"],
+  ["Ändert sich was, sagen wir Bescheid.", "Wir behalten die Vorgaben für Sie im Auge", "model"],
 ];
 
 export default function Szenen() {
@@ -85,7 +85,7 @@ export default function Szenen() {
           <div className={s.heroText}>
             <p className={s.label}>Tracebuild Architect</p>
             <h1>Normen einhalten.</h1>
-            <p>Tracebuild prüft eure Zeichnungen, gleicht sie mit geltenden Normen und Vorschriften ab und macht Abweichungen sichtbar.</p>
+            <p>Tracebuild prüft Ihre Zeichnungen, gleicht sie mit geltenden Normen und Vorschriften ab und macht Abweichungen sichtbar.</p>
             <a href="mailto:info@tracebuild.ch?subject=Demo%20Tracebuild%20Architect" className={s.button}>Demo anfragen</a>
             <HomeLink className={s.back}>Zur Unternehmensseite</HomeLink>
           </div>

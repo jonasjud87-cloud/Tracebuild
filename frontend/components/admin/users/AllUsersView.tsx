@@ -35,16 +35,16 @@ interface Props {
 }
 
 const STATUS_STYLE: Record<RowStatus, { label: string; cls: string; dot: string }> = {
-  active: { label: "Aktiv", cls: "bg-[#00a651] text-[#151414]", dot: "bg-[#00a651]" },
-  pending: { label: "Ausstehend", cls: "bg-[#ff9500] text-[#151414]", dot: "bg-[#ff9500]" },
+  active: { label: "Aktiv", cls: "bg-[#00a651] text-[#171815]", dot: "bg-[#00a651]" },
+  pending: { label: "Ausstehend", cls: "bg-[#ff9500] text-[#171815]", dot: "bg-[#ff9500]" },
   blocked: { label: "Gesperrt", cls: "bg-[#d90000] text-[#ffffff]", dot: "bg-[#d90000]" },
 };
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151414] focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171815] focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 
 const controlCls =
-  "w-full rounded-xl border border-[#8c8b8e] bg-white px-3 py-2.5 text-sm text-[#151414] focus:border-[#151414] focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55";
+  "w-full rounded-xl border border-[#8c8b8e] bg-white px-3 py-2.5 text-sm text-[#171815] focus:border-[#171815] focus:outline-none focus:ring-2 focus:ring-[#ccc3b3]/55";
 
 const TH = "py-3.5 px-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#46464a]";
 
@@ -133,7 +133,7 @@ function RowMenu({
         disabled={disabled}
         onClick={toggle}
         onKeyDown={e => { if (e.key === "ArrowDown" && !open) { e.preventDefault(); toggle(); } }}
-        className={`rounded-lg p-1.5 text-[#46464a] transition-colors hover:bg-[#f4efe6] hover:text-[#151414] disabled:opacity-40 ${focusRing}`}
+        className={`rounded-lg p-1.5 text-[#46464a] transition-colors hover:bg-[#f4efe6] hover:text-[#171815] disabled:opacity-40 ${focusRing}`}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <circle cx="3" cy="8" r="1.4" /><circle cx="8" cy="8" r="1.4" /><circle cx="13" cy="8" r="1.4" />
@@ -146,7 +146,7 @@ function RowMenu({
           aria-label={`Aktionen für ${label}`}
           onKeyDown={onMenuKey}
           style={{ position: "fixed", top: pos.top, right: pos.right }}
-          className="z-50 w-64 overflow-hidden rounded-xl border border-[rgba(21,20,20,0.15)] bg-white py-1 shadow-2xl"
+          className="z-50 w-64 overflow-hidden rounded-xl border border-[rgba(23,24,21,0.15)] bg-white py-1 shadow-2xl"
         >
           {user.rowStatus === "pending" ? (
             <p className="px-3 py-2 text-sm text-[#46464a]">Einladung noch nicht angenommen.</p>
@@ -168,7 +168,7 @@ function RowMenu({
                 type="button"
                 role="menuitem"
                 onClick={() => { setOpen(false); onSelect("reset"); }}
-                className={`${itemCls} text-[#151414]`}
+                className={`${itemCls} text-[#171815]`}
               >
                 Passwort zurücksetzen
               </button>
@@ -320,7 +320,7 @@ export default function AllUsersView({
     if (kind === "block")
       return {
         title: `${name} sperren?`,
-        description: "Der Nutzer kann sich nicht mehr anmelden und verliert den Zugriff auf Tracebuild. Du kannst die Sperre jederzeit aufheben.",
+        description: "Der Nutzer kann sich nicht mehr anmelden und verliert den Zugriff auf Tracebuild. Sie können die Sperre jederzeit aufheben.",
         confirmLabel: "Sperren",
         tone: "danger" as const,
       };
@@ -345,7 +345,7 @@ export default function AllUsersView({
     <div className="space-y-4">
       <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-base font-semibold text-[#151414]">Alle Nutzer</h2>
+          <h2 className="text-base font-semibold text-[#171815]">Alle Nutzer</h2>
           <p className="mt-0.5 text-sm text-[#5f5f64]" aria-live="polite">
             {loading && total === 0 ? "Wird geladen …" : `${visible.length} von ${total} Nutzern in ${groups.length} ${groups.length === 1 ? "Organisation" : "Organisationen"}`}
           </p>
@@ -353,7 +353,7 @@ export default function AllUsersView({
         <button
           type="button"
           onClick={onInvite}
-          className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#151414] hover:bg-[#2e2e30] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#cbbfae]/25 transition-all active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+          className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#171815] hover:bg-[#2e2e30] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#ccc3b3]/25 transition-all active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
         >
           <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
             <path d="M5.5 1V10M1 5.5H10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -391,7 +391,7 @@ export default function AllUsersView({
       {loading && total === 0 && !error ? (
         <div role="status" aria-label="Nutzer werden geladen" className="space-y-px tba-glass tba-glass--flat overflow-hidden rounded-2xl">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-14 animate-pulse border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6] last:border-0" />
+            <div key={i} className="h-14 animate-pulse border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6] last:border-0" />
           ))}
         </div>
       ) : error && total === 0 ? (
@@ -401,20 +401,20 @@ export default function AllUsersView({
             type="button"
             onClick={() => { void onReload(); }}
             disabled={loading}
-            className="mt-3 rounded-xl border border-[#8c8b8e] px-4 py-2 text-sm font-medium text-[#5f5f64] hover:bg-[#f4efe6] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+            className="mt-3 rounded-xl border border-[#8c8b8e] px-4 py-2 text-sm font-medium text-[#5f5f64] hover:bg-[#f4efe6] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
           >
             {loading ? "Lädt …" : "Erneut versuchen"}
           </button>
         </div>
       ) : total === 0 ? (
-        <div className="rounded-2xl border border-[rgba(21,20,20,0.08)] bg-white p-12 text-center">
+        <div className="rounded-2xl border border-[rgba(23,24,21,0.08)] bg-white p-12 text-center">
           <p className="text-sm font-medium text-[#46464a]">Noch keine Nutzer vorhanden</p>
         </div>
       ) : visible.length === 0 ? (
-        <div className="rounded-2xl border border-[rgba(21,20,20,0.08)] bg-white p-12 text-center">
+        <div className="rounded-2xl border border-[rgba(23,24,21,0.08)] bg-white p-12 text-center">
           <p className="text-sm font-medium text-[#46464a]">Keine Nutzer gefunden</p>
           {filtersActive && (
-            <button type="button" onClick={resetFilters} className="mt-2 rounded text-sm text-[#5f5f64] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]">
+            <button type="button" onClick={resetFilters} className="mt-2 rounded text-sm text-[#5f5f64] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]">
               Filter zurücksetzen
             </button>
           )}
@@ -432,7 +432,7 @@ export default function AllUsersView({
           <div ref={regionRef} role="region" aria-label="Alle Nutzer" tabIndex={0} className={`overflow-x-auto tba-scroll-x ${focusRing}`}>
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f4efe6]">
+                <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
                   <th scope="col" className={`${TH} px-4`}>Nutzer</th>
                   <th scope="col" className={TH}>Organisation</th>
                   <th scope="col" className={TH}>Rolle</th>
@@ -448,18 +448,18 @@ export default function AllUsersView({
                   const rowBusy = busyId === u.id;
                   const resendKey = `${u.orgId}:${u.email}`;
                   return (
-                    <tr key={`${u.orgId}:${u.id}`} aria-busy={rowBusy} className={`border-b border-[rgba(21,20,20,0.08)] transition-colors last:border-0 tba-row ${rowBusy ? "opacity-60" : ""}`}>
+                    <tr key={`${u.orgId}:${u.id}`} aria-busy={rowBusy} className={`border-b border-[rgba(23,24,21,0.08)] transition-colors last:border-0 tba-row ${rowBusy ? "opacity-60" : ""}`}>
                       <th scope="row" className="max-w-[240px] px-4 py-3 text-left font-normal">
-                        <div className="truncate font-medium text-[#151414]" title={u.name ?? undefined}>
+                        <div className="truncate font-medium text-[#171815]" title={u.name ?? undefined}>
                           {u.name ?? "—"}
-                          {isSelf && <span className="ml-2 rounded-full bg-[#cbbfae]/30 px-1.5 py-0.5 text-[13px] font-semibold text-[#5f5f64]">Du</span>}
+                          {isSelf && <span className="ml-2 rounded-full bg-[#ccc3b3]/30 px-1.5 py-0.5 text-[13px] font-semibold text-[#5f5f64]">Sie</span>}
                         </div>
                         <div className="truncate text-sm text-[#46464a]" title={u.email}>{u.email}</div>
                       </th>
                       <td className="max-w-[160px] truncate px-3 py-3 text-[#46464a]" title={u.orgName}>{u.orgName}</td>
                       <td className="px-3 py-3">
                         <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${
-                          u.role === "org_admin" || u.role === "super_admin" ? "bg-[#cbbfae]/30 text-[#5f5f64]" : "bg-[rgba(21,20,20,0.08)] text-[#46464a]"
+                          u.role === "org_admin" || u.role === "super_admin" ? "bg-[#ccc3b3]/30 text-[#5f5f64]" : "bg-[rgba(23,24,21,0.08)] text-[#46464a]"
                         }`}>
                           {roleLabels[u.role] ?? u.role}
                         </span>
@@ -482,7 +482,7 @@ export default function AllUsersView({
                               type="button"
                               onClick={() => onResendInvite(u.orgId, u.email, u.role, u.name)}
                               disabled={resendingId === resendKey}
-                              className="whitespace-nowrap rounded text-sm font-medium text-[#5f5f64] transition-colors hover:text-[#151414] disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+                              className="whitespace-nowrap rounded text-sm font-medium text-[#5f5f64] transition-colors hover:text-[#171815] disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
                               title="Einladung erneut senden"
                             >
                               {resendingId === resendKey ? "…" : "Erneut einladen"}

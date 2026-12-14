@@ -31,4 +31,4 @@ export interface AdminNorm {
 }
 
 export const inputCls =
-  "w-full rounded-lg px-3 py-2 text-sm text-[#151414] bg-white border border-[#8c8b8e] placeholder:text-[#5f5f64] focus:outline-none focus:ring-2 focus:ring-[#cbbfae]/55 focus:border-[#151414] transition-colors";
+  "w-full rounded-lg px-3 py-2 text-sm text-[#171815] bg-white border border-[#8c8b8e] placeholder:text-[#5f5f64] focus:outline-none focus:ring-2 focus:ring-[#ccc3b3]/55 focus:border-[#171815] transition-colors";

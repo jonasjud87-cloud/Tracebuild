@@ -19,7 +19,7 @@ interface Props {
 }
 
 const FIELD =
-  "rounded-xl border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#151414] focus:border-[#151414] focus:outline-none focus:ring-2 focus:ring-[rgba(203,191,174,.55)]";
+  "rounded-xl border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#171815] focus:border-[#171815] focus:outline-none focus:ring-2 focus:ring-[rgba(204,195,179,.55)]";
 
 export default function AnalysesFilters({
   view, orgs, org, range, minCost, expensiveChf, dirty, onOrg, onRange, onMinCost, onReset,
@@ -76,7 +76,7 @@ export default function AnalysesFilters({
         <button
           type="button"
           onClick={onReset}
-          className="rounded-xl px-3 py-2 text-sm font-medium text-[#5f5f64] hover:text-[#151414] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414]"
+          className="rounded-xl px-3 py-2 text-sm font-medium text-[#5f5f64] hover:text-[#171815] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]"
         >
           Filter zurücksetzen
         </button>

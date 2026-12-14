@@ -91,14 +91,14 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
           mainRef.current?.focus();
           mainRef.current?.scrollIntoView();
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-[#151414] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-[#171815] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Zum Inhalt springen
       </a>
 
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-[rgba(21,20,20,.55)] backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-40 bg-[rgba(23,24,21,.55)] backdrop-blur-[2px] lg:hidden"
           onClick={close}
           aria-hidden="true"
         />
@@ -136,7 +136,7 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
             <Link
               href="/portal"
               title="Zurück zum Unternehmens-Hub"
-              className="flex h-9 items-center gap-1.5 rounded-full border border-white/40 px-2.5 text-sm text-white transition-colors hover:border-[#cbbfae] hover:bg-white/10 sm:px-3.5"
+              className="flex h-9 items-center gap-1.5 rounded-full border border-white/40 px-2.5 text-sm text-white transition-colors hover:border-[#ccc3b3] hover:bg-white/10 sm:px-3.5"
             >
               <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
                 <path d="M8 2.5L4 6.5L8 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -154,7 +154,7 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
               aria-label="Profil bearbeiten"
               className="flex items-center gap-2 rounded-full p-0.5 tba-profile-link transition-colors sm:pr-2"
             >
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#cbbfae] text-[13px] font-bold text-[#151414]">
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#ccc3b3] text-[13px] font-bold text-[#171815]">
                 {userEmail.charAt(0).toUpperCase()}
               </span>
               <span className="hidden max-w-[12rem] truncate text-sm text-white md:inline">{userEmail}</span>
@@ -165,7 +165,7 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
             type="button"
             onClick={handleLogout}
             aria-label="Abmelden"
-            className="flex h-9 items-center gap-1.5 rounded-full border border-white/40 px-2.5 text-sm text-white transition-colors hover:border-[#cbbfae] hover:bg-white/10 sm:px-3.5"
+            className="flex h-9 items-center gap-1.5 rounded-full border border-white/40 px-2.5 text-sm text-white transition-colors hover:border-[#ccc3b3] hover:bg-white/10 sm:px-3.5"
           >
             <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
               <path
@@ -185,7 +185,7 @@ export default function AdminShell({ userEmail, children }: { userEmail: string;
         role={open ? "dialog" : undefined}
         aria-modal={open ? "true" : undefined}
         aria-label={open ? "Admin-Navigation" : undefined}
-        className={`tba-onblack fixed bottom-0 left-0 top-0 z-[55] flex w-[270px] max-w-[85vw] flex-col border-r border-white/10 bg-[#151414] transition-transform duration-200 motion-reduce:transition-none lg:top-14 lg:z-40 lg:visible lg:translate-x-0 lg:border-r-0 ${
+        className={`tba-onblack fixed bottom-0 left-0 top-0 z-[55] flex w-[270px] max-w-[85vw] flex-col border-r border-white/10 bg-[#171815] transition-transform duration-200 motion-reduce:transition-none lg:top-14 lg:z-40 lg:visible lg:translate-x-0 lg:border-r-0 ${
           open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >

@@ -30,7 +30,7 @@ export default function AdminTabs<T extends string>({ tabs, active, onChange, pr
   };
 
   return (
-    <div role="tablist" aria-label={label} className="flex flex-wrap gap-2 border-b border-[rgba(21,20,20,.12)] pb-3">
+    <div role="tablist" aria-label={label} className="flex flex-wrap gap-2 border-b border-[rgba(23,24,21,.12)] pb-3">
       {tabs.map((tab) => {
         const selected = tab.id === active;
         const badge = badges[tab.id] ?? 0;
@@ -57,15 +57,15 @@ export default function AdminTabs<T extends string>({ tabs, active, onChange, pr
                 move(-1);
               }
             }}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#151414] ${
-              selected ? "bg-[#151414] text-white" : "border border-[#8c8b8e] bg-white text-[#151414] hover:border-[#151414]"
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171815] ${
+              selected ? "bg-[#171815] text-white" : "border border-[#8c8b8e] bg-white text-[#171815] hover:border-[#171815]"
             }`}
           >
             {tab.label}
             {badge > 0 && (
               <span
                 className={`min-w-[20px] rounded-full px-1.5 text-center text-[13px] font-bold leading-5 ${
-                  selected ? "bg-[#ff9500] text-[#151414]" : "bg-[#ff9500] text-[#151414]"
+                  selected ? "bg-[#ff9500] text-[#171815]" : "bg-[#ff9500] text-[#171815]"
                 }`}
               >
                 {badge}

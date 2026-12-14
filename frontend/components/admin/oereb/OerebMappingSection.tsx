@@ -115,12 +115,12 @@ export default function OerebMappingSection() {
   const visible = mappings.filter((m) => !query || `${themeLabel(m.theme_code)} ${m.theme_code} ${m.category_pattern}`.toLowerCase().includes(query));
   const groups = Array.from(new Set(visible.map((m) => m.theme_code)), (code) => ({ code, rows: visible.filter((m) => m.theme_code === code) }));
   const missing = OEREB_FEDERAL_THEMES.filter((t) => !mappings.some((m) => m.theme_code === t.code && m.active));
-  const panel = "rounded-[24px] border border-[rgba(21,20,20,0.08)] bg-white";
+  const panel = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
 
   return (
     <div className="space-y-4">
       <form onSubmit={handleAdd} className={`${panel} p-5`}>
-        <h2 className="text-base font-bold text-[#151414]">Neue Zuordnung</h2>
+        <h2 className="text-base font-bold text-[#171815]">Neue Zuordnung</h2>
         <div className="mt-3 grid items-end gap-3 min-[900px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto]">
           <label className="min-w-0 text-sm text-[#5f5f64]">
             <span className="mb-1 block">ÖREB-Thema</span>
@@ -134,13 +134,13 @@ export default function OerebMappingSection() {
             <span className="mb-1 block">Kategorie-Muster</span>
             <input id="tba-pattern" type="text" value={pattern} onChange={(e) => setPattern(e.target.value)} placeholder="z. B. gewässer, lärm, wald" className={`${inputCls} h-[42px] w-full`} />
           </label>
-          <button type="submit" disabled={adding || !pattern.trim()} className="h-[42px] rounded-xl bg-[#151414] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30] disabled:opacity-40">
+          <button type="submit" disabled={adding || !pattern.trim()} className="h-[42px] rounded-xl bg-[#171815] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30] disabled:opacity-40">
             {adding ? "Wird gespeichert…" : "Hinzufügen"}
           </button>
         </div>
         {formError && <p role="alert" className="mt-3 rounded-lg border border-transparent bg-[#d90000] px-3 py-2 text-sm text-[#ffffff]">{formError}</p>}
         <details className="mt-3 text-sm text-[#5f5f64]">
-          <summary className="cursor-pointer font-semibold text-[#151414]">Wie funktioniert die Zuordnung?</summary>
+          <summary className="cursor-pointer font-semibold text-[#171815]">Wie funktioniert die Zuordnung?</summary>
           <div className="mt-2 max-w-3xl space-y-2">
             <p>Ein ÖREB-Thema wird über die Kategorie mit Normen verknüpft. Betrifft das Thema das Grundstück, gilt eine Norm mit passender Kategorie als Antwort. Fehlt sie, meldet das Projekt eine Lücke.</p>
             <p>Das Muster «lärm» passt auf jede Kategorie, die «lärm» enthält (Gross- und Kleinschreibung egal). Berücksichtigt werden nur Bundes-Pflichtthemen und Normen, die zum Ort des Projekts gehören.</p>
@@ -149,7 +149,7 @@ export default function OerebMappingSection() {
       </form>
 
       {loading ? (
-        <div className={`${panel} animate-pulse p-5`}><div className="h-3 w-1/3 rounded bg-[rgba(21,20,20,0.08)]" /></div>
+        <div className={`${panel} animate-pulse p-5`}><div className="h-3 w-1/3 rounded bg-[rgba(23,24,21,0.08)]" /></div>
       ) : loadError ? (
         <div className={`${panel} p-6 text-sm text-[#46464a]`}>
           {loadError}
@@ -158,26 +158,26 @@ export default function OerebMappingSection() {
       ) : (
         <>
           <section className={`${panel} overflow-hidden`}>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(21,20,20,0.09)] px-5 py-3">
-              <h2 className="text-base font-bold text-[#151414]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(23,24,21,0.09)] px-5 py-3">
+              <h2 className="text-base font-bold text-[#171815]">
                 Zuordnungen <span className="ml-1 font-normal tabular-nums text-[#5f5f64]">{mappings.length}</span>
               </h2>
               <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Thema oder Muster suchen" placeholder="Thema oder Muster suchen" className={`${inputCls} w-full max-w-xs`} />
             </div>
             {groups.length === 0 && <p className="px-5 py-8 text-center text-sm text-[#5f5f64]">{query ? "Keine Treffer." : "Noch keine Zuordnungen vorhanden."}</p>}
-            <ul className="divide-y divide-[rgba(21,20,20,0.09)]">
+            <ul className="divide-y divide-[rgba(23,24,21,0.09)]">
               {groups.map((g) => (
                 <li key={g.code} className="grid items-center gap-x-5 gap-y-2 px-5 py-3.5 min-[900px]:grid-cols-[320px_minmax(0,1fr)]">
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#151414]">{themeLabel(g.code)}</p>
+                    <p className="text-sm font-semibold text-[#171815]">{themeLabel(g.code)}</p>
                     <p className="font-mono text-[12px] text-[#5f5f64]" style={{ overflowWrap: "anywhere" }}>{g.code}</p>
                   </div>
                   <ul className="flex flex-wrap gap-2">
                     {g.rows.map((m) => (
-                      <li key={m.id} className={`flex items-center gap-2.5 rounded-full border py-1.5 pl-3.5 pr-2 ${m.active ? "border-transparent bg-[#f4efe6]" : "border-dashed border-[rgba(21,20,20,0.3)]"}`}>
-                        <span className={`font-mono text-[13px] ${m.active ? "text-[#151414]" : "text-[#5f5f64]"}`} style={{ overflowWrap: "anywhere" }}>{m.category_pattern}</span>
+                      <li key={m.id} className={`flex items-center gap-2.5 rounded-full border py-1.5 pl-3.5 pr-2 ${m.active ? "border-transparent bg-[#f4efe6]" : "border-dashed border-[rgba(23,24,21,0.3)]"}`}>
+                        <span className={`font-mono text-[13px] ${m.active ? "text-[#171815]" : "text-[#5f5f64]"}`} style={{ overflowWrap: "anywhere" }}>{m.category_pattern}</span>
                         {m.org_id && <span className="rounded-full bg-white px-2 text-[11px] font-semibold text-[#46464a]">Organisation</span>}
-                        <button type="button" role="switch" aria-checked={m.active} onClick={() => handleToggle(m)} disabled={busyId === m.id} title={m.active ? "Aktiv, zum Ausschalten klicken" : "Inaktiv, zum Einschalten klicken"} aria-label={`Muster ${m.category_pattern} aktiv`} className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors disabled:opacity-40 ${m.active ? "bg-[#151414]" : "bg-[#8c8b8e]"}`}>
+                        <button type="button" role="switch" aria-checked={m.active} onClick={() => handleToggle(m)} disabled={busyId === m.id} title={m.active ? "Aktiv, zum Ausschalten klicken" : "Inaktiv, zum Einschalten klicken"} aria-label={`Muster ${m.category_pattern} aktiv`} className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors disabled:opacity-40 ${m.active ? "bg-[#171815]" : "bg-[#8c8b8e]"}`}>
                           <span className={`inline-block h-3 w-3 rounded-full bg-white transition-transform ${m.active ? "translate-x-3.5" : "translate-x-0.5"}`} />
                         </button>
                         <button type="button" onClick={() => handleDelete(m)} disabled={busyId === m.id} title="Löschen" aria-label={`Muster ${m.category_pattern} löschen`} className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-base leading-none text-[#5f5f64] hover:bg-[#ffdcd9] hover:text-[#d90000] disabled:opacity-40">×</button>
@@ -191,13 +191,13 @@ export default function OerebMappingSection() {
 
           {missing.length > 0 && !query && (
             <section className={`${panel} p-5`}>
-              <h2 className="text-base font-bold text-[#151414]">
+              <h2 className="text-base font-bold text-[#171815]">
                 Themen ohne aktive Zuordnung <span className="ml-1 font-normal tabular-nums text-[#5f5f64]">{missing.length}</span>
               </h2>
               <p className="mt-1 text-sm text-[#5f5f64]">Anklicken übernimmt das Thema oben ins Formular.</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {missing.map((t) => (
-                  <button key={t.code} type="button" onClick={() => { setThemeCode(t.code); document.getElementById("tba-pattern")?.focus(); }} className="rounded-full border border-[rgba(21,20,20,0.2)] px-3 py-1.5 text-[13px] font-semibold text-[#151414] transition-colors hover:border-[#151414] hover:bg-[#151414] hover:text-white">
+                  <button key={t.code} type="button" onClick={() => { setThemeCode(t.code); document.getElementById("tba-pattern")?.focus(); }} className="rounded-full border border-[rgba(23,24,21,0.2)] px-3 py-1.5 text-[13px] font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white">
                     {t.label}
                   </button>
                 ))}

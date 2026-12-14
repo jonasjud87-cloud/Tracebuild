@@ -9,10 +9,10 @@ import ProviderLogo from "./ProviderLogo";
 export const CARD_URL = "/api/v1/admin/tool-monitoring";
 
 const STATE_CFG: Record<CardState, { label: string; pill: string; bar: string }> = {
-  ok: { label: "OK", pill: "bg-[#00a651] text-[#151414]", bar: "bg-[#00a651]" },
-  warn: { label: "Warnung", pill: "bg-[#ff9500] text-[#151414]", bar: "bg-[#ff9500]" },
+  ok: { label: "OK", pill: "bg-[#00a651] text-[#171815]", bar: "bg-[#00a651]" },
+  warn: { label: "Warnung", pill: "bg-[#ff9500] text-[#171815]", bar: "bg-[#ff9500]" },
   error: { label: "Störung", pill: "bg-[#d90000] text-[#ffffff]", bar: "bg-[#d90000]" },
-  unconfigured: { label: "Nicht eingerichtet", pill: "bg-[rgba(21,20,20,.05)] text-[#46464a]", bar: "bg-[#46464a]" },
+  unconfigured: { label: "Nicht eingerichtet", pill: "bg-[rgba(23,24,21,.05)] text-[#46464a]", bar: "bg-[#46464a]" },
 };
 
 const SOURCE_LABEL: Record<DataSource, string> = { api: "aus API", plan: "Planwert", db: "aus DB" };
@@ -52,7 +52,7 @@ function QuotaBar({ metric }: { metric: Metric }) {
   const cfg = STATE_CFG[metric.state ?? "ok"];
   return (
     <div
-      className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[rgba(21,20,20,.07)]"
+      className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[rgba(23,24,21,.07)]"
       role="progressbar"
       aria-label={`${metric.label}: ${Math.round(pct)} % genutzt`}
       aria-valuemin={0}
@@ -81,13 +81,13 @@ function CardBody({ data }: { data: CardResult }) {
   const time = checkedTime(data.checkedAt);
   return (
     <div className="text-[14px]">
-      {data.message && <p className="mb-4 text-[var(--tba-text,#151414)]">{data.message}</p>}
+      {data.message && <p className="mb-4 text-[var(--tba-text,#171815)]">{data.message}</p>}
 
       <div className="grid gap-x-10 gap-y-5 min-[900px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         {data.metrics.length > 0 && (
           <div>
             <h3 className={H3}>Nutzung</h3>
-            <dl className="divide-y divide-[rgba(21,20,20,.08)]">
+            <dl className="divide-y divide-[rgba(23,24,21,.08)]">
               {data.metrics.map((m, i) => (
                 <div key={`${m.label}-${i}`} className="py-2">
                   <div className="flex items-baseline justify-between gap-x-4">
@@ -113,7 +113,7 @@ function CardBody({ data }: { data: CardResult }) {
           {data.costs.length > 0 && (
             <div>
               <h3 className={H3}>Kosten</h3>
-              <ul className="divide-y divide-[rgba(21,20,20,.08)]">
+              <ul className="divide-y divide-[rgba(23,24,21,.08)]">
                 {data.costs.map((c, i) => (
                   <li key={`${c.label}-${i}`} className="flex items-baseline justify-between gap-x-4 py-2">
                     <span className="text-[var(--tba-text-2,#46464a)]">
@@ -143,7 +143,7 @@ function CardBody({ data }: { data: CardResult }) {
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {data.links.map(l => (
-          <a key={l.href + l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[rgba(21,20,20,.2)] px-3.5 py-1.5 text-[13px] font-semibold transition-colors hover:border-[#151414] hover:bg-[#151414] hover:text-white">
+          <a key={l.href + l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[rgba(23,24,21,.2)] px-3.5 py-1.5 text-[13px] font-semibold transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white">
             {l.label}
           </a>
         ))}
@@ -197,11 +197,11 @@ export default function ToolCard({ info, refreshNonce, onBusy, onState }: {
   const usd = data ? data.costs.reduce((sum, c) => sum + c.usd, 0) : 0;
 
   return (
-    <section className="border-b border-[rgba(21,20,20,.09)] last:border-b-0">
+    <section className="border-b border-[rgba(23,24,21,.09)] last:border-b-0">
       <h2>
         <button type="button" aria-expanded={open} onClick={() => setToggled(!open)}
-          className="grid w-full grid-cols-[12px_minmax(0,1fr)_auto_14px] items-center gap-x-4 px-5 py-4 text-left transition-colors hover:bg-[#f7f4ee] min-[900px]:grid-cols-[12px_220px_minmax(0,1fr)_130px_120px_140px_14px]">
-          <span className={`h-3 w-3 rounded-full ${state ? STATE_CFG[state].bar : "animate-pulse bg-[#cbbfae]"}`} aria-hidden="true" />
+          className="grid w-full grid-cols-[12px_minmax(0,1fr)_auto_14px] items-center gap-x-4 px-5 py-4 text-left transition-colors hover:bg-[#f4efe6] min-[900px]:grid-cols-[12px_220px_minmax(0,1fr)_130px_120px_140px_14px]">
+          <span className={`h-3 w-3 rounded-full ${state ? STATE_CFG[state].bar : "animate-pulse bg-[#ccc3b3]"}`} aria-hidden="true" />
           <span className="flex min-w-0 items-center gap-3">
             <ProviderLogo provider={info.key} />
             <span className="truncate text-[16px] font-bold">{info.title}</span>
@@ -210,7 +210,7 @@ export default function ToolCard({ info, refreshNonce, onBusy, onState }: {
           <span className="hidden min-[900px]:block">
             {used !== null && (
               <span className="flex items-center gap-2 text-[12px] font-semibold tabular-nums" title="Höchste Auslastung eines Kontingents">
-                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[rgba(21,20,20,.08)]">
+                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[rgba(23,24,21,.08)]">
                   <span className={`block h-full rounded-full ${STATE_CFG[state ?? "ok"].bar}`} style={{ width: `${used}%` }} />
                 </span>
                 {used} %
