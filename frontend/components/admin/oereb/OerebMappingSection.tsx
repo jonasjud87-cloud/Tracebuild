@@ -42,6 +42,7 @@ export default function OerebMappingSection() {
   const [adding, setAdding] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -110,142 +111,101 @@ export default function OerebMappingSection() {
 
   const themeLabel = (code: string) => OEREB_FEDERAL_THEMES.find((t) => t.code === code)?.label ?? code;
 
+  const query = search.trim().toLowerCase();
+  const visible = mappings.filter((m) => !query || `${themeLabel(m.theme_code)} ${m.theme_code} ${m.category_pattern}`.toLowerCase().includes(query));
+  const groups = Array.from(new Set(visible.map((m) => m.theme_code)), (code) => ({ code, rows: visible.filter((m) => m.theme_code === code) }));
+  const missing = OEREB_FEDERAL_THEMES.filter((t) => !mappings.some((m) => m.theme_code === t.code && m.active));
+  const panel = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
+
   return (
     <div className="space-y-4">
-      <div className="max-w-3xl space-y-1 text-sm text-[#5f5f64]">
-        <p>
-          Verknüpft ein ÖREB-Thema mit Normen über deren Kategorie. Betrifft das Thema das Grundstück, gilt eine Norm mit passender Kategorie als Antwort darauf.
-          Fehlt eine solche Norm, meldet das Projekt eine Lücke.
-        </p>
-        <p>
-          Beispiel: Thema «Lärmempfindlichkeitsstufen» mit Muster «lärm». Eine Norm mit «lärm» in der Kategorie deckt das Thema ab. Verglichen wird als Teilstring,
-          Gross- und Kleinschreibung egal. Berücksichtigt werden nur Normen, die zum Ort des Projekts gehören (Bund, sein Kanton, seine Gemeinde, seine Organisation),
-          und nur Bundes-Pflichtthemen.
-        </p>
-      </div>
+      <form onSubmit={handleAdd} className={`${panel} p-5`}>
+        <h2 className="text-base font-bold text-[#171815]">Neue Zuordnung</h2>
+        <div className="mt-3 grid items-end gap-3 min-[900px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto]">
+          <label className="min-w-0 text-sm text-[#5f5f64]">
+            <span className="mb-1 block">ÖREB-Thema</span>
+            <select value={themeCode} onChange={(e) => setThemeCode(e.target.value)} className={`${inputCls} h-[42px] w-full`}>
+              {OEREB_FEDERAL_THEMES.map((t) => (
+                <option key={t.code} value={t.code}>{t.label}</option>
+              ))}
+            </select>
+          </label>
+          <label className="min-w-0 text-sm text-[#5f5f64]">
+            <span className="mb-1 block">Kategorie-Muster</span>
+            <input id="tba-pattern" type="text" value={pattern} onChange={(e) => setPattern(e.target.value)} placeholder="z. B. gewässer, lärm, wald" className={`${inputCls} h-[42px] w-full`} />
+          </label>
+          <button type="submit" disabled={adding || !pattern.trim()} className="h-[42px] rounded-xl bg-[#171815] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#2e2e30] disabled:opacity-40">
+            {adding ? "Wird gespeichert…" : "Hinzufügen"}
+          </button>
+        </div>
+        {formError && <p role="alert" className="mt-3 rounded-lg border border-transparent bg-[#d90000] px-3 py-2 text-sm text-[#ffffff]">{formError}</p>}
+        <details className="mt-3 text-sm text-[#5f5f64]">
+          <summary className="cursor-pointer font-semibold text-[#171815]">Wie funktioniert die Zuordnung?</summary>
+          <div className="mt-2 max-w-3xl space-y-2">
+            <p>Ein ÖREB-Thema wird über die Kategorie mit Normen verknüpft. Betrifft das Thema das Grundstück, gilt eine Norm mit passender Kategorie als Antwort. Fehlt sie, meldet das Projekt eine Lücke.</p>
+            <p>Das Muster «lärm» passt auf jede Kategorie, die «lärm» enthält (Gross- und Kleinschreibung egal). Berücksichtigt werden nur Bundes-Pflichtthemen und Normen, die zum Ort des Projekts gehören.</p>
+          </div>
+        </details>
+      </form>
 
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-        <div className="w-full shrink-0 lg:w-72">
-          <h3 className="mb-3 text-sm font-semibold text-[#151414]">Zeile hinzufügen</h3>
-          <form onSubmit={handleAdd} className="space-y-3">
-            <div>
-              <label className="mb-1 block text-sm font-medium text-[#5f5f64]">ÖREB-Thema</label>
-              <select value={themeCode} onChange={(e) => setThemeCode(e.target.value)} className={`${inputCls} appearance-none`}>
-                {OEREB_FEDERAL_THEMES.map((t) => (
-                  <option key={t.code} value={t.code}>
+      {loading ? (
+        <div className={`${panel} animate-pulse p-5`}><div className="h-3 w-1/3 rounded bg-[rgba(23,24,21,0.08)]" /></div>
+      ) : loadError ? (
+        <div className={`${panel} p-6 text-sm text-[#46464a]`}>
+          {loadError}
+          <p className="mt-1 text-[#5f5f64]">Ist die Migration 20260902000001_oereb.sql eingespielt?</p>
+        </div>
+      ) : (
+        <>
+          <section className={`${panel} overflow-hidden`}>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(23,24,21,0.09)] px-5 py-3">
+              <h2 className="text-base font-bold text-[#171815]">
+                Zuordnungen <span className="ml-1 font-normal tabular-nums text-[#5f5f64]">{mappings.length}</span>
+              </h2>
+              <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Thema oder Muster suchen" placeholder="Thema oder Muster suchen" className={`${inputCls} w-full max-w-xs`} />
+            </div>
+            {groups.length === 0 && <p className="px-5 py-8 text-center text-sm text-[#5f5f64]">{query ? "Keine Treffer." : "Noch keine Zuordnungen vorhanden."}</p>}
+            <ul className="divide-y divide-[rgba(23,24,21,0.09)]">
+              {groups.map((g) => (
+                <li key={g.code} className="grid items-center gap-x-5 gap-y-2 px-5 py-3.5 min-[900px]:grid-cols-[320px_minmax(0,1fr)]">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#171815]">{themeLabel(g.code)}</p>
+                    <p className="font-mono text-[12px] text-[#5f5f64]" style={{ overflowWrap: "anywhere" }}>{g.code}</p>
+                  </div>
+                  <ul className="flex flex-wrap gap-2">
+                    {g.rows.map((m) => (
+                      <li key={m.id} className={`flex items-center gap-2.5 rounded-full border py-1.5 pl-3.5 pr-2 ${m.active ? "border-transparent bg-[#f4efe6]" : "border-dashed border-[rgba(23,24,21,0.3)]"}`}>
+                        <span className={`font-mono text-[13px] ${m.active ? "text-[#171815]" : "text-[#5f5f64]"}`} style={{ overflowWrap: "anywhere" }}>{m.category_pattern}</span>
+                        {m.org_id && <span className="rounded-full bg-white px-2 text-[11px] font-semibold text-[#46464a]">Organisation</span>}
+                        <button type="button" role="switch" aria-checked={m.active} onClick={() => handleToggle(m)} disabled={busyId === m.id} title={m.active ? "Aktiv, zum Ausschalten klicken" : "Inaktiv, zum Einschalten klicken"} aria-label={`Muster ${m.category_pattern} aktiv`} className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors disabled:opacity-40 ${m.active ? "bg-[#171815]" : "bg-[#8c8b8e]"}`}>
+                          <span className={`inline-block h-3 w-3 rounded-full bg-white transition-transform ${m.active ? "translate-x-3.5" : "translate-x-0.5"}`} />
+                        </button>
+                        <button type="button" onClick={() => handleDelete(m)} disabled={busyId === m.id} title="Löschen" aria-label={`Muster ${m.category_pattern} löschen`} className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-base leading-none text-[#5f5f64] hover:bg-[#ffdcd9] hover:text-[#d90000] disabled:opacity-40">×</button>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {missing.length > 0 && !query && (
+            <section className={`${panel} p-5`}>
+              <h2 className="text-base font-bold text-[#171815]">
+                Themen ohne aktive Zuordnung <span className="ml-1 font-normal tabular-nums text-[#5f5f64]">{missing.length}</span>
+              </h2>
+              <p className="mt-1 text-sm text-[#5f5f64]">Anklicken übernimmt das Thema oben ins Formular.</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {missing.map((t) => (
+                  <button key={t.code} type="button" onClick={() => { setThemeCode(t.code); document.getElementById("tba-pattern")?.focus(); }} className="rounded-full border border-[rgba(23,24,21,0.2)] px-3 py-1.5 text-[13px] font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white">
                     {t.label}
-                  </option>
+                  </button>
                 ))}
-              </select>
-              <p className="mt-1 font-mono text-[13px] text-[#46464a]">{themeCode}</p>
-            </div>
-            <div>
-              <label className="mb-1 block text-sm font-medium text-[#5f5f64]">
-                Kategorie-Muster <span className="text-[#a3201a]">*</span>
-              </label>
-              <input
-                type="text"
-                value={pattern}
-                onChange={(e) => setPattern(e.target.value)}
-                placeholder="z. B. gewässer, lärm, wald"
-                className={inputCls}
-              />
-            </div>
-            {formError && (
-              <p className="rounded-lg border border-[#D87979]/20 bg-[#fde7e5] px-3 py-2 text-sm text-[#a3201a]">{formError}</p>
-            )}
-            <button
-              type="submit"
-              disabled={adding || !pattern.trim()}
-              className="w-full rounded-lg bg-[#151414] py-2 text-sm font-medium text-white transition-colors hover:bg-[#2e2e30] disabled:opacity-50"
-            >
-              {adding ? "Wird gespeichert…" : "Zuordnung hinzufügen"}
-            </button>
-          </form>
-        </div>
-
-        <div className="min-w-0 flex-1">
-          {loading ? (
-            <div className="animate-pulse rounded-xl border border-[rgba(21,20,20,0.08)] bg-white p-4">
-              <div className="mb-2 h-3 w-1/3 rounded bg-[rgba(21,20,20,0.08)]" />
-              <div className="h-3 w-2/3 rounded bg-[rgba(21,20,20,0.08)]" />
-            </div>
-          ) : loadError ? (
-            <div className="rounded-xl border border-[rgba(21,20,20,0.08)] bg-white p-6 text-sm text-[#46464a]">
-              {loadError}
-              <p className="mt-1 text-sm text-[#5f5f64]">Ist die Migration 20260902000001_oereb.sql eingespielt?</p>
-            </div>
-          ) : mappings.length === 0 ? (
-            <div className="rounded-xl border border-[rgba(21,20,20,0.08)] bg-white p-10 text-center text-sm text-[#46464a]">
-              Noch keine Zuordnungen vorhanden.
-            </div>
-          ) : (
-            <div className="tba-glass tba-glass--flat tba-scroll-x overflow-x-auto rounded-2xl">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-[rgba(21,20,20,0.08)] bg-[#f6f3ee] text-left text-[13px] uppercase tracking-wider text-[#46464a]">
-                    <th className="px-4 py-3 font-semibold">Thema</th>
-                    <th className="px-4 py-3 font-semibold">Kategorie-Muster</th>
-                    <th className="px-4 py-3 font-semibold">Geltung</th>
-                    <th className="px-4 py-3 font-semibold">Aktiv</th>
-                    <th className="px-4 py-3" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {mappings.map((m) => (
-                    <tr key={m.id} className={`tba-row border-b border-[rgba(21,20,20,0.08)] transition-colors last:border-0 ${m.active ? "" : "opacity-50"}`}>
-                      <td className="px-4 py-3 align-top">
-                        <p className="font-medium text-[#151414]">{themeLabel(m.theme_code)}</p>
-                        <p className="font-mono text-[13px] text-[#46464a]">{m.theme_code}</p>
-                      </td>
-                      <td className="px-4 py-3 align-top">
-                        <span
-                          title={m.category_pattern}
-                          className="inline-block max-w-[260px] truncate rounded-full bg-[rgba(21,20,20,0.08)] px-2 py-0.5 align-middle font-mono text-[13px] text-[#46464a]"
-                        >
-                          {m.category_pattern}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 align-top">
-                        {m.org_id ? (
-                          <span className="rounded-full bg-[rgba(21,20,20,0.08)] px-2 py-0.5 text-[13px] font-semibold text-[#46464a]">Organisation</span>
-                        ) : (
-                          <span className="rounded-full bg-[#cbbfae]/30 px-2 py-0.5 text-[13px] font-semibold text-[#46464a]">Plattformweit</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3 align-top">
-                        <button
-                          type="button"
-                          onClick={() => handleToggle(m)}
-                          disabled={busyId === m.id}
-                          title={m.active ? "Deaktivieren" : "Aktivieren"}
-                          aria-label={m.active ? "Deaktivieren" : "Aktivieren"}
-                          aria-pressed={m.active}
-                          className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors disabled:opacity-40 ${m.active ? "bg-[#151414]" : "bg-[#8c8b8e]"}`}
-                        >
-                          <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${m.active ? "translate-x-4" : "translate-x-0.5"}`} />
-                        </button>
-                      </td>
-                      <td className="px-4 py-3 text-right align-top">
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(m)}
-                          disabled={busyId === m.id}
-                          className="px-1 text-lg leading-none text-[#5f5f64] transition-colors hover:text-[#a3201a] disabled:opacity-40"
-                          title="Löschen"
-                          aria-label="Löschen"
-                        >
-                          ×
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+              </div>
+            </section>
           )}
-        </div>
-      </div>
+        </>
+      )}
     </div>
   );
 }

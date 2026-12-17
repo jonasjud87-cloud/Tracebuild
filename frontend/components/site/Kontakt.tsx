@@ -38,7 +38,7 @@ export default function Kontakt() {
     <section ref={ref} className={styles.wrap} data-static="">
       <div className={styles.card}>
         <h2 id="kontakt" className={styles.label}>Kontakt</h2>
-        <p className={styles.title}>Zeigt uns euren Alltag.<br />Wir zeigen euch Tracebuild.</p>
+        <p className={styles.title}>Zeigen Sie uns Ihren Alltag.<br />Wir zeigen Ihnen Tracebuild.</p>
         <div className={styles.topics} role="group" aria-label="Anliegen wählen">
           {TOPICS.map((x, i) => (
             <button key={x.label} type="button" aria-pressed={i === topic} onClick={() => setTopic(i)}>{x.label}</button>

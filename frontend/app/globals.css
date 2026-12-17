@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --background: #f6f3ee;
-  --foreground: #151414;
+  --background: #f4efe6;
+  --foreground: #171815;
   color-scheme: light;
 }
 
 html {
-  scrollbar-color: rgba(21, 20, 20, 0.32) #f6f3ee;
+  scrollbar-color: rgba(23, 24, 21, 0.32) #f4efe6;
 }
 
 body {
@@ -23,18 +23,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::selection {
-  background: rgba(203, 191, 174, 0.55);
-  color: #151414;
+  background: rgba(204, 195, 179, 0.55);
+  color: #171815;
 }
 
 :focus-visible {
-  outline: 2px solid #151414;
+  outline: 2px solid #171815;
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px rgba(203, 191, 174, 0.55);
+  box-shadow: 0 0 0 6px rgba(204, 195, 179, 0.55);
 }
 
 :is(.tb-dark, [data-theme="dark"]) :focus-visible {
-  outline-color: #cbbfae;
+  outline-color: #ccc3b3;
   box-shadow: none;
 }
 
@@ -43,13 +43,13 @@ select {
 }
 select option {
   background-color: #ffffff;
-  color: #151414;
+  color: #171815;
 }
 select option:checked,
 select option:hover,
 select option:focus {
-  background-color: #cbbfae;
-  color: #151414;
+  background-color: #ccc3b3;
+  color: #171815;
 }
 
 :is(.tb-dark, [data-theme="dark"]) select {
@@ -61,37 +61,37 @@ select option:focus {
 }
 
 :root {
-  --tb-canvas: linear-gradient(180deg, #ffffff 0%, #f6f3ee 360px);
-  --tb-canvas-solid: #f6f3ee;
+  --tb-canvas: linear-gradient(180deg, #ffffff 0%, #f4efe6 360px);
+  --tb-canvas-solid: #f4efe6;
   --tb-glass: #ffffff;
-  --tb-glass-hover: rgba(203, 191, 174, 0.18);
+  --tb-glass-hover: rgba(204, 195, 179, 0.18);
   --tb-float: #ffffff;
-  --tb-border: rgba(21, 20, 20, 0.08);
-  --tb-border-strong: rgba(21, 20, 20, 0.35);
+  --tb-border: rgba(23, 24, 21, 0.08);
+  --tb-border-strong: rgba(23, 24, 21, 0.35);
   --tb-border-accent: rgba(156, 143, 123, 0.55);
-  --tb-hairline: rgba(21, 20, 20, 0.08);
+  --tb-hairline: rgba(23, 24, 21, 0.08);
 
   --tb-surface-1: #ffffff;
-  --tb-surface-2: #f6f3ee;
-  --tb-surface-3: #efece6;
+  --tb-surface-2: #f4efe6;
+  --tb-surface-3: #e9e3d8;
 
-  --tb-text: #151414;
+  --tb-text: #171815;
   --tb-text-secondary: #46464a;
   --tb-text-tertiary: #5f5f64;
   --tb-text-muted: #5f5f64;
-  --tb-text-bright: #151414;
+  --tb-text-bright: #171815;
 
-  --tb-accent: #151414;
+  --tb-accent: #171815;
   --tb-accent-hover: #2e2e30;
   --tb-accent-deep: #46464a;
-  --tb-accent-subtle: rgba(203, 191, 174, 0.32);
-  --tb-accent-gradient: linear-gradient(135deg, #151414 0%, #2e2e30 100%);
+  --tb-accent-subtle: rgba(204, 195, 179, 0.32);
+  --tb-accent-gradient: linear-gradient(135deg, #171815 0%, #2e2e30 100%);
   --tb-on-accent: #ffffff;
   --tb-info: #6b6153;
 
-  --tb-danger-bright: #a3201a;
-  --tb-warn-bright: #7a4f00;
-  --tb-ok-bright: #136a40;
+  --tb-danger-bright: #d90000;
+  --tb-warn-bright: #b34700;
+  --tb-ok-bright: #007a3d;
 
   --radius: 28px;
   --tb-r-chip: 999px;
@@ -99,24 +99,24 @@ select option:focus {
   --tb-r-container: var(--radius);
   --tb-r-pill: 999px;
 
-  --tb-lift: 0 1px 2px rgba(21, 20, 20, 0.04), 0 10px 30px rgba(21, 20, 20, 0.07);
-  --tb-lift-hover: 0 18px 44px rgba(21, 20, 20, 0.14);
+  --tb-lift: 0 1px 2px rgba(23, 24, 21, 0.04), 0 10px 30px rgba(23, 24, 21, 0.07);
+  --tb-lift-hover: 0 18px 44px rgba(23, 24, 21, 0.14);
   --tb-glow: 0 12px 32px -14px rgba(156, 143, 123, 0.45);
 }
 
 /* ─── Utility classes ─────────────────────────────────── */
 
 @layer utilities {
-  .scrollbar-dark                                 { scrollbar-width: thin; scrollbar-color: rgba(203,191,174,0.4) transparent; }
-  .scrollbar-light                                { scrollbar-width: thin; scrollbar-color: rgba(21,20,20,0.3) transparent; }
+  .scrollbar-dark                                 { scrollbar-width: thin; scrollbar-color: rgba(204,195,179,0.4) transparent; }
+  .scrollbar-light                                { scrollbar-width: thin; scrollbar-color: rgba(23,24,21,0.3) transparent; }
   .scrollbar-light::-webkit-scrollbar             { width: 6px; height: 6px; }
   .scrollbar-light::-webkit-scrollbar-track       { background: transparent; }
-  .scrollbar-light::-webkit-scrollbar-thumb       { background: rgba(21,20,20,0.28); border-radius: 3px; }
-  .scrollbar-light::-webkit-scrollbar-thumb:hover { background: rgba(21,20,20,0.5); }
+  .scrollbar-light::-webkit-scrollbar-thumb       { background: rgba(23,24,21,0.28); border-radius: 3px; }
+  .scrollbar-light::-webkit-scrollbar-thumb:hover { background: rgba(23,24,21,0.5); }
   .scrollbar-dark::-webkit-scrollbar              { width: 5px; height: 5px; }
   .scrollbar-dark::-webkit-scrollbar-track        { background: transparent; }
-  .scrollbar-dark::-webkit-scrollbar-thumb        { background: rgba(203,191,174,0.26); border-radius: 3px; }
-  .scrollbar-dark::-webkit-scrollbar-thumb:hover  { background: rgba(203,191,174,0.5); }
+  .scrollbar-dark::-webkit-scrollbar-thumb        { background: rgba(204,195,179,0.26); border-radius: 3px; }
+  .scrollbar-dark::-webkit-scrollbar-thumb:hover  { background: rgba(204,195,179,0.5); }
 }
 
 /* ─── Reduced motion ──────────────────────────────────── */

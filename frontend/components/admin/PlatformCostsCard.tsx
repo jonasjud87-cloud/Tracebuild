@@ -41,36 +41,36 @@ export default function PlatformCostsCard() {
       .catch(() => setFailed(true));
   }, []);
 
-  if (failed) return <p className="text-sm text-[#a3201a]">Plattformkosten konnten nicht geladen werden.</p>;
+  if (failed) return <p className="text-sm text-[#d90000]">Plattformkosten konnten nicht geladen werden.</p>;
   if (!data) return null;
 
   const months = Array.from(new Set(data.rows.map((r) => r.month))).slice(0, 6);
   const total = data.rows.reduce((sum, r) => sum + r.usd, 0);
 
   return (
-    <section aria-label="Plattformkosten" className="tba-card rounded-2xl border border-[#cbbfae]/30 bg-white p-5">
+    <section aria-label="Plattformkosten" className="tba-card rounded-2xl border border-[#ccc3b3]/30 bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
-          <h3 className="text-base font-semibold text-[#151414]">Plattformkosten</h3>
+          <h3 className="text-base font-semibold text-[#171815]">Plattformkosten</h3>
           <p className="mt-1 text-sm text-[#5f5f64]">
             Kosten, die Tracebuild selbst trägt und keiner Organisation zugeordnet sind. Sie stehen nicht in der Kostenübersicht der Kunden oben.
           </p>
         </div>
         <p className="text-right text-sm text-[#46464a]">
           Gesamt bisher
-          <span className="block text-xl font-bold tabular-nums text-[#6b6153]">{chf(total, data.usdToChf)}</span>
+          <span className="block text-xl font-bold tabular-nums text-[#5f5f64]">{chf(total, data.usdToChf)}</span>
         </p>
       </div>
       {months.length === 0 ? (
         <p className="mt-3 text-sm text-[#5f5f64]">Noch keine Plattformkosten erfasst.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-[rgba(21,20,20,0.08)]">
+        <ul className="mt-3 divide-y divide-[rgba(23,24,21,0.08)]">
           {months.map((month) => {
             const rows = data.rows.filter((r) => r.month === month);
             const sum = rows.reduce((s, r) => s + r.usd, 0);
             return (
               <li key={month} className="py-2.5">
-                <p className="flex items-baseline justify-between gap-3 text-sm font-semibold text-[#151414]">
+                <p className="flex items-baseline justify-between gap-3 text-sm font-semibold text-[#171815]">
                   <span>{monthLabel(month)}</span>
                   <span className="tabular-nums">{chf(sum, data.usdToChf)}</span>
                 </p>

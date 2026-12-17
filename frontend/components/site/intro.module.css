@@ -1,4 +1,4 @@
-.intro { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #141414; animation: hoch .8s cubic-bezier(.76, 0, .24, 1) 1.9s forwards; }
+.intro { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #171815; animation: hoch .8s cubic-bezier(.76, 0, .24, 1) 1.9s forwards; }
 .intro img { width: min(260px, 62vw); height: auto; animation: auf 1.1s cubic-bezier(.65, 0, .35, 1) .15s both; }
 .intro span { width: min(260px, 62vw); height: 1px; background: #ccc3b3; transform-origin: left; animation: strich 1.6s cubic-bezier(.65, 0, .35, 1) .2s both; }
 @keyframes auf { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

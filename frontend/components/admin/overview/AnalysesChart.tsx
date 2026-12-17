@@ -76,7 +76,7 @@ export default function AnalysesChart({ series }: { series: OverviewSeriesPoint[
                 {scale.ticks.map(t => (
                   <div
                     key={t}
-                    className="absolute inset-x-0 border-t border-[rgba(21,20,20,.1)]"
+                    className="absolute inset-x-0 border-t border-[rgba(23,24,21,.1)]"
                     style={{ bottom: `${(t / scale.top) * 100}%` }}
                   />
                 ))}
@@ -89,7 +89,7 @@ export default function AnalysesChart({ series }: { series: OverviewSeriesPoint[
                     >
                       <div
                         className={`w-full rounded-t-[4px] motion-safe:transition-[height,background-color] motion-safe:duration-300 ${
-                          active === i ? "bg-[#b5a893]" : "bg-[#151414]"
+                          active === i ? "bg-[#ccc3b3]" : "bg-[#171815]"
                         } ${p.count === 0 ? "opacity-20" : ""}`}
                         style={{ height: p.count === 0 ? 2 : `${(p.count / scale.top) * 100}%` }}
                       />
@@ -98,7 +98,7 @@ export default function AnalysesChart({ series }: { series: OverviewSeriesPoint[
                 </div>
                 {tip && (
                   <div
-                    className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-[rgba(255,255,255,.12)] bg-[#151414] px-2.5 py-1.5 text-[13px] text-white shadow-lg"
+                    className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-[rgba(255,255,255,.12)] bg-[#171815] px-2.5 py-1.5 text-[13px] text-white shadow-lg"
                     style={{ left: `${tipX}%`, bottom: `calc(${tipPct}% + 8px)`, transform: `translateX(${tipShift})` }}
                   >
                     <span className="text-white/80">{formatDayLabel(tip.date)}</span>

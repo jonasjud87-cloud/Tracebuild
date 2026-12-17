@@ -51,7 +51,7 @@ export default function LoginKarte({ redirectTo, homeHref, software = false }: P
         <a href={homeHref} aria-label="Tracebuild Startseite">
           <img src="/landing/site/logo-white.png" alt="Tracebuild" />
         </a>
-        <p>Schön, bist du<br />wieder da.</p>
+        <p>Schön, sind Sie<br />wieder da.</p>
       </section>
 
       <section className={styles.side}>

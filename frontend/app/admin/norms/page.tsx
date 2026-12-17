@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import AdminShell from "@/components/admin/shell/AdminShell";
@@ -10,9 +9,8 @@ import AdminNormLibrary from "@/components/admin/norms/AdminNormLibrary";
 import useNormDigests from "@/components/admin/norms/useNormDigests";
 import AdminOrgNorms from "@/components/admin/norms/AdminOrgNorms";
 import NormWatchPanel from "@/components/admin/norms/NormWatchPanel";
-import NormsTabs, { panelId, tabId } from "@/components/admin/norms/NormsTabs";
 import { NORMS_PAGE_SIZE, type AdminNorm } from "@/components/admin/norms/admin-norm-types";
-import { DEFAULT_TAB, OEREB_ZUORDNUNG_PATH, hashForTab, isLegacyOerebHash, tabFromHash, type NormsTab } from "@/components/admin/norms/norms-tabs";
+import { DEFAULT_TAB, NORMS_TABS, OEREB_ZUORDNUNG_PATH, isLegacyOerebHash, tabFromHash, type NormsTab } from "@/components/admin/norms/norms-tabs";
 import { api } from "@/lib/api";
 import type { NormWatchOverview } from "@/lib/norm-watch/types";
 
@@ -53,11 +51,6 @@ export default function AdminNormsPage() {
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, []);
-
-  const changeTab = useCallback((next: NormsTab) => {
-    setTab(next);
-    window.history.replaceState(null, "", hashForTab(next));
   }, []);
 
   const loadNorms = useCallback(async () => {
@@ -129,8 +122,9 @@ export default function AdminNormsPage() {
           variant="hero"
           photo="haus1"
           overlap={false}
-          title="Normen"
-          subtitle="Rechtsgrundlagen verwalten: Bibliothek, Aktualität der amtlichen Quellen und Normen der Organisationen."
+          eyebrow="Normen"
+          title={NORMS_TABS.find((t) => t.id === tab)?.label ?? "Normen"}
+          subtitle={NORMS_TABS.find((t) => t.id === tab)?.hint}
         />
 
         <div className="tba-glass tba-glass--dark tba-card tba-card--static grid grid-cols-2 gap-4 rounded-[var(--radius)] p-5 sm:grid-cols-4">
@@ -140,14 +134,7 @@ export default function AdminNormsPage() {
           <Stat label="Zur Freigabe" value={watch?.summary.updateAvailable ?? 0} loading={watch === null} />
         </div>
 
-        <p className="text-sm text-[#5f5f64]">
-          Gemeinde-Reglemente aus den ÖREB-Auszügen und die Zuordnung von ÖREB-Themen zu Normen verwaltest du unter{" "}
-          <Link href="/admin/oereb-imports" className="font-semibold text-[#151414] underline underline-offset-2">ÖREB-Importe</Link>.
-        </p>
-
-        <NormsTabs active={tab} onChange={changeTab} badges={{ quellen: watch?.summary.updateAvailable ?? 0 }} />
-
-        <div role="tabpanel" id={panelId(tab)} aria-labelledby={tabId(tab)} className="space-y-4">
+        <div className="space-y-4">
           {tab === "bibliothek" && (
             <AdminNormLibrary
               norms={platformNorms}

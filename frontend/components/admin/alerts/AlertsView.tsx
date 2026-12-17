@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import PageHeader from "@/components/admin/shell/PageHeader";
 
 type Severity = "critical" | "warning" | "info";
 type View = "open" | "archived";
@@ -24,10 +25,15 @@ interface Payload {
 
 const SEVERITIES: Severity[] = ["critical", "warning", "info"];
 const SEVERITY_LABEL: Record<Severity, string> = { critical: "Kritisch", warning: "Warnung", info: "Info" };
-const SEVERITY_DOT: Record<Severity, string> = { critical: "bg-[#c0463d]", warning: "bg-[#b97a0c]", info: "bg-[#8f836f]" };
+const SEVERITY_CHIP: Record<Severity, string> = {
+  critical: "bg-[#d90000] text-[#ffffff]",
+  warning: "bg-[#ff9500] text-[#171815]",
+  info: "bg-[#f4efe6] text-[#46464a]",
+};
 
-const CARD = "tba-glass rounded-2xl";
-const BTN = "rounded-full border border-[#8c8b8e] bg-white px-3.5 py-1.5 text-sm font-medium text-[#151414] transition-colors hover:bg-[#f6f3ee] disabled:opacity-40 disabled:hover:bg-white";
+const CARD = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
+const BTN = "rounded-lg border border-[rgba(23,24,21,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white disabled:pointer-events-none disabled:opacity-35";
+const DANGER = "rounded-lg border border-[rgba(217,0,0,.35)] px-3 py-1.5 text-[13px] font-semibold text-[#d90000] transition-colors hover:bg-[#ffdcd9] disabled:pointer-events-none disabled:opacity-35";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -65,6 +71,18 @@ export default function AlertsView() {
 
   useEffect(() => { load(); }, [load]);
 
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash !== "#archiv" && window.location.hash !== "#offen") return;
+      setView(window.location.hash === "#archiv" ? "archived" : "open");
+      setSelected(new Set());
+      setNotice(null);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
   const list = useMemo(() => {
     const source = view === "open" ? data?.alerts ?? [] : data?.archived ?? [];
     return source.filter(a => severity === "all" || a.severity === severity);
@@ -84,12 +102,6 @@ export default function AlertsView() {
 
   function toggleAll() {
     setSelected(allSelected ? new Set() : new Set(list.map(a => a.id)));
-  }
-
-  function switchView(next: View) {
-    setView(next);
-    setSelected(new Set());
-    setNotice(null);
   }
 
   async function run(action: Action, ids: string[]) {
@@ -117,97 +129,84 @@ export default function AlertsView() {
     }
   }
 
-  const openCount = data?.alerts.length ?? 0;
-  const archivedCount = data?.archived.length ?? 0;
+  const source = view === "open" ? data?.alerts ?? [] : data?.archived ?? [];
   const selectedIds = visibleSelected.map(a => a.id);
 
   return (
     <div className="space-y-4">
+      <PageHeader
+        photo="haus1"
+        eyebrow="Kommunikation"
+        title={view === "open" ? "Offene Meldungen" : "Archivierte Meldungen"}
+        subtitle={view === "open" ? "Alles, was die Glocke gerade anzeigt." : "Ausgeblendete Meldungen. Sie lassen sich wiederherstellen."}
+      />
+
       <div className={`${CARD} flex flex-wrap items-center justify-between gap-3 p-3`}>
-        <div role="tablist" aria-label="Ansicht" className="flex gap-1.5">
-          {([["open", `Offen (${openCount})`], ["archived", `Archiv (${archivedCount})`]] as [View, string][]).map(([key, label]) => (
+        <div role="group" aria-label="Nach Dringlichkeit filtern" className="flex flex-wrap gap-1 rounded-xl bg-[#f4efe6] p-1">
+          {(["all", ...SEVERITIES] as const).map(s => (
             <button
-              key={key}
+              key={s}
               type="button"
-              role="tab"
-              aria-selected={view === key}
-              onClick={() => switchView(key)}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${view === key ? "bg-[#151414] text-white" : "text-[#46464a] hover:bg-[#f6f3ee]"}`}
+              aria-pressed={severity === s}
+              onClick={() => setSeverity(s)}
+              className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors ${severity === s ? "bg-[#171815] text-white" : "text-[#46464a] hover:bg-white"}`}
             >
-              {label}
+              {s === "all" ? "Alle" : SEVERITY_LABEL[s]}
+              <span className="ml-1.5 tabular-nums opacity-70">{s === "all" ? source.length : source.filter(a => a.severity === s).length}</span>
             </button>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-sm text-[#46464a]">
-          Dringlichkeit
-          <select
-            value={severity}
-            onChange={e => setSeverity(e.target.value as Severity | "all")}
-            className="rounded-lg border border-[#8c8b8e] bg-white px-2 py-1 text-sm text-[#151414]"
-          >
-            <option value="all" className="text-black">Alle</option>
-            {SEVERITIES.map(s => <option key={s} value={s} className="text-black">{SEVERITY_LABEL[s]}</option>)}
-          </select>
-        </label>
+        {list.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="mr-1 flex items-center gap-2 text-sm text-[#171815]">
+              <input type="checkbox" className="h-4 w-4 accent-[#171815]" checked={allSelected} onChange={toggleAll} />
+              {selectedIds.length ? `${selectedIds.length} ausgewählt` : "Alle auswählen"}
+            </label>
+            {selectedIds.length > 0 && (
+              <>
+                <button type="button" className={BTN} disabled={busy} onClick={() => run(view === "open" ? "archive" : "restore", selectedIds)}>
+                  {view === "open" ? "Archivieren" : "Wiederherstellen"}
+                </button>
+                <button type="button" className={DANGER} disabled={busy} onClick={() => run("delete", selectedIds)}>Löschen</button>
+              </>
+            )}
+          </div>
+        )}
       </div>
 
-      {list.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2.5 px-1">
-          <label className="flex items-center gap-2 text-sm text-[#46464a]">
-            <input type="checkbox" checked={allSelected} onChange={toggleAll} />
-            Alle auswählen
-          </label>
-          {view === "open" ? (
-            <button type="button" className={BTN} disabled={busy || !selectedIds.length} onClick={() => run("archive", selectedIds)}>
-              Archivieren
-            </button>
-          ) : (
-            <button type="button" className={BTN} disabled={busy || !selectedIds.length} onClick={() => run("restore", selectedIds)}>
-              Wiederherstellen
-            </button>
-          )}
-          <button type="button" className={BTN} disabled={busy || !selectedIds.length} onClick={() => run("delete", selectedIds)}>
-            Löschen
-          </button>
-        </div>
-      )}
-
-      {notice && <p role="alert" className="px-1 text-sm text-[#c0463d]">{notice}</p>}
-      {error && <p role="alert" className="px-1 text-sm text-[#c0463d]">{error}</p>}
+      {notice && <p role="alert" className="px-1 text-sm text-[#d90000]">{notice}</p>}
+      {error && <p role="alert" className="px-1 text-sm text-[#d90000]">{error}</p>}
       {!data && !error && <p className="px-1 text-sm text-[#46464a]">Wird geladen…</p>}
       {data && list.length === 0 && (
-        <div className={`${CARD} p-8 text-center text-sm text-[#46464a]`}>
-          {view === "open" ? "Keine offenen Meldungen." : "Das Archiv ist leer."}
+        <div className={`${CARD} p-10 text-center text-sm text-[#46464a]`}>
+          {source.length > 0 ? "Keine Meldung mit dieser Dringlichkeit." : view === "open" ? "Keine offenen Meldungen." : "Das Archiv ist leer."}
         </div>
       )}
 
       {list.length > 0 && (
-        <ul className={`${CARD} divide-y divide-[rgba(21,20,20,.08)] overflow-hidden`}>
+        <ul className={`${CARD} divide-y divide-[rgba(23,24,21,.09)] overflow-hidden`}>
           {list.map(a => (
-            <li key={a.id} className="flex items-start gap-3 px-4 py-3.5">
-              <input
-                type="checkbox"
-                className="mt-1.5"
-                checked={selected.has(a.id)}
-                onChange={() => toggle(a.id)}
-                aria-label={`${a.title} auswählen`}
-              />
-              <span className={`mt-2 h-2 w-2 shrink-0 rounded-full ${SEVERITY_DOT[a.severity]}`} title={SEVERITY_LABEL[a.severity]} />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#151414]">{a.title}</p>
-                <p className="mt-0.5 text-sm text-[#46464a]">{a.message}</p>
-                <p className="mt-1 text-[13px] text-[#5f5f64]">
-                  {a.orgName ? `${a.orgName} · ` : ""}{SEVERITY_LABEL[a.severity]} · {formatDate(a.createdAt)}
-                </p>
+            <li key={a.id} className={`grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-3 px-5 py-4 min-[1100px]:grid-cols-[auto_minmax(0,1fr)_auto] min-[1100px]:items-center ${selected.has(a.id) ? "bg-[#f4efe6]" : ""}`}>
+              <input type="checkbox" className="mt-1 h-4 w-4 accent-[#171815] min-[1100px]:mt-0" checked={selected.has(a.id)} onChange={() => toggle(a.id)} aria-label={`${a.title} auswählen`} />
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="mr-1 text-[15px] font-bold text-[#171815]">{a.title}</p>
+                  <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${SEVERITY_CHIP[a.severity]}`}>{SEVERITY_LABEL[a.severity]}</span>
+                </div>
+                <p className="mt-1 text-sm text-[#46464a]" style={{ overflowWrap: "anywhere" }}>{a.message}</p>
+                <dl className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
+                  {a.orgName && (
+                    <div className="flex gap-1.5"><dt className="text-[#5f5f64]">Organisation</dt><dd className="font-medium text-[#171815]">{a.orgName}</dd></div>
+                  )}
+                  <div className="flex gap-1.5"><dt className="text-[#5f5f64]">Seit</dt><dd className="font-medium tabular-nums text-[#171815]">{formatDate(a.createdAt)}</dd></div>
+                </dl>
               </div>
-              <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
+              <div className="col-start-2 flex flex-wrap gap-1.5 min-[1100px]:col-start-auto">
                 <Link href={a.href} className={BTN}>Öffnen</Link>
-                {view === "open" ? (
-                  <button type="button" className={BTN} disabled={busy} onClick={() => run("archive", [a.id])}>Archivieren</button>
-                ) : (
-                  <button type="button" className={BTN} disabled={busy} onClick={() => run("restore", [a.id])}>Wiederherstellen</button>
-                )}
-                <button type="button" className={BTN} disabled={busy} onClick={() => run("delete", [a.id])}>Löschen</button>
+                <button type="button" className={BTN} disabled={busy} onClick={() => run(view === "open" ? "archive" : "restore", [a.id])}>
+                  {view === "open" ? "Archivieren" : "Wiederherstellen"}
+                </button>
+                <button type="button" className={DANGER} disabled={busy} onClick={() => run("delete", [a.id])}>Löschen</button>
               </div>
             </li>
           ))}

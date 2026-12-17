@@ -11,7 +11,7 @@ export default function DatenschutzPage() {
       title="Datenschutz"
       intro="Wir bearbeiten Personendaten sorgfältig und nach den Grundsätzen des Schweizer Datenschutzgesetzes (DSG). Diese Erklärung fasst zusammen, welche Daten wir zu welchem Zweck bearbeiten."
       sections={[
-        ["Verantwortliche Stelle", <p key="p">Tracebuild<br />Jonas Jud &amp; Livio Thoma<br />Mels SG, Schweiz<br /><a href={`mailto:${MAIL}`}>{MAIL}</a></p>],
+        ["Verantwortliche Stelle", <p key="p">Tracebuild<br />Jonas Jud &amp; Livio Thoma<br />Schmittenstrasse 24<br />8887 Mels, Schweiz<br /><a href={`mailto:${MAIL}`}>{MAIL}</a></p>],
         ["Welche Daten wir bearbeiten", <p key="p">Bei Kontakt- und Demo-Anfragen bearbeiten wir die Angaben, die Sie uns übermitteln - in der Regel Name, E-Mail-Adresse und den Inhalt Ihrer Nachricht. Beim Betrieb der Website fallen zudem technische Server-Logs an (IP-Adresse, Zeitpunkt des Zugriffs, aufgerufene Seite, Browsertyp).</p>],
         ["Nutzung der Software", <p key="p">Wir bearbeiten Kontodaten, hochgeladene Pläne samt den darin enthaltenen Angaben, Prüfergebnisse und Chatverläufe, um die Software zu betreiben.</p>],
         ["Zweck der Bearbeitung", <p key="p">Wir bearbeiten diese Daten, um Ihre Anfrage zu beantworten und mit Ihnen in Kontakt zu treten, sowie zum sicheren und stabilen Betrieb der Website.</p>],

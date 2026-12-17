@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import type { ProviderInfo } from "@/lib/tool-monitoring/types";
+import type { CardState, ProviderInfo } from "@/lib/tool-monitoring/types";
 import { CardError, CardSkeleton, focusRing } from "../overview/CardFrame";
 import { fetchEnvelope, useResource } from "../overview/resource";
 import PageHeader from "../shell/PageHeader";
@@ -25,6 +25,12 @@ export default function ToolMonitor() {
   const onBusy = useCallback((key: string, b: boolean) => {
     setBusy(prev => (prev[key] === b ? prev : { ...prev, [key]: b }));
   }, []);
+
+  const [states, setStates] = useState<Record<string, CardState>>({});
+  const onState = useCallback((key: string, state: CardState) => {
+    setStates(prev => (prev[key] === state ? prev : { ...prev, [key]: state }));
+  }, []);
+  const count = (state: CardState) => Object.values(states).filter(v => v === state).length;
 
   const loading = listBusy || Object.values(busy).some(Boolean);
   const refresh = () => {
@@ -57,13 +63,21 @@ export default function ToolMonitor() {
       </p>
 
       {list.status === "ready" ? (
-        <div className="grid grid-cols-1 items-start gap-4 min-[701px]:grid-cols-2 min-[1101px]:grid-cols-3">
-          {list.data.providers.map(p => (
-            <div key={p.key} className="min-w-0">
-              <ToolCard info={p} refreshNonce={refreshNonce} onBusy={onBusy} />
-            </div>
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 gap-3 min-[900px]:grid-cols-4">
+            {([["ok", "In Ordnung", "#007a3d"], ["warn", "Warnungen", "#b34700"], ["error", "Störungen", "#d90000"], ["unconfigured", "Nicht eingerichtet", "#46464a"]] as const).map(([key, label, color]) => (
+              <div key={key} className="tba-glass rounded-[20px] px-5 py-4">
+                <p className="text-[32px] font-extrabold leading-none tabular-nums" style={{ color: count(key) ? color : "#8c8b8e" }}>{count(key)}</p>
+                <p className="mt-1.5 text-[14px] text-[var(--tba-text-2,#46464a)]">{label}</p>
+              </div>
+            ))}
+          </div>
+          <div className="tba-glass overflow-hidden rounded-[24px]">
+            {list.data.providers.map(p => (
+              <ToolCard key={p.key} info={p} refreshNonce={refreshNonce} onBusy={onBusy} onState={onState} />
+            ))}
+          </div>
+        </>
       ) : list.status === "error" ? (
         <CardError message={list.message} onRetry={reloadList} />
       ) : (

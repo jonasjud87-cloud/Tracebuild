@@ -59,11 +59,11 @@ export default function AdminOrgNorms({ norms, loading, promotingId, onPromote, 
       {loading ? (
         <div className="space-y-2" aria-busy="true">
           {[0, 1].map((i) => (
-            <div key={i} className="h-16 animate-pulse rounded-xl bg-[rgba(21,20,20,.05)] motion-reduce:animate-none" />
+            <div key={i} className="h-16 animate-pulse rounded-xl bg-[rgba(23,24,21,.05)] motion-reduce:animate-none" />
           ))}
         </div>
       ) : groups.length === 0 ? (
-        <p className="rounded-xl border border-[rgba(21,20,20,0.08)] bg-white p-8 text-center text-sm text-[#46464a]">
+        <p className="rounded-xl border border-[rgba(23,24,21,0.08)] bg-white p-8 text-center text-sm text-[#46464a]">
           {needle ? "Keine Normen für diese Suche." : "Noch keine Normen von Organisationen."}
         </p>
       ) : (
@@ -71,14 +71,14 @@ export default function AdminOrgNorms({ norms, loading, promotingId, onPromote, 
           {groups.map((g) => (
             <details key={g.key} open className="tba-glass tba-glass--flat rounded-[var(--radius)] px-5 py-1">
               <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 py-3.5">
-                <h3 className="text-[15px] font-bold text-[#151414]">{g.name}</h3>
+                <h3 className="text-[15px] font-bold text-[#171815]">{g.name}</h3>
                 <span className="text-[13px] text-[#5f5f64]">
                   {g.norms.length} {g.norms.length === 1 ? "Norm" : "Normen"}
                 </span>
               </summary>
               <ul>
                 {g.norms.map((n) => (
-                  <li key={n.id} className="border-b border-[rgba(21,20,20,0.08)] last:border-0">
+                  <li key={n.id} className="border-b border-[rgba(23,24,21,0.08)] last:border-0">
                     <p className="pt-3 text-[13px] font-semibold uppercase tracking-wide text-[#5f5f64]">
                       {groupLabel(n.jurisdiction_type, n.jurisdiction_name)}
                     </p>

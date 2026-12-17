@@ -1,19 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { OverviewData } from "@/lib/admin-overview/types";
 import AnalysesChart from "./AnalysesChart";
 import BudgetDonut from "./BudgetDonut";
-import { Card, CardError, CardSkeleton, focusRing, type Resource } from "./CardFrame";
-import PageHeader from "../shell/PageHeader";
+import { Card, CardError, CardSkeleton, type Resource } from "./CardFrame";
+import Actions from "./Actions";
+import Cockpit from "./Cockpit";
 import { fetchEnvelope, useResource } from "./resource";
-import KpiTile from "./KpiTile";
 import LatestAnalysesTable from "./LatestAnalysesTable";
 import NormWatchCard from "./NormWatchCard";
 import SystemStatusCard, { type SystemStatusData } from "./SystemStatusCard";
 import type { NormWatchOverview } from "@/lib/norm-watch/types";
-import { formatInt, formatMoney, resolveCurrency } from "./format";
+import { resolveCurrency } from "./format";
 
 const OVERVIEW_URL = "/api/v1/admin/overview";
 const STATUS_URL = "/api/v1/admin/system-status";
@@ -37,44 +36,6 @@ function isOverview(d: unknown): d is OverviewData {
   if (d.unavailable !== undefined && !Array.isArray(d.unavailable)) return false;
   return true;
 }
-
-function Icon({ children }: { children: ReactNode }) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-const icons = {
-  analyses: (
-    <Icon>
-      <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
-      <path d="m3 12 9 4.5 9-4.5" />
-      <path d="m3 16.5 9 4.5 9-4.5" />
-    </Icon>
-  ),
-  orgs: (
-    <Icon>
-      <circle cx="9" cy="8" r="3.2" />
-      <path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
-      <path d="M16 5a3 3 0 0 1 0 6M18 14c1.9.7 3 2.4 3 5" />
-    </Icon>
-  ),
-  user: (
-    <Icon>
-      <circle cx="12" cy="8" r="3.5" />
-      <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" />
-    </Icon>
-  ),
-  cost: (
-    <Icon>
-      <ellipse cx="12" cy="6" rx="7" ry="3" />
-      <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
-      <path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
-    </Icon>
-  ),
-};
 
 const loadOverview = async () => {
   const d = await fetchEnvelope<OverviewData>(OVERVIEW_URL, "Übersicht konnte nicht geladen werden.");
@@ -115,70 +76,21 @@ export default function OverviewDashboard() {
   const cur = resolveCurrency(data?.currency);
   const missing = new Set<string>(data && Array.isArray(data.unavailable) ? data.unavailable : []);
   const lacks = (...keys: string[]) => keys.some(k => missing.has(k));
-  const noAnalyses = lacks("analysesCount");
-  const noOrgs = lacks("orgs", "analyses");
-  const noUsers = lacks("activeUsers", "orgs");
-  const noCost = lacks("analyses", "chat", "norms");
   const noSeries = lacks("analyses");
   const noBudget = lacks("orgs", "analyses", "chat", "norms");
   const noLatest = lacks("latest");
 
   return (
     <div className="space-y-4">
-      <PageHeader
-        variant="hero"
-        title="Admin Dashboard"
-        subtitle="Systemübersicht, Nutzung und Verwaltung"
-        actions={
-          <>
-          <Link href="/admin/tools" className={`tba-pill-btn ${focusRing}`}>
-            Tools &amp; Dienste
-          </Link>
-          <button
-            type="button"
-            onClick={refresh}
-            aria-busy={loading}
-            className={`tba-pill-btn ${loading ? "cursor-progress opacity-70" : ""} ${focusRing}`}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={loading ? "motion-safe:animate-spin" : ""}>
-              <path d="M20 12a8 8 0 1 1-2.6-5.9" />
-              <path d="M20 4v5h-5" />
-            </svg>
-            Aktualisieren
-          </button>
-          </>
-        }
-      />
+      <Cockpit data={data} busy={loading} onRefresh={refresh} />
 
       <p className="sr-only" role="status" aria-live="polite">
         {loading ? "Daten werden geladen" : ""}
       </p>
 
-      <div className="relative z-10 !-mt-20 px-6 sm:px-10">
-      {data ? (
-        <div className="tba-stagger tba-base-0 grid grid-cols-1 gap-4 min-[701px]:grid-cols-2 min-[1101px]:grid-cols-4">
-          <KpiTile label="Analysen (30 Tage)" value={noAnalyses ? "–" : formatInt(data.kpis.analyses30d.value)} icon={icons.analyses} changePct={data.kpis.analyses30d.changePct} hideTrend={noAnalyses} />
-          <KpiTile label="Aktive Organisationen" value={noOrgs ? "–" : formatInt(data.kpis.activeOrgs.value)} icon={icons.orgs} changePct={data.kpis.activeOrgs.changePct} hideTrend={noOrgs} />
-          <KpiTile label="Aktive Nutzer" value={noUsers ? "–" : formatInt(data.kpis.activeUsers.value)} icon={icons.user} hideTrend />
-          <KpiTile
-            label="API-Kosten (Monat)"
-            value={noCost ? "–" : formatMoney(data.kpis.cost.valueUsd, cur)}
-            icon={icons.cost}
-            changePct={data.kpis.cost.changePct}
-            hideTrend={noCost}
-            lowerIsBetter
-          />
-        </div>
-      ) : overview.status === "error" ? (
-        <CardError message={overview.message} onRetry={reloadOverview} />
-      ) : (
-        <div className="grid grid-cols-1 gap-4 min-[701px]:grid-cols-2 min-[1101px]:grid-cols-4" aria-hidden="true">
-          {[0, 1, 2, 3].map(i => (
-            <div key={i} className="h-[96px] animate-pulse rounded-[var(--radius)] bg-white shadow-[0_10px_30px_rgba(21,20,20,.07)] motion-reduce:animate-none" />
-          ))}
-        </div>
-      )}
-      </div>
+      {overview.status === "error" && <CardError message={overview.message} onRetry={reloadOverview} />}
+
+      <Actions />
 
       {data && (missing.size > 0 || data.truncated) && (
         <div className="tba-glass tba-glass--flat space-y-1 rounded-[var(--radius)] px-5 py-3 text-[15px] text-[var(--tba-text-2,#46464a)]">

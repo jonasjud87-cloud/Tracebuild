@@ -20,10 +20,10 @@ const MIN_GAP_MS = 60 * 1000;
 const STORAGE_PREFIX = "tb-announcement-dismissed:";
 
 const STYLES: Record<BannerType, { box: string; icon: string; title: string; label: string }> = {
-  info: { box: "border-l-[#cbbfae]", icon: "text-[#151414]", title: "text-[#151414]", label: "Information" },
-  warning: { box: "border-l-[#d9a441]", icon: "text-[#7a4f00]", title: "text-[#151414]", label: "Warnung" },
-  maintenance: { box: "border-l-[#cbbfae]", icon: "text-[#151414]", title: "text-[#151414]", label: "Wartung" },
-  critical: { box: "border-l-[#b42318]", icon: "text-[#b42318]", title: "text-[#151414]", label: "Kritisch" },
+  info: { box: "border-l-[#ccc3b3]", icon: "text-[#171815]", title: "text-[#171815]", label: "Information" },
+  warning: { box: "border-l-[#ff9500]", icon: "text-[#b34700]", title: "text-[#171815]", label: "Warnung" },
+  maintenance: { box: "border-l-[#ccc3b3]", icon: "text-[#171815]", title: "text-[#171815]", label: "Wartung" },
+  critical: { box: "border-l-[#d90000]", icon: "text-[#d90000]", title: "text-[#171815]", label: "Kritisch" },
 };
 
 function TypeIcon({ type }: { type: BannerType }) {
@@ -80,7 +80,7 @@ export function AnnouncementBannerView({
           <div
             key={item.id}
             role={item.type === "critical" ? "alert" : "status"}
-            className={`${css.item} flex items-start gap-3 rounded-2xl border border-l-[5px] border-[rgba(21,20,20,0.08)] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(21,20,20,0.04),0_10px_30px_rgba(21,20,20,0.07)] ${s.box}`}
+            className={`${css.item} flex items-start gap-3 rounded-2xl border border-l-[5px] border-[rgba(23,24,21,0.08)] bg-white px-5 py-4 shadow-[0_1px_2px_rgba(23,24,21,0.04),0_10px_30px_rgba(23,24,21,0.07)] ${s.box}`}
           >
             <span className={`mt-0.5 flex-shrink-0 ${s.icon}`}>
               <TypeIcon type={item.type} />
@@ -99,7 +99,7 @@ export function AnnouncementBannerView({
                 type="button"
                 onClick={() => onDismiss(item)}
                 aria-label="Schliessen"
-                className={`mt-0.5 flex-shrink-0 rounded-md p-1 opacity-80 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414] ${s.icon}`}
+                className={`mt-0.5 flex-shrink-0 rounded-md p-1 opacity-80 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815] ${s.icon}`}
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -110,7 +110,7 @@ export function AnnouncementBannerView({
         );
       })}
       {rest > 0 && (
-        <p className="inline-block rounded-full bg-[rgba(203,191,174,0.32)] px-3 py-1 text-[13px] font-medium text-[#3d372e]">
+        <p className="inline-block rounded-full bg-[rgba(204,195,179,0.32)] px-3 py-1 text-[13px] font-medium text-[#3d372e]">
           und {rest} weitere {rest === 1 ? "Hinweis" : "Hinweise"}
         </p>
       )}

@@ -139,15 +139,15 @@ export default function AuthCallbackPage() {
 
   if (error) {
     return (
-      <div style={{ minHeight: "100vh", background: "#f6f3ee", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center" }}>
-        <p style={{ fontSize: 15, color: "#a3201a", background: "#fde7e5", border: "1px solid rgba(163,32,26,0.35)", borderRadius: "var(--radius, 28px)", padding: "10px 14px", maxWidth: 440, margin: 0 }}>
+      <div style={{ minHeight: "100vh", background: "#f4efe6", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center" }}>
+        <p style={{ fontSize: 15, color: "#d90000", background: "#ffdcd9", border: "1px solid rgba(217,0,0,0.35)", borderRadius: "var(--radius, 28px)", padding: "10px 14px", maxWidth: 440, margin: 0 }}>
           {error}
         </p>
         <p style={{ fontSize: 15, color: "#46464a", margin: 0, maxWidth: 440 }}>
-          Fordere einen neuen Link an. Bei einer Einladung bitte deinen Administrator um eine neue.
+          Fordern Sie einen neuen Link an. Bei einer Einladung bitten Sie Ihren Administrator um eine neue.
         </p>
-        <a href="/forgot-password" style={{ fontSize: 15, fontWeight: 600, color: "#f6f3ee", background: "#151414", borderRadius: 999, padding: "11px 22px", textDecoration: "none" }}>Neuen Link anfordern</a>
-        <a href="/login" style={{ fontSize: 15, fontWeight: 600, color: "#151414", textDecoration: "underline", textUnderlineOffset: 3 }}>Zur Anmeldung →</a>
+        <a href="/forgot-password" style={{ fontSize: 15, fontWeight: 600, color: "#f4efe6", background: "#171815", borderRadius: 999, padding: "11px 22px", textDecoration: "none" }}>Neuen Link anfordern</a>
+        <a href="/login" style={{ fontSize: 15, fontWeight: 600, color: "#171815", textDecoration: "underline", textUnderlineOffset: 3 }}>Zur Anmeldung →</a>
       </div>
     );
   }
@@ -155,15 +155,15 @@ export default function AuthCallbackPage() {
   if (pending) {
     const label = pending.type === "recovery" ? "Neues Passwort festlegen" : pending.type === "invite" ? "Einladung annehmen" : "Weiter";
     return (
-      <div style={{ minHeight: "100vh", background: "#f6f3ee", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, padding: 24, textAlign: "center" }}>
+      <div style={{ minHeight: "100vh", background: "#f4efe6", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, padding: 24, textAlign: "center" }}>
         <p style={{ fontSize: 15, color: "#46464a", margin: 0, maxWidth: 420 }}>
-          Bestätige mit einem Klick, dass du fortfahren möchtest.
+          Bestätigen Sie mit einem Klick, dass Sie fortfahren möchten.
         </p>
         <button
           type="button"
           onClick={confirmPending}
           disabled={confirming}
-          style={{ fontSize: 15, fontWeight: 600, color: "#f6f3ee", background: "#151414", border: 0, borderRadius: 999, padding: "13px 30px", cursor: confirming ? "default" : "pointer", opacity: confirming ? 0.7 : 1 }}
+          style={{ fontSize: 15, fontWeight: 600, color: "#f4efe6", background: "#171815", border: 0, borderRadius: 999, padding: "13px 30px", cursor: confirming ? "default" : "pointer", opacity: confirming ? 0.7 : 1 }}
         >
           {confirming ? "Einen Moment..." : label}
         </button>
@@ -172,8 +172,8 @@ export default function AuthCallbackPage() {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f6f3ee", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ width: 28, height: 28, border: "2px solid rgba(21,20,20,.14)", borderTopColor: "#151414", borderRadius: "50%", animation: "tb-spin 0.8s linear infinite" }} />
+    <div style={{ minHeight: "100vh", background: "#f4efe6", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ width: 28, height: 28, border: "2px solid rgba(23,24,21,.14)", borderTopColor: "#171815", borderRadius: "50%", animation: "tb-spin 0.8s linear infinite" }} />
       <style>{`@keyframes tb-spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );

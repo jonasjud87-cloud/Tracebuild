@@ -11,7 +11,7 @@ interface PageResponse {
   error: string | null;
 }
 
-const CARD = "tba-glass rounded-2xl";
+const CARD = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
 
 export default function AuditLogView() {
   const [filters, setFilters] = useState<AuditFilterState>(EMPTY_FILTERS);
@@ -120,7 +120,7 @@ export default function AuditLogView() {
       />
 
       {notice && (
-        <div role="status" className="bg-[#D6A45F]/10 border border-[#D6A45F]/30 text-[#7a4f00] text-sm rounded-xl px-4 py-3">
+        <div role="status" className="bg-[#ff9500]/10 border border-[#ff9500]/30 text-[#b34700] text-sm rounded-xl px-4 py-3">
           {notice}
         </div>
       )}
@@ -129,12 +129,12 @@ export default function AuditLogView() {
         <div className={`${CARD} h-64 animate-pulse`} aria-busy="true" />
       ) : error && items.length === 0 ? (
         <div className={`${CARD} p-12 text-center`} role="alert">
-          <svg className="mx-auto mb-3 text-[#a3201a]" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg className="mx-auto mb-3 text-[#d90000]" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
             <path d="M12 7.5V13M12 16.2V16.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
           <p className="text-[#46464a] text-sm font-medium">{error}</p>
-          <button onClick={() => load(applied, null)} className="mt-3 text-sm text-[#6b6153] hover:underline">
+          <button onClick={() => load(applied, null)} className="mt-3 text-sm text-[#5f5f64] hover:underline">
             Erneut versuchen
           </button>
         </div>
@@ -144,7 +144,7 @@ export default function AuditLogView() {
             {filtered ? "Keine Einträge für diese Filter gefunden" : "Noch keine Einträge protokolliert"}
           </p>
           {filtered && (
-            <button onClick={() => setFilters(EMPTY_FILTERS)} className="mt-2 text-sm text-[#6b6153] hover:underline">
+            <button onClick={() => setFilters(EMPTY_FILTERS)} className="mt-2 text-sm text-[#5f5f64] hover:underline">
               Filter zurücksetzen
             </button>
           )}
@@ -153,7 +153,7 @@ export default function AuditLogView() {
         <>
           <AuditTable items={items} />
           {error && (
-            <p role="alert" className="text-sm text-[#a3201a] text-center">{error}</p>
+            <p role="alert" className="text-sm text-[#d90000] text-center">{error}</p>
           )}
           <div className="flex items-center justify-between gap-3">
             <p className="text-[13px] text-[#5f5f64]">{items.length} Einträge geladen</p>
@@ -161,9 +161,9 @@ export default function AuditLogView() {
               <button
                 onClick={() => load(applied, nextCursor)}
                 disabled={loadingMore}
-                className="text-sm font-semibold text-[#6b6153] bg-[#CBBFAE]/10 hover:bg-[#D8CEBF] hover:text-[#151414] px-4 py-2.5 rounded-xl transition-all active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none"
+                className="rounded-xl border border-[rgba(23,24,21,.2)] bg-white px-4 py-2.5 text-sm font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white disabled:pointer-events-none disabled:opacity-40"
               >
-                {loadingMore ? "Lade..." : "Mehr laden"}
+                {loadingMore ? "Lade…" : "Mehr laden"}
               </button>
             )}
           </div>

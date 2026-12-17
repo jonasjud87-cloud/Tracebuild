@@ -24,7 +24,7 @@ export default function RowActions({ row, now, orphanMinutes, busy, size = "sm",
         type="button"
         disabled={busy}
         onClick={(e) => { e.stopPropagation(); onAction("cancel", row); }}
-        className={`rounded-lg border border-[#D87979]/40 font-semibold whitespace-nowrap text-[#a3201a] transition-colors hover:bg-[#D87979]/10 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#151414] ${pad}`}
+        className={`rounded-lg border border-[#d90000]/40 font-semibold whitespace-nowrap text-[#d90000] transition-colors hover:bg-[#d90000]/10 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815] ${pad}`}
       >
         {orphaned ? "Beenden" : "Abbrechen"}
       </button>
