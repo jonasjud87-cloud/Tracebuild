@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <generator>NFE/5.0</generator>
+    <title>"KMU Software" when:7d - Google News</title>
+    <link>https://news.google.com/search?q=KMU+Software+when:7d&amp;hl=de&amp;gl=CH&amp;ceid=CH:de</link>
+    <language>de</language>
+    <item>
+      <title>KMU kämpfen mit der E-Rechnung &amp; Buchhaltung - Testzeitung</title>
+      <link>https://news.google.com/rss/articles/ABC123?oc=5</link>
+      <guid isPermaLink="false">ABC123</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate>
+      <description>&lt;a href="https://news.google.com/rss/articles/ABC123?oc=5" target="_blank"&gt;KMU kämpfen mit der E-Rechnung&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color="#6f6f6f"&gt;Testzeitung&lt;/font&gt;</description>
+      <source url="https://www.testzeitung.ch">Testzeitung</source>
+    </item>
+    <item>
+      <title><![CDATA[Baubranche: Digitale Baueingabe kommt nur langsam voran]]></title>
+      <link>https://news.google.com/rss/articles/DEF456?oc=5</link>
+      <pubDate>Tue, 08 Dec 2026 10:30:00 GMT</pubDate>
+      <description><![CDATA[<p>Gemeinden &#8211; Kantone &#x26; Planer</p><script>alert('x')</script>]]></description>
+    </item>
+    <item>
+      <title>Ohne Link</title>
+      <pubDate>Wed, 09 Dec 2026 10:30:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

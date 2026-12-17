@@ -1,6 +1,7 @@
 {
   "framework": "nextjs",
   "crons": [
-    { "path": "/api/v1/internal/norm-watch", "schedule": "0 5 * * 1" }
+    { "path": "/api/v1/internal/norm-watch", "schedule": "0 5 * * 1" },
+    { "path": "/api/v1/internal/ideas-tick", "schedule": "30 4 * * *" }
   ]
 }
