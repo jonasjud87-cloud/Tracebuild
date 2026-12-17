@@ -1930,7 +1930,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
-  border: 1px solid rgba(203, 191, 174, 0.4);
+  border: 1px solid rgba(204, 195, 179, 0.4);
   border-radius: var(--radius, 28px);
   background: var(--card);
   color: inherit;

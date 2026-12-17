@@ -1,17 +1,17 @@
 /* Ideen-Radar, im Stil von products.module.css (gleiche Variablen, Radien, Abstände). */
 .wrap {
-  --card: #1c1b1b;
-  --text: #f6f3ee;
-  --muted: rgba(246, 243, 238, 0.66);
+  --card: #1c1d1a;
+  --text: #f4efe6;
+  --muted: rgba(244, 239, 230, 0.66);
   --line: rgba(255, 255, 255, 0.13);
   --tint: rgba(255, 255, 255, 0.06);
   --accent: #8ab4e8;
-  --ink: #cbbfae;
-  --on-ink: #151414;
+  --ink: #ccc3b3;
+  --on-ink: #171815;
   --ok: #5fd08a;
   --warn: #ff8f8f;
-  --page-text: #151414;
-  --page-muted: rgba(21, 20, 20, 0.62);
+  --page-text: #171815;
+  --page-muted: rgba(23, 24, 21, 0.62);
   position: relative;
   padding: 92px clamp(24px, 3.4vw, 52px) 64px;
   max-width: 1360px;
@@ -76,7 +76,7 @@ textarea.input { min-height: 84px; resize: vertical; }
 .error { color: var(--warn); font-size: 13px; margin: 0; }
 .note { font-size: 13px; color: var(--muted); margin: 0; }
 .empty { padding: 20px; border: 1px dashed rgba(255, 255, 255, 0.22); border-radius: 14px; color: var(--muted); font-size: 14px; margin: 0; }
-.skeleton { height: 180px; border-radius: 22px; background: rgba(21, 20, 20, 0.06); }
+.skeleton { height: 180px; border-radius: 22px; background: rgba(23, 24, 21, 0.06); }
 
 .board { display: grid; gap: 14px; grid-template-columns: repeat(6, minmax(200px, 1fr)); overflow-x: auto; padding-bottom: 6px; }
 .col { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); min-height: 160px; }
