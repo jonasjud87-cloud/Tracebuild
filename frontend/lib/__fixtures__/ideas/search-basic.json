@@ -1,0 +1,20 @@
+[
+  { "type": "server_tool_use", "id": "srvtoolu_1", "name": "web_search", "input": { "query": "KMU E-Rechnung Schweiz" }, "caller": { "type": "direct" } },
+  {
+    "type": "web_search_tool_result",
+    "tool_use_id": "srvtoolu_1",
+    "caller": { "type": "direct" },
+    "content": [
+      { "type": "web_search_result", "url": "https://www.example.ch/e-rechnung?utm_source=x", "title": "E-Rechnung für KMU", "encrypted_content": "enc", "page_age": "2 days ago" },
+      { "type": "web_search_result", "url": "javascript:alert(1)", "title": "Böse", "encrypted_content": "enc", "page_age": null }
+    ]
+  },
+  {
+    "type": "text",
+    "text": "Viele KMU suchen Lösungen.",
+    "citations": [
+      { "type": "web_search_result_location", "url": "https://www.example.ch/e-rechnung", "title": "E-Rechnung für KMU", "cited_text": "Jedes zweite KMU kämpft mit der E-Rechnung.", "encrypted_index": "i" },
+      { "type": "web_search_result_location", "url": "https://news.example.com/artikel", "title": null, "cited_text": "Neue Pflicht ab 2027.", "encrypted_index": "j" }
+    ]
+  }
+]

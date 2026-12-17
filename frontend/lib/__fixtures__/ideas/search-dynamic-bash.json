@@ -1,0 +1,18 @@
+[
+  {
+    "type": "bash_code_execution_tool_result",
+    "tool_use_id": "srvtoolu_b",
+    "content": { "type": "bash_code_execution_result", "stdout": "https://anbieter-d.ch/app\nftp://nicht.erlaubt/x", "stderr": "", "return_code": 0, "content": [] }
+  },
+  {
+    "type": "bash_code_execution_tool_result",
+    "tool_use_id": "srvtoolu_g",
+    "content": { "type": "bash_code_execution_tool_result_error", "error_code": "execution_time_exceeded" }
+  },
+  {
+    "type": "web_fetch_tool_result",
+    "tool_use_id": "srvtoolu_w",
+    "caller": { "type": "direct" },
+    "content": { "type": "web_fetch_result", "url": "https://anbieter-d.ch/app", "retrieved_at": null, "content": { "type": "document" } }
+  }
+]

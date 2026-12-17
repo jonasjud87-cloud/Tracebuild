@@ -16,7 +16,8 @@ export type AuditAction =
   | "norm_org_authoritative" | "oereb_document_decision"
   | "norm_watch_check" | "norm_watch_approve" | "norm_watch_reject"
   | "norm_source_create" | "norm_source_update" | "norm_source_delete"
-  | "norm_company_update" | "norm_company_approve" | "norm_company_version";
+  | "norm_company_update" | "norm_company_approve" | "norm_company_version"
+  | "ideas_tick";
 
 export async function logAudit(
   admin: ReturnType<typeof createAdminClient>,

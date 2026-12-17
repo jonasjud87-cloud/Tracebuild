@@ -7,6 +7,7 @@ import { motion, type Variants } from "framer-motion";
 import ArkCore from "./ArkCore";
 import ArkIntro from "./ArkIntro";
 import CountUp from "./CountUp";
+import IdeasHint from "./IdeasHint";
 import PortalIcon from "./PortalIcon";
 import { EVENTS, HUB_MODULES, HUB_OPEN_SEARCH, KPIS, MAILS, OPEN_TASKS, TASKS, TOOLS, UNREAD_MAILS, type HubModule, type Task } from "./portal-data";
 import styles from "./portal.module.css";
@@ -233,6 +234,7 @@ export default function PortalStart() {
       </section>
 
       <div className={styles.content}>
+        <IdeasHint />
         <motion.div className={styles.kpis} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
           {KPIS.map((k) => (
             <motion.div key={k.label} variants={rise} className={styles.kpi}>

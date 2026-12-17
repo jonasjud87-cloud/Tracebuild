@@ -1,0 +1,24 @@
+[
+  { "type": "server_tool_use", "id": "srvtoolu_c", "name": "code_execution", "input": { "code": "..." }, "caller": { "type": "direct" } },
+  {
+    "type": "code_execution_tool_result",
+    "tool_use_id": "srvtoolu_c",
+    "content": {
+      "type": "code_execution_result",
+      "stdout": "[{\"url\": \"https://anbieter-a.ch/preise\", \"title\": \"Anbieter A\"}, {\"url\": \"https://anbieter-b.com/\"}]\nSiehe auch https://anbieter-c.de/produkt.",
+      "stderr": "",
+      "return_code": 0,
+      "content": []
+    }
+  },
+  {
+    "type": "code_execution_tool_result",
+    "tool_use_id": "srvtoolu_e",
+    "content": { "type": "encrypted_code_execution_result", "encrypted_stdout": "xyz", "stderr": "", "return_code": 0, "content": [] }
+  },
+  {
+    "type": "code_execution_tool_result",
+    "tool_use_id": "srvtoolu_f",
+    "content": { "type": "code_execution_tool_result_error", "error_code": "unavailable" }
+  }
+]

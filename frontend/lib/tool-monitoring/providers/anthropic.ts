@@ -11,6 +11,7 @@ const SOURCE_LABELS: Record<string, string> = {
   norm_summaries: "Normenblatt",
   kenndaten: "Kenndaten",
   oereb_ocr: "ÖREB-Texterkennung",
+  ideen: "Ideen-Radar",
 };
 
 /** Tag in Europe/Zurich als YYYY-MM-DD. */
