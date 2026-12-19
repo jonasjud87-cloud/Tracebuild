@@ -34,15 +34,15 @@ export default function CostTable({ costs }: Props) {
       <div className="overflow-x-auto tba-scroll-x">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
-              <th className="px-5 py-3.5 text-left  text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Organisation</th>
-              <th className="hidden 2xl:table-cell px-3 py-3.5 text-right text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Analysen</th>
-              <th className="px-4 py-3.5 text-right text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Analyse-Kosten</th>
-              <th className="hidden xl:table-cell px-3 py-3.5 text-right text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Chat-Kosten</th>
-              <th className="hidden 2xl:table-cell px-3 py-3.5 text-right text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Normen-Kosten</th>
-              <th className="px-4 py-3.5 text-right text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Gesamtkosten</th>
-              <th className="px-4 py-3.5 text-left  text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Monat</th>
-              <th className="px-5 py-3.5 text-left  text-[13px] font-semibold text-[#46464a] uppercase tracking-wider">Status</th>
+            <tr className="bg-[#171815]">
+              <th className="px-5 py-3.5 text-left  text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider">Organisation</th>
+              <th className="hidden 2xl:table-cell px-3 py-3.5 text-right text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider">Analysen</th>
+              <th className="px-4 py-3.5 text-right text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider">Analyse-Kosten</th>
+              <th className="hidden xl:table-cell px-3 py-3.5 text-right text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider">Chat-Kosten</th>
+              <th className="hidden 2xl:table-cell px-3 py-3.5 text-right text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider">Normen-Kosten</th>
+              <th className="px-4 py-3.5 text-right text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider">Gesamtkosten</th>
+              <th className="px-4 py-3.5 text-left  text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider">Monat</th>
+              <th className="px-5 py-3.5 text-left  text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider">Status</th>
             </tr>
           </thead>
           <tbody>

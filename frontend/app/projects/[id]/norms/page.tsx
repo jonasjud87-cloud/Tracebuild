@@ -233,7 +233,6 @@ function NormCard({ pn, onRemove, zone = null, zoneConfidence = null, zoneSource
   return (
     <div className={n.norm}>
       <div className={n.normHead}>
-        <span className={n.dot} style={{ background: grp.dot }} aria-hidden="true" />
         <div className={n.normMain}>
           <div className={n.chips}>
             <span className={grp.chip}>{norm.jurisdiction_name ?? grp.label}</span>
@@ -392,7 +391,6 @@ function ThemeBlock({
   return (
     <div className={n.theme}>
       <div className={n.normHead}>
-        <span className={n.dot} style={{ background: OEREB_STYLE.dot }} aria-hidden="true" />
         <div className={n.normMain}>
           <div className={n.themeHead}>
             <h3 className={n.themeName}>{theme.themeName}</h3>
@@ -468,13 +466,12 @@ function ThemeBlock({
   );
 }
 
-function GroupHead({ color, title, count, extra }: { color: string; title: string; count: number; extra?: React.ReactNode }) {
+function GroupHead({ title, count, extra }: { color?: string; title: string; count: number; extra?: React.ReactNode }) {
   return (
-    <div className={p.sectionHead}>
-      <h2 className={n.sectionHeadTitle}>
-        <span className={n.dot} style={{ background: color, marginTop: 0 }} aria-hidden="true" />
-        <span className={p.sectionTitle}>{title}</span>
-        <span className={p.chip}>{count}</span>
+    <div className={n.sandBar}>
+      <h2 className={n.sandTitle}>
+        <span>{title}</span>
+        <span className={n.sandCount}>{count}</span>
         {extra}
       </h2>
     </div>
@@ -857,9 +854,13 @@ export default function NormenPage({ params }: { params: { id: string } }) {
           </p>
         </section>
       ) : (
-        <div className={n.stack}>
+        <div className={`${n.stack} ${n.tCard}`}>
+          <div className={n.tHead}>
+            <span>Norm</span>
+            <span>Aktionen</span>
+          </div>
           {grouped.length === 0 && affectsThemes.length === 0 && (
-            <section className={`${p.glass} ${n.empty}`}>
+            <section className={`${n.tGroup} ${n.empty}`}>
               <p className={n.emptyText} style={{ margin: 0 }}>
                 Keine Normen für die aktuelle Bauzone{bauzone ? ` (${bauzone})` : ""}.
               </p>
@@ -867,7 +868,7 @@ export default function NormenPage({ params }: { params: { id: string } }) {
           )}
 
           {grouped.filter((g) => g.label !== "Spezialnormen").map((grp) => (
-            <section key={grp.label} className={p.glass}>
+            <section key={grp.label} className={n.tGroup}>
               <GroupHead color={grp.dot} title={grp.label} count={grp.norms.length} />
               {grp.norms.map((pn) => (
                 <NormCard key={pn.id} pn={pn} onRemove={handleRemove} zone={bauzone} zoneConfidence={zoneConfidence} zoneSource={zoneSource} />
@@ -876,7 +877,7 @@ export default function NormenPage({ params }: { params: { id: string } }) {
           ))}
 
           {affectsThemes.length > 0 && (
-            <section className={p.glass}>
+            <section className={n.tGroup}>
               <GroupHead
                 color={OEREB_STYLE.dot}
                 title="Parzellenspezifisch (ÖREB)"
@@ -924,7 +925,7 @@ export default function NormenPage({ params }: { params: { id: string } }) {
           )}
 
           {grouped.filter((g) => g.label === "Spezialnormen").map((grp) => (
-            <section key={grp.label} className={p.glass}>
+            <section key={grp.label} className={n.tGroup}>
               <GroupHead color={grp.dot} title={grp.label} count={grp.norms.length} />
               {grp.norms.map((pn) => (
                 <NormCard key={pn.id} pn={pn} onRemove={handleRemove} zone={bauzone} zoneConfidence={zoneConfidence} zoneSource={zoneSource} />
@@ -933,7 +934,7 @@ export default function NormenPage({ params }: { params: { id: string } }) {
           ))}
 
           {otherZoneNorms.length > 0 && (
-            <section className={p.glass}>
+            <section className={n.tGroup}>
               <h2 className={n.toggleHead}>
                 <button
                   type="button"

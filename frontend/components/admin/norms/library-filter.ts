@@ -81,8 +81,6 @@ export interface GroupTone {
   edge: string;
 }
 
-export function groupTone(label: string): GroupTone {
-  if (label === "Bund") return { bar: "bg-[#171815] text-white", sub: "text-white/80", edge: "border-[#171815]" };
-  if (label.startsWith("Kanton")) return { bar: "bg-[#ccc3b3] text-[#171815]", sub: "text-[#46464a]", edge: "border-[#ccc3b3]" };
-  return { bar: "bg-[rgba(23,24,21,.1)] text-[#171815]", sub: "text-[#46464a]", edge: "border-[rgba(23,24,21,.25)]" };
+export function groupTone(_label: string): GroupTone {
+  return { bar: "bg-[#ccc3b3] text-[#171815] hover:bg-[#bfb5a3]", sub: "text-[#46464a]", edge: "border-[rgba(23,24,21,0.10)]" };
 }

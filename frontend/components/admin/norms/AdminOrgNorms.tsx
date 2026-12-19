@@ -67,19 +67,24 @@ export default function AdminOrgNorms({ norms, loading, promotingId, onPromote, 
           {needle ? "Keine Normen für diese Suche." : "Noch keine Normen von Organisationen."}
         </p>
       ) : (
-        <div className="space-y-3">
+        <div
+          className="overflow-hidden rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white"
+          style={{ boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}
+        >
+          <div className="bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">Norm</div>
           {groups.map((g) => (
-            <details key={g.key} open className="tba-glass tba-glass--flat rounded-[var(--radius)] px-5 py-1">
-              <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 py-3.5">
-                <h3 className="text-[15px] font-bold text-[#171815]">{g.name}</h3>
-                <span className="text-[13px] text-[#5f5f64]">
-                  {g.norms.length} {g.norms.length === 1 ? "Norm" : "Normen"}
-                </span>
+            <details key={g.key} open className="group bg-white">
+              <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 bg-[#ccc3b3] px-5 py-3 text-[#171815] transition-colors hover:bg-[#bfb5a3] [&::-webkit-details-marker]:hidden">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="mr-1 transition-transform group-open:rotate-90">
+                  <path d="M4 2.5 7.5 6 4 9.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <h3 className="text-[15px] font-bold">{g.name}</h3>
+                <span className="text-[15px] font-medium text-[#46464a]">{g.norms.length}</span>
               </summary>
-              <ul>
+              <ul className="px-5">
                 {g.norms.map((n) => (
-                  <li key={n.id} className="border-b border-[rgba(23,24,21,0.08)] last:border-0">
-                    <p className="pt-3 text-[13px] font-semibold uppercase tracking-wide text-[#5f5f64]">
+                  <li key={n.id} className="border-b border-[rgba(23,24,21,0.11)] last:border-0">
+                    <p className="pt-3 text-[13px] font-semibold uppercase tracking-wider text-[#5f5f64]">
                       {groupLabel(n.jurisdiction_type, n.jurisdiction_name)}
                     </p>
                     <ul>

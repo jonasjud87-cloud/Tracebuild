@@ -6,6 +6,7 @@ import type { OrgUser, OrgUsersGroup } from "@/app/api/v1/admin/all-users/route"
 import ConfirmDialog from "@/components/admin/analyses/ConfirmDialog";
 import { maskEmail } from "@/lib/mask-email";
 import { fallbackError, formatFull, formatRelative } from "./format";
+import StatusPill from "@/components/ui/StatusPill";
 
 type RowStatus = "active" | "pending" | "blocked";
 type SortKey = "activity" | "name" | "org";
@@ -46,7 +47,7 @@ const focusRing =
 const controlCls =
   "w-full rounded-xl border border-[#8c8b8e] bg-white px-3 py-2.5 text-sm text-[#171815] focus:border-[#171815] focus:outline-none focus:ring-2 focus:ring-[#ccc3b3]/55";
 
-const TH = "py-3.5 px-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#46464a]";
+const TH = "py-3.5 px-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]";
 
 function activityTime(u: Row): number {
   const iso = u.lastActivityAt ?? u.lastSignInAt;
@@ -432,7 +433,7 @@ export default function AllUsersView({
           <div ref={regionRef} role="region" aria-label="Alle Nutzer" tabIndex={0} className={`overflow-x-auto tba-scroll-x ${focusRing}`}>
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
+                <tr className="bg-[#171815]">
                   <th scope="col" className={`${TH} px-4`}>Nutzer</th>
                   <th scope="col" className={TH}>Organisation</th>
                   <th scope="col" className={TH}>Rolle</th>
@@ -465,10 +466,7 @@ export default function AllUsersView({
                         </span>
                       </td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[13px] font-semibold ${s.cls}`}>
-                          <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} aria-hidden="true" />
-                          {s.label}
-                        </span>
+                        <StatusPill tone={u.rowStatus === "active" ? "ok" : u.rowStatus === "pending" ? "warn" : "error"} label={s.label} />
                       </td>
                       <td className="hidden xl:table-cell whitespace-nowrap px-3 py-3 text-[#46464a]">
                         <time dateTime={u.lastActivityAt ?? undefined} title={formatFull(u.lastActivityAt)}>

@@ -75,7 +75,7 @@ function MarkdownContent({ text }: { text: string }) {
         i++;
       }
       elements.push(
-        <pre key={`code-${i}`} style={{ background: "#171815", borderRadius: "var(--radius, 28px)", padding: "12px 14px", fontSize: 14, fontFamily: "monospace", overflow: "auto", margin: "10px 0", color: "#e9e3d8", whiteSpace: "pre", lineHeight: 1.5 }}>
+        <pre key={`code-${i}`} style={{ background: "#171815", borderRadius: "var(--radius, 28px)", padding: "12px 14px", fontSize: 14, fontFamily: "inherit", fontVariantNumeric: "tabular-nums", overflow: "auto", margin: "10px 0", color: "#e9e3d8", whiteSpace: "pre", lineHeight: 1.5 }}>
           {codeLines.join("\n")}
         </pre>
       );
@@ -84,7 +84,7 @@ function MarkdownContent({ text }: { text: string }) {
     }
 
     if (line.startsWith("### ")) {
-      elements.push(<h3 key={i} style={{ fontWeight: 800, color: "var(--bronze-deep)", fontSize: 13, textTransform: "uppercase", letterSpacing: "0.06em", margin: "14px 0 3px" }}>{parseInline(line.slice(4))}</h3>);
+      elements.push(<h3 key={i} style={{ fontWeight: 700, color: "#46464a", fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", margin: "14px 0 3px" }}>{parseInline(line.slice(4))}</h3>);
     } else if (line.startsWith("## ")) {
       elements.push(<h2 key={i} style={{ fontWeight: 700, color: "var(--ink)", fontSize: 17, margin: "18px 0 6px" }}>{parseInline(line.slice(3))}</h2>);
     } else if (line.startsWith("# ")) {
@@ -124,7 +124,7 @@ function MarkdownContent({ text }: { text: string }) {
         i++;
       }
       elements.push(
-        <blockquote key={`bq-${i}`} style={{ borderLeft: "3px solid #b5a893", background: "#f4efe6", borderRadius: "var(--radius, 28px)", padding: "8px 12px", margin: "8px 0", color: "var(--body)", fontStyle: "italic", fontSize: 16, lineHeight: 1.65 }}>
+        <blockquote key={`bq-${i}`} style={{ background: "#f4efe6", borderRadius: 16, padding: "10px 14px", margin: "8px 0", color: "var(--body)", fontStyle: "italic", fontSize: 16, lineHeight: 1.65 }}>
           {quoteLines.map((q, j) => <div key={j}>{parseInline(q)}</div>)}
         </blockquote>
       );
@@ -138,12 +138,12 @@ function MarkdownContent({ text }: { text: string }) {
         i++;
       }
       elements.push(
-        <div key={`table-${i}`} style={{ overflowX: "auto", margin: "10px 0", boxShadow: "inset 0 0 0 1px rgba(23,24,21,0.18)", borderRadius: "var(--radius, 28px)" }}>
+        <div key={`table-${i}`} style={{ overflowX: "auto", margin: "10px 0", border: "1px solid rgba(23,24,21,0.10)", borderRadius: 20 }}>
           <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 15 }}>
             <thead>
               <tr>
                 {header.map((h, j) => (
-                  <th key={j} style={{ textAlign: "left", padding: "8px 12px", color: "var(--ink)", fontWeight: 800, background: "rgba(204,195,179,0.3)", borderBottom: "1px solid rgba(23,24,21,0.18)", whiteSpace: "nowrap" }}>
+                  <th key={j} style={{ textAlign: "left", padding: "10px 14px", color: "#f4efe6", fontSize: 13, fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", background: "#171815", whiteSpace: "nowrap" }}>
                     {parseInline(h)}
                   </th>
                 ))}
@@ -151,9 +151,9 @@ function MarkdownContent({ text }: { text: string }) {
             </thead>
             <tbody>
               {rows.map((row, j) => (
-                <tr key={j} style={{ borderTop: j > 0 ? "1px solid var(--line)" : undefined }}>
+                <tr key={j} style={{ borderTop: j > 0 ? "1px solid rgba(23,24,21,0.11)" : undefined }}>
                   {row.map((cell, k) => (
-                    <td key={k} style={{ padding: "8px 12px", color: "var(--body)" }}>{parseInline(cell)}</td>
+                    <td key={k} style={{ padding: "10px 14px", color: "#171815" }}>{parseInline(cell)}</td>
                   ))}
                 </tr>
               ))}
@@ -551,7 +551,7 @@ export default function ChatPage() {
                 )}
               </button>
             </div>
-            <p className={s.footnote}>Powered by Claude Haiku · Nicht rechtsverbindlich</p>
+            <p className={s.footnote}>Powered by Tracebuild · Nicht rechtsverbindlich</p>
           </div>
         </div>
       </div>

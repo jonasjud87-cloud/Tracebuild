@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import PageHeader from "@/components/admin/shell/PageHeader";
+import StatusPill from "@/components/ui/StatusPill";
 
 type Severity = "critical" | "warning" | "info";
 type View = "open" | "archived";
@@ -31,7 +32,7 @@ const SEVERITY_CHIP: Record<Severity, string> = {
   info: "bg-[#f4efe6] text-[#46464a]",
 };
 
-const CARD = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
+const CARD = "rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white shadow-[0_10px_30px_rgba(23,24,21,0.10)]";
 const BTN = "rounded-lg border border-[rgba(23,24,21,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white disabled:pointer-events-none disabled:opacity-35";
 const DANGER = "rounded-lg border border-[rgba(217,0,0,.35)] px-3 py-1.5 text-[13px] font-semibold text-[#d90000] transition-colors hover:bg-[#ffdcd9] disabled:pointer-events-none disabled:opacity-35";
 
@@ -178,20 +179,31 @@ export default function AlertsView() {
       {error && <p role="alert" className="px-1 text-sm text-[#d90000]">{error}</p>}
       {!data && !error && <p className="px-1 text-sm text-[#46464a]">Wird geladen…</p>}
       {data && list.length === 0 && (
-        <div className={`${CARD} p-10 text-center text-sm text-[#46464a]`}>
-          {source.length > 0 ? "Keine Meldung mit dieser Dringlichkeit." : view === "open" ? "Keine offenen Meldungen." : "Das Archiv ist leer."}
+        <div className={`${CARD} overflow-hidden`}>
+          <div className="flex items-center justify-between bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">
+            <span>Meldung</span>
+            <span>Aktionen</span>
+          </div>
+          <p className="p-10 text-center text-sm text-[#46464a]">
+            {source.length > 0 ? "Keine Meldung mit dieser Dringlichkeit." : view === "open" ? "Keine offenen Meldungen." : "Das Archiv ist leer."}
+          </p>
         </div>
       )}
 
       {list.length > 0 && (
-        <ul className={`${CARD} divide-y divide-[rgba(23,24,21,.09)] overflow-hidden`}>
+        <div className={`${CARD} overflow-hidden`}>
+        <div className="flex items-center justify-between bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">
+          <span>Meldung</span>
+          <span>Aktionen</span>
+        </div>
+        <ul className="divide-y divide-[rgba(23,24,21,.11)]">
           {list.map(a => (
             <li key={a.id} className={`grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-3 px-5 py-4 min-[1100px]:grid-cols-[auto_minmax(0,1fr)_auto] min-[1100px]:items-center ${selected.has(a.id) ? "bg-[#f4efe6]" : ""}`}>
               <input type="checkbox" className="mt-1 h-4 w-4 accent-[#171815] min-[1100px]:mt-0" checked={selected.has(a.id)} onChange={() => toggle(a.id)} aria-label={`${a.title} auswählen`} />
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="mr-1 text-[15px] font-bold text-[#171815]">{a.title}</p>
-                  <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${SEVERITY_CHIP[a.severity]}`}>{SEVERITY_LABEL[a.severity]}</span>
+                  {a.severity === "info" ? <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${SEVERITY_CHIP[a.severity]}`}>{SEVERITY_LABEL[a.severity]}</span> : <StatusPill tone={a.severity === "critical" ? "error" : "warn"} label={SEVERITY_LABEL[a.severity]} />}
                 </div>
                 <p className="mt-1 text-sm text-[#46464a]" style={{ overflowWrap: "anywhere" }}>{a.message}</p>
                 <dl className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
@@ -211,6 +223,7 @@ export default function AlertsView() {
             </li>
           ))}
         </ul>
+        </div>
       )}
     </div>
   );

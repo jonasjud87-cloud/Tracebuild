@@ -1428,3 +1428,159 @@ select.input {
     margin-left: 0;
   }
 }
+
+
+/* Standardtabelle: eine Karte, schwarze Kopfzeile, Sandleisten */
+.tableCard {
+  overflow: hidden;
+  border-radius: var(--radius, 28px);
+  background: #ffffff;
+  border: 1px solid rgba(23, 24, 21, 0.1);
+  box-shadow: 0 10px 30px rgba(23, 24, 21, 0.1);
+}
+
+.tHead {
+  display: none;
+  padding: 12px 18px 12px 12px;
+  background: #171815;
+  color: #f4efe6;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 1181px) {
+  .tHead {
+    display: grid;
+    grid-template-columns: 48px minmax(240px, 380px) minmax(0, 1fr) 128px 96px;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .tableCard .rowMain {
+    grid-template-columns: 48px minmax(240px, 380px) minmax(0, 1fr) 128px 96px;
+  }
+}
+
+.tHeadActions {
+  text-align: right;
+}
+
+.tableCard .actions {
+  min-width: 96px;
+  justify-content: flex-end;
+}
+
+.tTitle,
+.tableCard .groupSummary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 20px;
+  background: #ccc3b3;
+  color: #171815;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tCount,
+.tableCard .groupCount {
+  margin-left: 0;
+  font-weight: 500;
+  font-size: 15px;
+  color: #46464a;
+}
+
+.tableCard .groupSummary {
+  cursor: pointer;
+}
+
+.tableCard .groupSummary:hover {
+  background: #bfb5a3;
+}
+
+.tableCard .groupSummary::before {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #171815;
+  border-bottom: 2px solid #171815;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.tableCard .group[open] > .groupSummary::before {
+  transform: rotate(45deg);
+}
+
+.tableCard .groupTitle {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tableCard .group {
+  margin: 0;
+}
+
+.tableCard .list {
+  gap: 0;
+}
+
+.tableCard .row {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+  box-shadow: none;
+  animation: none;
+  transition: background-color 0.2s ease;
+}
+
+.tableCard .list > .row:first-child {
+  border-top: 0;
+}
+
+.tableCard .row:hover {
+  transform: none;
+  box-shadow: none;
+  background: #f4efe6;
+}
+
+.tableCard .skel {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+}
+
+.tableCard .empty {
+  border-radius: 0;
+}
+
+/* Zurück-Button: gleiche Form wie Abmelden */
+.back {
+  min-height: 40px;
+  padding: 0 18px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.back:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #171815;
+  transform: none;
+}
+
+.backIcon {
+  display: inline-flex;
+  transform: rotate(180deg);
+}
+
+/* eigener Pfeil vorhanden */
+.bare::picker-icon {
+  display: none;
+}

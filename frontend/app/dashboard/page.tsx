@@ -7,8 +7,8 @@ import DashboardBackdrop from "@/components/dashboard/DashboardBackdrop";
 import s from "./dashboard.module.css";
 
 const DONUT = [
-  { label: "Abstände",     pct: "42%", color: "#151414", dash: "58.06 80.17",  offset: "0" },
-  { label: "Bemaßung",     pct: "28%", color: "#6b6153", dash: "38.70 99.53",  offset: "-58.06" },
+  { label: "Abstände",     pct: "42%", color: "#171815", dash: "58.06 80.17",  offset: "0" },
+  { label: "Bemassung",     pct: "28%", color: "#6b6153", dash: "38.70 99.53",  offset: "-58.06" },
   { label: "Konstruktion", pct: "18%", color: "#8c8b8e", dash: "24.88 113.35", offset: "-96.76" },
   { label: "Sonstige",     pct: "12%", color: "#bdb7aa", dash: "16.59 121.64", offset: "-121.64" },
 ];
@@ -44,7 +44,7 @@ export default function DashboardOverviewPage() {
             Willkommen zurück{userName ? <>, <span className={s.accent}>{userName}</span></> : ""}
           </h1>
           <p className={s.lead}>
-            Hier findest du eine Übersicht über eure Projekte, Prüfungen und die aktuelle Normkonformität.
+            Hier finden Sie eine Übersicht über Ihre Projekte, Prüfungen und die aktuelle Normkonformität.
           </p>
           <div className={s.heroCta}>
             <Link href="/dashboard/projects" className={`${s.btnDark} ${s.btnCta}`}>
@@ -115,10 +115,10 @@ export default function DashboardOverviewPage() {
             <p className={s.empty}>Noch keine Analyseergebnisse</p>
           ) : (
             <ul className={s.acts}>
-              {activities.map((a, i) => (
+              {activities.slice(0, 5).map((a, i) => (
                 <li key={i} className={s.act}>
                   <span className={`${s.actDot} ${a.status === "fail" ? s.actFail : ""}`} aria-hidden="true" />
-                  <span className={s.actText}>{a.text}</span>
+                  <span className={s.actText} title={a.text}>{a.text}</span>
                   <span className={s.chip}>{relTime(a.time)}</span>
                 </li>
               ))}

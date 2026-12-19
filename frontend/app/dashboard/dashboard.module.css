@@ -714,6 +714,10 @@
   line-height: 1.5;
   color: #171815;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .chip {

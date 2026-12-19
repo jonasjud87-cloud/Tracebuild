@@ -516,7 +516,7 @@ export default function AdminPage({ searchParams }: { searchParams?: { org?: str
       trackActivity("org_closed", org.name, org.id);
       addToast(`${org.name} wurde geschlossen.`, "info");
     } catch {
-      addToast("Fehler beim Schließen.", "error");
+      addToast("Fehler beim Schliessen.", "error");
     } finally {
       setCloseTarget(null);
     }
@@ -883,9 +883,9 @@ export default function AdminPage({ searchParams }: { searchParams?: { org?: str
       {closeTarget && (
         <ConfirmModal
           orgName={closeTarget.name}
-          title="Organisation schließen"
+          title="Organisation schliessen"
           description="wird geschlossen. Daten werden aufbewahrt, aber der Zugang gesperrt."
-          confirmLabel="Schließen"
+          confirmLabel="Schliessen"
           confirmCls="bg-white border-[1.5px] border-[#171815] text-[#171815] hover:bg-[#f4efe6]"
           onConfirm={() => handleClose(closeTarget)}
           onClose={() => setCloseTarget(null)}

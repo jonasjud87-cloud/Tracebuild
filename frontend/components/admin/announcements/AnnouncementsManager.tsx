@@ -31,7 +31,7 @@ const FIELD = "rounded-xl border border-[#8c8b8e] bg-white px-3 py-2 text-sm tex
 const LABEL = "mb-1 block text-sm text-[#5f5f64]";
 
 const ACTION_BTN = "rounded-lg border border-[rgba(23,24,21,.2)] px-3 py-1.5 text-[13px] font-semibold text-[#171815] transition-colors hover:border-[#171815] hover:bg-[#171815] hover:text-white disabled:pointer-events-none disabled:opacity-35";
-const PANEL = "rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white";
+const PANEL = "rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white shadow-[0_10px_30px_rgba(23,24,21,0.10)]";
 
 function typeLabel(t: AnnouncementType) {
   return TYPE_OPTIONS.find(o => o.value === t)?.label ?? t;
@@ -276,7 +276,12 @@ export default function AnnouncementsManager() {
             Keine Ankündigung passt zu diesen Filtern.
           </div>
         ) : (
-        <ul className={`${PANEL} divide-y divide-[rgba(23,24,21,.09)] overflow-hidden`} aria-busy={loading}>
+        <div className={`${PANEL} overflow-hidden`}>
+        <div className="flex items-center justify-between bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">
+          <span>Ankündigung</span>
+          <span>Aktionen</span>
+        </div>
+        <ul className="divide-y divide-[rgba(23,24,21,.11)]" aria-busy={loading}>
           {visible.map(a => {
             const st = STATE_BADGE[a.state];
             const busy = busyId === a.id;
@@ -314,6 +319,7 @@ export default function AnnouncementsManager() {
             );
           })}
         </ul>
+        </div>
         )}
         </>
       )}

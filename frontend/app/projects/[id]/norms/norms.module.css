@@ -783,3 +783,197 @@
   animation: fade 0.2s ease;
   animation-delay: 0s;
 }
+
+
+/* Standardtabelle: eine Karte, schwarze Kopfzeile, Sandleisten */
+.tCard {
+  overflow: hidden;
+  gap: 0;
+  border-radius: var(--radius, 28px);
+  background: #ffffff;
+  border: 1px solid rgba(23, 24, 21, 0.1);
+  box-shadow: 0 10px 30px rgba(23, 24, 21, 0.1);
+}
+
+.stack.tCard > * {
+  animation: none;
+}
+
+.tHead,
+.blackHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 12px 20px;
+  background: #171815;
+  color: #f4efe6;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tGroup {
+  margin: 0;
+}
+
+.tGroup + .tGroup {
+  border-top: 0;
+}
+
+.sandBar,
+.tCard .toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 0;
+  background: #ccc3b3;
+  color: #171815;
+}
+
+.tCard .toggle:hover {
+  background: #bfb5a3;
+}
+
+.tCard .toggleOpen {
+  border-bottom: 0;
+}
+
+.sandTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #171815;
+}
+
+.sandCount {
+  font-weight: 500;
+  color: #46464a;
+}
+
+.tCard .toggle :global(.sectionTitle),
+.tCard .toggle span {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #171815;
+}
+
+.tCard .toggleHint {
+  font-weight: 500;
+  font-size: 13px;
+  color: #46464a;
+}
+
+.tCard .norm,
+.tCard .theme {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+}
+
+.tCard .sandBar + .norm,
+.tCard .sandBar + .theme,
+.tCard .toggleHead + .dimmed,
+.tCard .dimmed {
+  border-top: 0;
+}
+
+.tCard .dimmed > .norm:first-child {
+  border-top: 0;
+}
+
+.tCard .norm:hover,
+.tCard .theme:hover {
+  background: #f4efe6;
+}
+
+.tCard .footBar {
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+}
+
+.tCard .themeRow {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.tCard .nestedList .norm {
+  padding: 12px 16px;
+  border-radius: 0;
+  border-top: 0;
+  background: #f4efe6;
+  box-shadow: none;
+}
+
+.tCard .nestedList .norm:hover,
+.tCard .nestedList .norm:focus-within {
+  background: #e9e3d8;
+  transform: none;
+  box-shadow: none;
+}
+
+.tCard.stack .empty {
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+}
+
+.mono {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ÖREB-Reglemente */
+.panelSummary {
+  margin: 0;
+  padding: 14px 20px 6px;
+}
+
+.panelBody {
+  padding: 8px 20px 16px;
+}
+
+.panelBody > :first-child {
+  margin-top: 0;
+}
+
+.tCard .docToggle {
+  width: 100%;
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 0;
+  background: #ccc3b3;
+  transition: background-color 0.2s ease;
+}
+
+.tCard .docToggle:hover {
+  background: #bfb5a3;
+}
+
+.tCard .docList {
+  margin: 0;
+  gap: 0;
+}
+
+.tCard .docItem {
+  padding: 12px 20px;
+  border-left: 0;
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+}
+
+.tCard .docItem:first-child {
+  border-top: 0;
+}
+
+.tCard .docItem:hover {
+  background: #f4efe6;
+}

@@ -295,25 +295,26 @@ export default function OerebImportsManager() {
               {docs?.available && docs.documents.length === 0 && !loading && (
                 <p className={`${PANEL} px-4 py-10 text-center text-sm text-[#5f5f64]`}>Keine Dokumente für diese Auswahl.</p>
               )}
-              <div className="space-y-4">
+              <div className="overflow-hidden rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white" style={{ boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}>
+                <div className="bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">Dokument</div>
                 {groups.map((group) => (
-                  <section key={group.key} aria-label={`Gemeinde ${group.name}`} className={PANEL}>
-                    <h2 className="border-b border-[rgba(23,24,21,0.08)] px-4 py-2 text-sm font-semibold text-[#171815]">
-                      {group.name} <span className="font-normal text-[#5f5f64]">BFS {group.key}</span>
+                  <section key={group.key} aria-label={`Gemeinde ${group.name}`} className="bg-white">
+                    <h2 className="bg-[#ccc3b3] px-5 py-3 text-[15px] font-bold text-[#171815]">
+                      {group.name} <span className="ml-3 font-medium text-[#46464a]">BFS {group.key}</span>
                     </h2>
                     {group.shown.length > 0 && (
-                      <ul className="divide-y divide-[rgba(23,24,21,0.08)]">
+                      <ul className="divide-y divide-[rgba(23,24,21,0.11)]">
                         {group.shown.map(({ doc, category }) => (
                           <DocumentRow key={doc.id} doc={doc} category={category} busy={busy} onDecide={(d, decision) => setPending({ doc: d, decision })} />
                         ))}
                       </ul>
                     )}
                     {group.skipped.length > 0 && (
-                      <details className={group.shown.length > 0 ? "border-t border-[rgba(23,24,21,0.08)]" : ""}>
-                        <summary className="cursor-pointer px-4 py-2 text-sm text-[#5f5f64] hover:text-[#171815] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]">
+                      <details className={group.shown.length > 0 ? "border-t border-[rgba(23,24,21,0.11)]" : ""}>
+                        <summary className="cursor-pointer px-5 py-3 text-sm text-[#5f5f64] hover:text-[#171815] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]">
                           {group.skipped.length} bewusst ausgelassen ({skippedBreakdown(group.skipped.map((e) => e.category))})
                         </summary>
-                        <ul className="divide-y divide-[rgba(23,24,21,0.08)] border-t border-[rgba(23,24,21,0.08)]">
+                        <ul className="divide-y divide-[rgba(23,24,21,0.11)] border-t border-[rgba(23,24,21,0.11)]">
                           {group.skipped.map(({ doc, category }) => (
                             <DocumentRow key={doc.id} doc={doc} category={category} busy={busy} onDecide={(d, decision) => setPending({ doc: d, decision })} />
                           ))}

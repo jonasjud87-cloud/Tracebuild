@@ -10,6 +10,7 @@ import { EyeIcon, EyeOffIcon, FileIcon, TrashIcon } from "./icons";
 import CompanyBlock from "./CompanyBlock";
 import type { ProjectOption } from "./ScopeFields";
 import { priorityLabel } from "@/lib/company-norms";
+import StatusPill from "@/components/ui/StatusPill";
 import s from "./standards.module.css";
 
 function VersionHint({ info, onChange }: { info: NormSupersession; onChange: (authoritative: boolean) => Promise<void> }) {
@@ -119,9 +120,11 @@ export default function FileCard({ entry, onDelete, onAuthoritative, projects = 
           {entry.zone && <span className={`${s.chip} ${s.chipCat}`}>Zone {entry.zone}</span>}
           {company && (
             <>
-              <span className={`${s.chip} ${company.archived ? s.chipAdvisory : company.status === "draft" ? s.chipDraft : s.chipApproved}`}>
-                {company.archived ? "Archiviert" : company.status === "draft" ? "Entwurf" : "Freigegeben"}
-              </span>
+              {company.archived ? (
+                <span className={`${s.chip} ${s.chipAdvisory}`}>Archiviert</span>
+              ) : (
+                <StatusPill tone={company.status === "draft" ? "warn" : "ok"} label={company.status === "draft" ? "Entwurf" : "Freigegeben"} />
+              )}
               <span className={`${s.chip} ${s.chipAdvisory}`}>Version {company.versionNo}</span>
               <span className={`${s.chip} ${company.priority === "binding" ? s.chipBinding : s.chipAdvisory}`}>{priorityLabel(company.priority)}</span>
             </>

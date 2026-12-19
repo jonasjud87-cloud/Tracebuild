@@ -89,9 +89,9 @@ export const RULE_NUMBERS: { key: keyof ImportFilterRules; label: string }[] = [
 
 export const INPUT = "rounded-lg border border-[#8c8b8e] bg-white px-3 py-2 text-sm text-[#171815] placeholder:text-[#5f5f64] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]";
 export const ACTION_BTN = "rounded-lg border border-[#8c8b8e] px-3 py-1.5 text-sm font-medium text-[#171815] transition-colors hover:bg-[#f4efe6] hover:text-[#171815] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#171815]";
-export const PANEL = "rounded-2xl border border-[rgba(23,24,21,0.08)] bg-white";
-export const TH = "px-3 py-2 text-right font-medium";
-export const TH_LEFT = "px-3 py-2 text-left font-medium";
+export const PANEL = "rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white shadow-[0_10px_30px_rgba(23,24,21,0.10)]";
+export const TH = "px-3 py-3 text-right text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]";
+export const TH_LEFT = "px-3 py-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]";
 export const TD = "px-3 py-2 text-right tabular-nums";
 
 export function releaseText(release: CantonRelease): string {
@@ -111,9 +111,9 @@ export function CantonTable({ cantons, selected, onSelect }: { cantons: CantonOv
   return (
     <section aria-label="Kantone" className={`${PANEL} overflow-x-auto tba-scroll-x`}>
       <table className="w-full text-sm text-[#46464a]">
-        <thead className="text-[#5f5f64]">
-          <tr className="bg-[#f4efe6] border-b border-[rgba(23,24,21,0.08)]">
-            <th scope="col" className={`${TH_LEFT}`}>Kanton</th>
+        <thead>
+          <tr className="bg-[#171815]">
+            <th scope="col" className={`${TH_LEFT} pl-5`}>Kanton</th>
             <th scope="col" className={`${TH_LEFT}`}>Freigabe</th>
             <th scope="col" className={`${TH_LEFT} hidden xl:table-cell`}>Eigene Regeln</th>
             <th scope="col" className={TH}>Dokumente</th>
@@ -127,7 +127,7 @@ export function CantonTable({ cantons, selected, onSelect }: { cantons: CantonOv
         </thead>
         <tbody>
           {visible.map((c) => (
-            <tr key={c.canton} className={`tba-row transition-colors border-b border-[rgba(23,24,21,0.08)] last:border-0 ${c.canton === selected ? "tba-row--selected" : ""}`}>
+            <tr key={c.canton} className={`tba-row transition-colors border-b border-[rgba(23,24,21,0.11)] last:border-0 ${c.canton === selected ? "tba-row--selected" : ""}`}>
               <th scope="row" className="px-3 py-1 text-left font-normal">
                 <button
                   type="button"
@@ -212,46 +212,54 @@ export function RulesPanel({ canton, rules, filters }: { canton: string; rules: 
   const label = (key: keyof ImportFilterRules) => RULE_LISTS.find((r) => r.key === key)?.label ?? key;
   const list = (key: keyof ImportFilterRules) => (rules[key] ?? []) as string[];
   const groups = RULE_GROUPS.filter((g) => !query || g.keys.some((k) => list(k).some((v) => v.toLowerCase().includes(query))));
-  const heading = "text-base font-bold text-[#171815]";
+  const heading = "text-[15px] font-bold text-[#171815]";
+  const bar = "bg-[#ccc3b3] px-5 py-3 text-[15px] font-bold text-[#171815]";
 
   return (
     <div className="space-y-4">
-      {!query && (
-        <section className={`${PANEL} overflow-hidden`}>
-          <h2 className={`${heading} px-5 pt-4`}>Grenzwerte</h2>
-          <dl className="mt-3 grid grid-cols-2 gap-px border-t border-[rgba(23,24,21,.09)] bg-[rgba(23,24,21,.09)] min-[900px]:grid-cols-5">
-            {RULE_NUMBERS.map(({ key, label }) => (
-              <div key={key} className="flex flex-col justify-between gap-2 bg-white px-4 py-3">
-                <dt className="text-[13px] leading-snug text-[#5f5f64]">{key === "max_pdf_bytes" ? "Höchste Grösse je PDF" : label}</dt>
-                <dd className="text-xl font-extrabold tabular-nums text-[#171815]">{ruleNumber(key, rules[key])}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
       <div className="flex flex-wrap items-center justify-between gap-3">
         <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Begriff in den Regeln suchen" placeholder="Begriff in den Regeln suchen" className={`${INPUT} w-full max-w-sm`} />
         <p className="text-[13px] text-[#5f5f64]">= steht für Wortanfang, + heisst: alle Teile müssen vorkommen</p>
       </div>
 
-      {groups.map((group) => (
-        <section key={group.title} className={`${PANEL} overflow-hidden`}>
-          <h2 className={`${heading} border-b border-[rgba(23,24,21,.09)] px-5 py-3`}>{group.title}</h2>
-          <dl className="divide-y divide-[rgba(23,24,21,.09)]">
-            {group.keys.map((key) => <RuleRow key={key} label={label(key)} values={list(key)} query={query} />)}
-          </dl>
-        </section>
-      ))}
-      {query && groups.length === 0 && <p className={`${PANEL} px-5 py-8 text-center text-sm text-[#5f5f64]`}>Kein Begriff gefunden.</p>}
+      <section className={`${PANEL} overflow-hidden`}>
+        <div className="grid gap-x-5 bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6] min-[900px]:grid-cols-[210px_minmax(0,1fr)]">
+          <span>Regel</span>
+          <span className="hidden min-[900px]:block">Begriffe</span>
+        </div>
 
-      <section className={`${PANEL} px-5 py-4`}>
-        <h2 className={heading}>Anpassungen in der Datenbank</h2>
-        <p className="mt-1 text-sm text-[#5f5f64]">Geändert werden diese Zeilen per SQL.</p>
+        {!query && (
+          <div>
+            <h2 className={bar}>Grenzwerte</h2>
+            <dl className="grid grid-cols-2 gap-px bg-[rgba(23,24,21,.11)] min-[900px]:grid-cols-5">
+              {RULE_NUMBERS.map(({ key, label }) => (
+                <div key={key} className="flex flex-col justify-between gap-2 bg-white px-5 py-3">
+                  <dt className="text-[13px] leading-snug text-[#5f5f64]">{key === "max_pdf_bytes" ? "Höchste Grösse je PDF" : label}</dt>
+                  <dd className="text-xl font-extrabold tabular-nums text-[#171815]">{ruleNumber(key, rules[key])}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h2 className={bar}>{group.title}</h2>
+            <dl className="divide-y divide-[rgba(23,24,21,.11)]">
+              {group.keys.map((key) => <RuleRow key={key} label={label(key)} values={list(key)} query={query} />)}
+            </dl>
+          </div>
+        ))}
+        {query && groups.length === 0 && <p className="px-5 py-8 text-center text-sm text-[#5f5f64]">Kein Begriff gefunden.</p>}
+      </section>
+
+      <section className={`${PANEL} overflow-hidden`}>
+        <h2 className={bar}>Anpassungen in der Datenbank</h2>
+        <p className="px-5 pt-3 text-sm text-[#5f5f64]">Geändert werden diese Zeilen per SQL.</p>
         {rows.length === 0 ? (
-          <p className="mt-3 text-sm text-[#171815]">Keine: Es gilt der Standard im Code.</p>
+          <p className="px-5 pb-4 pt-3 text-sm text-[#171815]">Keine: Es gilt der Standard im Code.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-[rgba(23,24,21,.09)]">
+          <ul className="mt-3 divide-y divide-[rgba(23,24,21,.11)] px-5 pb-2">
             {rows.map((row) => (
               <li key={row.scope} className="py-2 text-sm">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

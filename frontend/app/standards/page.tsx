@@ -19,7 +19,7 @@ import {
   type Standard,
   type StandardsTab,
 } from "@/lib/standards-model";
-import { ChevronDownIcon, GridIcon, LayersIcon, PinIcon, SearchIcon } from "@/components/dashboard/icons";
+import { ArrowRightIcon, ChevronDownIcon, GridIcon, LayersIcon, PinIcon, SearchIcon } from "@/components/dashboard/icons";
 import { FileIcon, GlobeIcon, PlusIcon } from "./icons";
 import FileCard from "./FileCard";
 import UploadPanel from "./UploadPanel";
@@ -199,7 +199,7 @@ export default function StandardsPage() {
         <div className={s.heroInner}>
           <header className={s.topbar}>
             <Link href="/dashboard" className={s.back}>
-              <span aria-hidden="true">←</span> Dashboard
+              <span className={s.backIcon} aria-hidden="true"><ArrowRightIcon size={18} /></span> Dashboard
             </Link>
             <div className={s.userArea}>
               {email && (
@@ -373,46 +373,54 @@ export default function StandardsPage() {
               />
             )}
 
-            <h2 className={s.listHead}>
-              <span className={s.listTitle}>{STANDARDS_TABS.find((t) => t.id === tab)?.label}</span>
-              {visible.length > 0 && (
-                <span className={s.count}>
-                  ({visible.length} {visible.length === 1 ? "Datei" : "Dateien"})
-                </span>
-              )}
-            </h2>
+            <div className={s.tableCard}>
+              <div className={s.tHead} aria-hidden="true">
+                <span />
+                <span>Zuordnung</span>
+                <span>Norm</span>
+                <span>Hochgeladen</span>
+                <span className={s.tHeadActions}>Aktionen</span>
+              </div>
 
-            {loading ? (
-              <ul className={s.list} aria-busy="true" aria-label="Normen werden geladen">
-                {[...Array(4)].map((_, i) => (
-                  <li key={i} className={s.skel}>
-                    <span className={s.skelBar} style={{ width: "28%" }} />
-                    <span className={s.skelBar} style={{ width: "62%" }} />
-                  </li>
-                ))}
-              </ul>
-            ) : visible.length === 0 ? (
-              <div className={`${s.empty} ${s.glass}`} role="status">
-                <p className={s.emptyMain}>{split[tab].length === 0 ? empty.main : "Keine Normen für diese Auswahl."}</p>
-                <p className={s.emptySub}>{split[tab].length === 0 ? empty.sub : "Suche oder Filter anpassen."}</p>
-              </div>
-            ) : tab === "legal" ? (
-              <div>
-                {groups.map((g) => (
-                  <details key={g.key} className={s.group} open={!g.key.startsWith("municipal:") || !!needle}>
-                    <summary className={s.groupSummary}>
-                      <h3 className={s.groupTitle}>{g.label}</h3>
-                      <span className={s.groupCount}>
-                        {g.items.length} {g.items.length === 1 ? "Norm" : "Normen"}
-                      </span>
-                    </summary>
-                    <ul className={s.list}>{g.items.map((item) => renderCard(item.entry))}</ul>
-                  </details>
-                ))}
-              </div>
-            ) : (
-              <ul className={s.list}>{visible.map(renderCard)}</ul>
-            )}
+              {loading ? (
+                <ul className={s.list} aria-busy="true" aria-label="Normen werden geladen">
+                  {[...Array(4)].map((_, i) => (
+                    <li key={i} className={s.skel}>
+                      <span className={s.skelBar} style={{ width: "28%" }} />
+                      <span className={s.skelBar} style={{ width: "62%" }} />
+                    </li>
+                  ))}
+                </ul>
+              ) : visible.length === 0 ? (
+                <div className={s.empty} role="status">
+                  <p className={s.emptyMain}>{split[tab].length === 0 ? empty.main : "Keine Normen für diese Auswahl."}</p>
+                  <p className={s.emptySub}>{split[tab].length === 0 ? empty.sub : "Suche oder Filter anpassen."}</p>
+                </div>
+              ) : tab === "legal" ? (
+                <div>
+                  <h2 className={s.sr}>{STANDARDS_TABS.find((t) => t.id === tab)?.label}</h2>
+                  {groups.map((g) => (
+                    <details key={g.key} className={s.group} open={!g.key.startsWith("municipal:") || !!needle}>
+                      <summary className={s.groupSummary}>
+                        <h3 className={s.groupTitle}>{g.label}</h3>
+                        <span className={s.groupCount}>
+                          {g.items.length} {g.items.length === 1 ? "Norm" : "Normen"}
+                        </span>
+                      </summary>
+                      <ul className={s.list}>{g.items.map((item) => renderCard(item.entry))}</ul>
+                    </details>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <h2 className={s.tTitle}>
+                    {STANDARDS_TABS.find((t) => t.id === tab)?.label}
+                    <span className={s.tCount}>{visible.length}</span>
+                  </h2>
+                  <ul className={s.list}>{visible.map(renderCard)}</ul>
+                </>
+              )}
+            </div>
           </div>
         </main>
       </div>

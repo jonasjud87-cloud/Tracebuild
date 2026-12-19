@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { Fragment, useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import type { Organization, PlanTier } from "./types";
+import StatusPill from "@/components/ui/StatusPill";
 
 interface Props {
   orgs: Organization[];
@@ -26,14 +28,26 @@ const planMeta: Record<KnownPlan, { label: string; cls: string }> = {
   enterprise: { label: "Enterprise", cls: "bg-[#ccc3b3]/30 text-[#5f5f64]"          },
 };
 
-type StatusCfg = { dot: string; label: string; textCls: string };
+type StatusCfg = { label: string; pill: string; icon: string };
 const statusMeta: Record<string, StatusCfg> = {
-  active:   { dot: "bg-[#00a651]", label: "Aktiv",       textCls: "text-[#007a3d]" },
-  paused:   { dot: "bg-[#ff9500]",   label: "Pausiert",    textCls: "text-[#b34700]"   },
-  closed:   { dot: "bg-[#8c8b8e]",   label: "Geschlossen", textCls: "text-[#46464a]"   },
-  archived: { dot: "bg-[#5f5f64]",   label: "Archiviert",  textCls: "text-[#5f5f64]"   },
-  inactive: { dot: "bg-[#8c8b8e]",   label: "Inaktiv",     textCls: "text-[#46464a]"   },
+  active:   { label: "Aktiv",       pill: "bg-[#d3f5e2] text-[#007a3d]", icon: "M2.5 6.5L5 9L9.5 3.5" },
+  paused:   { label: "Pausiert",    pill: "bg-[#ffe7bf] text-[#b34700]", icon: "M4 3V9M8 3V9" },
+  closed:   { label: "Geschlossen", pill: "bg-[#e9e3d8] text-[#46464a]", icon: "M3.5 3.5L8.5 8.5M8.5 3.5L3.5 8.5" },
+  archived: { label: "Archiviert",  pill: "bg-[#e9e3d8] text-[#5f5f64]", icon: "M2.5 4.5H9.5V9.5H2.5V4.5ZM2 2.5H10V4.5H2V2.5Z" },
+  inactive: { label: "Inaktiv",     pill: "bg-[#e9e3d8] text-[#46464a]", icon: "M3.5 3.5L8.5 8.5M8.5 3.5L3.5 8.5" },
 };
+
+/* Gruppen der Tabelle: nach Status, leere Gruppen entfallen */
+const GROUPS = [
+  { key: "active", label: "Aktiv" },
+  { key: "paused", label: "Pausiert" },
+  { key: "closed", label: "Geschlossen" },
+  { key: "archived", label: "Archiviert" },
+] as const;
+function groupOf(status: string): string {
+  if (status === "archived" || status === "paused") return status;
+  return status === "closed" || status === "inactive" ? "closed" : "active";
+}
 
 function getPlanMeta(tier: string): { label: string; cls: string } {
   return planMeta[tier as KnownPlan] ?? planMeta.starter;
@@ -73,10 +87,11 @@ function OrgMenu({
     }
   }, [pos]);
 
-  return (
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div
       ref={ref}
-      style={{ position: "fixed", top: pos.top, right: pos.right, zIndex: 9999 }}
+      style={{ position: "fixed", top: pos.top, right: pos.right, zIndex: 9999, backgroundColor: "#ffffff" }}
       className="bg-white border border-[rgba(23,24,21,0.08)] rounded-xl shadow-2xl py-1.5 min-w-[172px]"
       onClick={e => e.stopPropagation()}
     >
@@ -136,7 +151,7 @@ function OrgMenu({
             <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" strokeWidth="1.2" />
             <path d="M4.5 4.5L8.5 8.5M8.5 4.5L4.5 8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
           </svg>
-          Schließen
+          Schliessen
         </button>
       )}
 
@@ -166,7 +181,8 @@ function OrgMenu({
           </button>
         </>
       )}
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -176,6 +192,8 @@ export default function OrgTable({
 }: Props) {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [menuPos, setMenuPos] = useState<MenuPos>({ top: 0, right: 0 });
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const groups = GROUPS.map((g) => ({ ...g, items: orgs.filter((o) => groupOf((o.status ?? "active") as string) === g.key) })).filter((g) => g.items.length > 0);
 
   function openMenu(id: string, btn: HTMLButtonElement) {
     const r = btn.getBoundingClientRect();
@@ -190,7 +208,7 @@ export default function OrgTable({
   const hideCls = ["", "", "hidden lg:table-cell", "", "", "hidden 2xl:table-cell", "hidden 2xl:table-cell", "", "hidden 2xl:table-cell", "hidden xl:table-cell", ""];
 
   return (
-    <div className="tba-glass tba-glass--flat rounded-2xl overflow-hidden">
+    <div className="tba-glass tba-glass--flat rounded-2xl overflow-hidden bg-white border border-[rgba(23,24,21,0.10)]" style={{ background: "#ffffff", boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}>
       {openMenuId && (
         <div className="fixed inset-0 z-[9998]" onClick={() => setOpenMenuId(null)} />
       )}
@@ -198,11 +216,11 @@ export default function OrgTable({
       <div className="overflow-x-auto tba-scroll-x">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
+            <tr className="bg-[#171815]">
               {headers.map((h, i) => (
                 <th
                   key={i}
-                  className={`py-3.5 text-[13px] font-semibold text-[#46464a] uppercase tracking-wider whitespace-nowrap
+                  className={`py-3.5 text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider whitespace-nowrap
                     ${hideCls[i]} ${i === 0 ? "px-4 text-left" : i === headers.length - 1 ? "px-4 w-10" : "px-2.5 text-right"}`}
                 >
                   {h}
@@ -211,7 +229,25 @@ export default function OrgTable({
             </tr>
           </thead>
           <tbody>
-            {orgs.map((org, idx) => {
+            {groups.map((g, gi) => (
+              <Fragment key={g.key}>
+                <tr>
+                  <td colSpan={headers.length} className="p-0">
+                    <button
+                      type="button"
+                      onClick={() => setCollapsed((c) => ({ ...c, [g.key]: !c[g.key] }))}
+                      aria-expanded={!collapsed[g.key]}
+                      className="tba-group w-full flex items-center gap-3 rounded-none px-4 py-2.5 text-left text-[15px] font-bold text-[#171815] bg-[#ccc3b3] hover:bg-[#bfb5a3] transition-colors"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className={`transition-transform ${collapsed[g.key] ? "-rotate-90" : ""}`}>
+                        <path d="M3 5L7 9L11 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      {g.label}
+                      <span className="text-[15px] font-medium text-[#46464a]">{g.items.length}</span>
+                    </button>
+                  </td>
+                </tr>
+                {!collapsed[g.key] && g.items.map((org, idx) => {
               const initials = org.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
               const { label: planLabel, cls: planCls } = getPlanMeta(org.planTier);
               const status = (org.status ?? "active") as string;
@@ -223,7 +259,7 @@ export default function OrgTable({
               return (
                 <tr
                   key={org.id}
-                  className={`tba-row transition-colors ${idx < orgs.length - 1 ? "border-b border-[rgba(23,24,21,0.08)]" : ""} ${isArchived ? "opacity-50" : ""}`}
+                  className={`tba-row transition-colors ${idx < g.items.length - 1 ? "border-b border-[rgba(23,24,21,0.11)]" : ""} ${isArchived ? "opacity-50" : ""}`}
                 >
                   <td className="px-4 py-3 max-w-0 w-[34%]">
                     <button
@@ -246,7 +282,7 @@ export default function OrgTable({
                           )}
                         </div>
                         {org.description && (
-                          <p className="text-[13px] text-[#46464a] mt-0.5 truncate">
+                          <p className="text-[13px] text-[#5f5f64] mt-0.5 truncate">
                             {org.description}
                           </p>
                         )}
@@ -255,10 +291,14 @@ export default function OrgTable({
                   </td>
 
                   <td className="px-2.5 py-3">
-                    <span className={`inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap ${sMeta.textCls}`}>
-                      <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${sMeta.dot}`} />
+                    {status === "active" || status === "paused" ? <StatusPill tone={status === "active" ? "ok" : "warn"} label={sMeta.label} /> : (
+<span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold whitespace-nowrap ${sMeta.pill}`}>
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d={sMeta.icon} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                       {sMeta.label}
                     </span>
+)}
                   </td>
 
                   <td className="hidden lg:table-cell px-2.5 py-3 text-right">
@@ -267,19 +307,19 @@ export default function OrgTable({
                     </span>
                   </td>
 
-                  <td className="px-2.5 py-3 text-[#46464a] text-right tabular-nums">
+                  <td className="px-2.5 py-3 text-[#171815] text-right tabular-nums">
                     {org.projectCount ?? <span className="text-[#5f5f64]">—</span>}
                   </td>
 
-                  <td className="px-2.5 py-3 text-[#46464a] text-right tabular-nums">
+                  <td className="px-2.5 py-3 text-[#171815] text-right tabular-nums">
                     {org.userCount ?? <span className="text-[#5f5f64]">—</span>}
                   </td>
 
-                  <td className="hidden 2xl:table-cell px-2.5 py-3 text-[#46464a] text-right tabular-nums">
+                  <td className="hidden 2xl:table-cell px-2.5 py-3 text-[#171815] text-right tabular-nums">
                     {org.analyseCount ?? <span className="text-[#5f5f64]">—</span>}
                   </td>
 
-                  <td className="hidden 2xl:table-cell px-2.5 py-3 text-[#46464a] text-right tabular-nums whitespace-nowrap">
+                  <td className="hidden 2xl:table-cell px-2.5 py-3 text-[#171815] text-right tabular-nums whitespace-nowrap">
                     {org.storageGB !== undefined ? formatGB(org.storageGB) : <span className="text-[#5f5f64]">—</span>}
                   </td>
 
@@ -289,9 +329,9 @@ export default function OrgTable({
                       : <span className="text-[#5f5f64]">—</span>}
                   </td>
 
-                  <td className="hidden 2xl:table-cell px-2.5 py-3 text-[#46464a] tabular-nums whitespace-nowrap">{created}</td>
+                  <td className="hidden 2xl:table-cell px-2.5 py-3 text-[#171815] tabular-nums whitespace-nowrap">{created}</td>
 
-                  <td className="hidden xl:table-cell px-2.5 py-3 text-[#46464a] whitespace-nowrap">
+                  <td className="hidden xl:table-cell px-2.5 py-3 text-[#171815] whitespace-nowrap">
                     {lastAct ?? created}
                   </td>
 
@@ -329,6 +369,8 @@ export default function OrgTable({
                 </tr>
               );
             })}
+              </Fragment>
+            ))}
           </tbody>
         </table>
       </div>

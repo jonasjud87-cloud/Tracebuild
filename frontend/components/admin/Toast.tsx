@@ -70,7 +70,7 @@ function SingleToast({ toast, onRemove }: { toast: ToastMessage; onRemove: (id: 
       <button
         onClick={() => onRemove(toast.id)}
         className={`flex-shrink-0 mt-0.5 opacity-70 hover:opacity-100 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#171815] ${cfg.icon}`}
-        aria-label="Schließen"
+        aria-label="Schliessen"
       >
         <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
           <path d="M1.5 1.5L9.5 9.5M9.5 1.5L1.5 9.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />

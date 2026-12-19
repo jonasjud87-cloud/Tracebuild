@@ -72,7 +72,16 @@ export default function ToolMonitor() {
               </div>
             ))}
           </div>
-          <div className="tba-glass overflow-hidden rounded-[24px]">
+          <div className="tba-glass overflow-hidden rounded-2xl">
+            <div aria-hidden="true" className="hidden grid-cols-[12px_220px_minmax(0,1fr)_130px_120px_140px_14px] items-center gap-x-4 bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6] min-[900px]:grid">
+              <span />
+              <span>Dienst</span>
+              <span>Zusammenfassung</span>
+              <span>Auslastung</span>
+              <span className="text-right">Kosten</span>
+              <span className="justify-self-end">Status</span>
+              <span />
+            </div>
             {list.data.providers.map(p => (
               <ToolCard key={p.key} info={p} refreshNonce={refreshNonce} onBusy={onBusy} onState={onState} />
             ))}

@@ -43,16 +43,16 @@ export default function AuditTable({ items }: { items: AuditItem[] }) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="overflow-hidden rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white" style={{ boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}>
+      <div aria-hidden="true" className={`hidden gap-x-4 bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6] min-[1000px]:grid ${COLS}`}>
+        <span>Zeit</span><span>Aktion</span><span>Akteur</span><span>Ziel</span><span>Organisation</span><span />
+      </div>
       {days.map(group => (
-        <section key={group.label} aria-label={group.label} className="overflow-hidden rounded-[24px] border border-[rgba(23,24,21,0.08)] bg-white">
-          <h2 className="border-b border-[rgba(23,24,21,0.09)] px-5 py-3 text-base font-bold text-[#171815]">
-            {group.label} <span className="ml-1 font-normal tabular-nums text-[#5f5f64]">{group.items.length}</span>
+        <section key={group.label} aria-label={group.label} className="bg-white">
+          <h2 className="bg-[#ccc3b3] px-5 py-3 text-[15px] font-bold text-[#171815]">
+            {group.label} <span className="ml-3 font-medium tabular-nums text-[#46464a]">{group.items.length}</span>
           </h2>
-          <div aria-hidden="true" className={`hidden gap-x-4 border-b border-[rgba(23,24,21,0.09)] bg-[#f4efe6] px-5 py-2 text-[13px] text-[#5f5f64] min-[1000px]:grid ${COLS}`}>
-            <span>Zeit</span><span>Aktion</span><span>Akteur</span><span>Ziel</span><span>Organisation</span><span />
-          </div>
-          <ul className="divide-y divide-[rgba(23,24,21,0.09)]">
+          <ul className="divide-y divide-[rgba(23,24,21,0.11)]">
             {group.items.map(it => {
               const org = it.orgId ? it.orgName ?? "Unbekannt" : "Plattform";
               const meta = Object.entries(it.meta ?? {});
