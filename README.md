@@ -100,6 +100,7 @@ Nur Namen, keine Werte. Vorlage: `frontend/.env.local.example`. Alles ohne `NEXT
 | `MONITORING_GITHUB_TOKEN`, `MONITORING_GITHUB_REPO` | Admin «Tools & Dienste»: GitHub |
 | `MONITORING_RESEND_API_KEY` | Admin «Tools & Dienste»: Resend |
 | `MONITORING_SUPABASE_PAT` | Admin «Tools & Dienste»: Supabase Management API |
+| `AUTOMATION_GITHUB_TOKEN`, `AUTOMATION_GITHUB_OWNER` | Hub «Automationen»: Neues GitHub-Repo (noch nicht umgesetzt) |
 
 Ohne `MONITORING_*` zeigt die jeweilige Karte «Nicht eingerichtet» und ruft den Dienst nicht auf.
 `VERCEL_ENV` und `VERCEL_PROJECT_PRODUCTION_URL` setzt Vercel selbst.

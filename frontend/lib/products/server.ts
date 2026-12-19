@@ -2,6 +2,7 @@ import { done, fail, isAdminEmail, requirePortal, syncTeam, type PortalCtx } fro
 import { getOverview } from "@/lib/admin-overview/queries";
 import { portalInitials } from "@/lib/portal-access";
 import type { Milestone, Product, ProductDetail, ProductLink, ProductMember, ProductMetrics, ProductPhase, ProductSummary, Release } from "./types";
+import { slugify } from "./validate";
 
 export { done, fail, requirePortal };
 export type { PortalCtx };
@@ -156,4 +157,23 @@ export async function loadArchitectMetrics(ctx: PortalCtx): Promise<ProductMetri
       unavailable: true,
     };
   }
+}
+
+/** Produkt anlegen: freien Slug suchen, ans Ende sortieren. Gemeinsam für Produkte und Ideen-Radar. */
+export async function insertProduct(ctx: PortalCtx, value: Record<string, unknown>): Promise<{ slug: string; id: string } | null> {
+  const base = slugify(String(value.name));
+  let slug = base;
+  for (let i = 2; i < 20; i++) {
+    const { data } = await ctx.admin.from("hub_products").select("id").eq("slug", slug).maybeSingle();
+    if (!data) break;
+    slug = `${base}-${i}`.slice(0, 49);
+  }
+  const { data: last } = await ctx.admin.from("hub_products").select("sort").order("sort", { ascending: false }).limit(1).maybeSingle();
+  const { data, error } = await ctx.admin
+    .from("hub_products")
+    .insert({ ...value, slug, sort: ((last as { sort: number } | null)?.sort ?? 0) + 1 })
+    .select("id, slug")
+    .single();
+  if (error || !data) return null;
+  return data as { slug: string; id: string };
 }

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion, type Variants } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
-import { PORTAL_SECTIONS, type PortalIconName } from "@/lib/portal-nav";
+import { GROUP_DEFS, PORTAL_SECTIONS, type PortalIconName } from "@/lib/portal-nav";
 import CommandPalette from "./CommandPalette";
 import PortalIcon from "./PortalIcon";
 import CommNotifier from "./comm/CommNotifier";
@@ -27,12 +27,6 @@ type NavGroup = { label: string; items: NavEntry[] };
 
 const STORAGE_KEY = "tb-portal-collapsed";
 const BADGES: Record<string, number> = { aufgaben: OPEN_TASKS };
-const GROUP_DEFS: { label: string; slugs: string[] }[] = [
-  { label: "Haupt", slugs: ["", "kommunikation", "aufgaben", "kalender"] },
-  { label: "Geschäft", slugs: ["projekte", "produkte", "finanzen"] },
-  { label: "Team", slugs: ["team", "agents"] },
-  { label: "Workspace", slugs: ["ressourcen", "dokumente", "entwicklung"] },
-];
 
 const listVariants: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.035, delayChildren: 0.12 } } };
 const itemVariants: Variants = {
@@ -169,7 +163,7 @@ export default function PortalShell({ name, email, roleLabel, initials, children
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={styles.shell} data-open={open ? "true" : "false"} data-collapsed={collapsed ? "true" : "false"} data-surface={pathname.startsWith("/portal/produkte") || pathname.startsWith("/portal/team") ? "white" : "cream"} data-light={(pathname.startsWith("/portal/kommunikation") || pathname.startsWith("/portal/produkte") || pathname.startsWith("/portal/team")) ? "true" : "false"}>
+      <div className={styles.shell} data-open={open ? "true" : "false"} data-collapsed={collapsed ? "true" : "false"} data-surface={pathname.startsWith("/portal/produkte") || pathname.startsWith("/portal/team") || pathname.startsWith("/portal/automationen") ? "white" : "cream"} data-light={(pathname.startsWith("/portal/kommunikation") || pathname.startsWith("/portal/produkte") || pathname.startsWith("/portal/team") || pathname.startsWith("/portal/automationen")) ? "true" : "false"}>
         <header className={styles.topbar}>
           <button type="button" className={styles.burger} onClick={() => setOpen((v) => !v)} aria-label={open ? "Menü schliessen" : "Menü öffnen"} aria-expanded={open}>
             <PortalIcon name={open ? "close" : "menu"} className={styles.icon} />
