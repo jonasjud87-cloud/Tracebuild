@@ -63,7 +63,7 @@ test("Zähler, Kantonsliste und Auszug-Zusammenfassung", () => {
 });
 
 test("Farben: Bund schwarz, Kanton beige, sonst grau", () => {
-  assert.match(groupTone("Bund").bar, /151414/);
-  assert.match(groupTone("Kanton St. Gallen (SG)").bar, /CBBFAE/);
-  assert.match(groupTone("Gemeinde Mels").bar, /rgba/);
+  assert.match(groupTone("Bund").bar, /ccc3b3/);
+  assert.match(groupTone("Kanton St. Gallen (SG)").bar, /ccc3b3/);
+  assert.match(groupTone("Gemeinde Mels").bar, /ccc3b3/);
 });

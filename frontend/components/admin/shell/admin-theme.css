@@ -404,8 +404,8 @@ html:has(.tba)::-webkit-scrollbar-corner,
 }
 
 .tba-table-head {
-  background: #f4efe6;
-  color: #46464a;
+  background: #171815;
+  color: #f4efe6;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .04em;

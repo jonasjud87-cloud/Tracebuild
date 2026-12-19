@@ -34,48 +34,50 @@ function relTime(iso: string): string {
 interface Props { activities: Activity[] }
 
 export default function ActivityFeed({ activities }: Props) {
+  const TH = "px-5 py-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]";
   return (
-    <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
-      <div className="px-5 py-4 border-b border-[rgba(23,24,21,.1)] flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[var(--tba-text,#171815)]">Letzte Aktivitäten</h3>
-        {activities.length > 0 && (
-          <span className="text-[13px] font-semibold text-[#5f5f64] bg-[rgba(23,24,21,.05)] px-2 py-0.5 rounded-full tabular-nums">
-            {activities.length}
-          </span>
-        )}
-      </div>
-
+    <div
+      className="tba-glass tba-glass--flat rounded-2xl overflow-hidden border border-[rgba(23,24,21,0.10)]"
+      style={{ background: "#ffffff", boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}
+    >
       {activities.length === 0 ? (
         <div className="px-5 py-10 text-center">
           <p className="text-sm text-[var(--tba-text-2,#46464a)]">Noch keine Aktivitäten</p>
           <p className="text-sm text-[#5f5f64] mt-1">Erstellen oder öffnen Sie eine Organisation</p>
         </div>
       ) : (
-        <div className="divide-y divide-[rgba(23,24,21,.08)] max-h-[520px] overflow-y-auto scrollbar-light">
-          {activities.map(a => {
-            const c = cfg[a.type];
-            return (
-              <div key={a.id} className="flex items-start gap-3 px-5 py-3.5 hover:bg-[#f4efe6] transition-colors">
-                <div className={`mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 ${c.bg}`}>
-                  <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[var(--tba-text,#171815)] truncate">{a.orgName}</p>
-                  <p className={`text-sm font-medium mt-0.5 ${c.text}`}>{c.label}</p>
-                  {(a.user || a.meta) && (
-                    <p className="text-sm text-[#5f5f64] mt-0.5 truncate">
-                      {a.user && <span>{a.user}</span>}
-                      {a.user && a.meta && <span> · </span>}
-                      {a.meta && <span>{a.meta}</span>}
-                    </p>
-                  )}
-                </div>
-                <span className="text-sm text-[#5f5f64] flex-shrink-0 mt-0.5 tabular-nums whitespace-nowrap">
-                  {relTime(a.timestamp)}
-                </span>
-              </div>
-            );
-          })}
+        <div className="max-h-[560px] overflow-y-auto scrollbar-light">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-[#171815]">
+                <th scope="col" className={TH}>Organisation</th>
+                <th scope="col" className={TH}>Aktivität</th>
+                <th scope="col" className={`${TH} hidden md:table-cell`}>Details</th>
+                <th scope="col" className={`${TH} text-right`}>Zeit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="bg-[#ccc3b3]">
+                <th scope="colgroup" colSpan={4} className="px-5 py-3 text-left text-[15px] font-bold text-[#171815]">
+                  Letzte Aktivitäten
+                  <span className="ml-3 text-[15px] font-medium text-[#46464a] tabular-nums">{activities.length}</span>
+                </th>
+              </tr>
+              {activities.map(a => {
+                const c = cfg[a.type];
+                return (
+                  <tr key={a.id} className="border-b border-[rgba(23,24,21,0.11)] last:border-0 transition-colors hover:bg-[#f4efe6]">
+                    <th scope="row" className="px-5 py-3.5 text-left text-sm font-semibold text-[#171815] max-w-[220px] truncate">{a.orgName}</th>
+                    <td className={`px-5 py-3.5 text-sm font-medium whitespace-nowrap ${c.text}`}>{c.label}</td>
+                    <td className="hidden md:table-cell px-5 py-3.5 text-sm text-[#5f5f64] max-w-[320px] truncate">
+                      {a.user}{a.user && a.meta ? " · " : ""}{a.meta}
+                    </td>
+                    <td className="px-5 py-3.5 text-right text-sm text-[#5f5f64] tabular-nums whitespace-nowrap">{relTime(a.timestamp)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

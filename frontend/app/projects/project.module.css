@@ -483,14 +483,14 @@
 
 .btnSand {
   color: #171815;
-  background: linear-gradient(135deg, #d8cebf, #b5a893);
-  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.6);
+  background: #ccc3b3;
+  box-shadow: none;
 }
 
 .btnSand:hover:not(:disabled) {
-  filter: brightness(1.06);
+  background: #bfb5a3;
   transform: translateY(-2px);
-  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.65);
+  box-shadow: none;
 }
 
 .btnGhost {
@@ -618,10 +618,10 @@
 .sectionTitle {
   margin: 0;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #6b6153;
+  color: #46464a;
 }
 
 .pillRow {
@@ -969,4 +969,12 @@ button.row:hover .rowChevron {
 
 .tabEnd {
   margin-left: auto;
+}
+
+/* Einheitliche Schrift (Plus Jakarta Sans) auch in Formularelementen */
+.shell button,
+.shell input,
+.shell select,
+.shell textarea {
+  font-family: inherit;
 }

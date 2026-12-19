@@ -525,7 +525,7 @@ function AuditLogTab({ org }: { org: Organization }) {
     return sort.dir === "asc" ? cmp : -cmp;
   });
 
-  const thCls = "text-left text-[13px] font-semibold text-[#5f5f64] uppercase tracking-widest px-3 py-2 cursor-pointer select-none whitespace-nowrap";
+  const thCls = "text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-3 py-2 cursor-pointer select-none whitespace-nowrap";
 
   return (
     <div className="space-y-4">
@@ -539,7 +539,7 @@ function AuditLogTab({ org }: { org: Organization }) {
         <div className="overflow-x-auto scrollbar-light">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="bg-[#f4efe6] border-b border-[rgba(23,24,21,0.08)]">
+              <tr className="bg-[#171815]">
                 <th className={thCls} onClick={() => toggleSort("created_at")}>
                   Zeitpunkt<SortIndicator active={sort.key === "created_at"} dir={sort.dir} />
                 </th>

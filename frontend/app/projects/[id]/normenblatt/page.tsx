@@ -98,7 +98,7 @@ export default function NormenblattPage({ params }: { params: { id: string } }) 
       )}
 
       {veraltet && blatt && !busy && (
-        <div className={`${p.glassFlat} ${s.msgCard}`} role="status">
+        <div className={`${p.glassFlat} ${s.msgCard} ${s.warnBar}`} role="status">
           <p className={s.msgText}>Normen oder Zone haben sich seit der Erstellung geändert. Das Blatt zeigt den älteren Stand, mit «Aktualisieren» wird es neu erstellt.</p>
         </div>
       )}
@@ -138,7 +138,7 @@ export default function NormenblattPage({ params }: { params: { id: string } }) 
 
           <section aria-labelledby="nb-kenndaten">
             <h3 id="nb-kenndaten" className={s.sectionLabel}>Kenndaten</h3>
-            <div className={p.tableWrap}>
+            <div className={s.tCard}>
               <table className={`${p.table} ${s.kennTable}`}>
                 <thead>
                   <tr>

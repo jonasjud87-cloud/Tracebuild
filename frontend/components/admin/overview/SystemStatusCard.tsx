@@ -1,4 +1,5 @@
 import { Card } from "./CardFrame";
+import StatusPill from "@/components/ui/StatusPill";
 
 type Status = "online" | "degraded" | "offline" | "unknown";
 
@@ -60,10 +61,7 @@ export default function SystemStatusCard({ data, className = "" }: { data: Syste
       className={className}
       action={
         services.length > 0 ? (
-          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold ${badge.cls}`}>
-            <Icon status={badge.status} />
-            {badge.label}
-          </span>
+          <StatusPill tone={badge.status === "online" ? "ok" : badge.status === "degraded" ? "warn" : "error"} label={badge.label} mode="wide" />
         ) : undefined
       }
     >
@@ -85,7 +83,7 @@ export default function SystemStatusCard({ data, className = "" }: { data: Syste
                   {typeof s.latencyMs === "number" && (
                     <span className="hidden text-sm tabular-nums text-[var(--tba-text-2,#46464a)] sm:inline">{formatLatency(s.latencyMs)}</span>
                   )}
-                  <span className={`rounded-full px-2.5 py-0.5 text-[13px] font-medium ${c.pill}`}>{c.label}</span>
+                  {st === "online" || st === "degraded" || st === "offline" ? <StatusPill tone={st === "online" ? "ok" : st === "degraded" ? "warn" : "error"} label={c.label} /> : <span className={`rounded-full px-2.5 py-0.5 text-[13px] font-medium ${c.pill}`}>{c.label}</span>}
                 </div>
               </li>
             );

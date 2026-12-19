@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRightIcon, BuildingIcon, CalendarIcon, CheckIcon, LayersIcon, PinIcon } from "@/components/dashboard/icons";
+import { ArrowRightIcon, BuildingIcon, CalendarIcon, CheckIcon, ClockIcon, LayersIcon, PinIcon } from "@/components/dashboard/icons";
 import s from "@/app/dashboard/dashboard.module.css";
 
 interface Project {
@@ -36,7 +36,7 @@ function StatusChip({ done }: { done: boolean }) {
   }
   return (
     <span className={`${s.stChip} ${s.stSand}`}>
-      <span className={s.stDot} aria-hidden="true" />
+      <ClockIcon size={15} />
       In Arbeit
     </span>
   );

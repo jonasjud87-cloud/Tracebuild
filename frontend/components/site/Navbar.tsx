@@ -3,25 +3,33 @@ import { useEffect, useState, type MouseEvent } from "react";
 import styles from "./navbar.module.css";
 import { HomeLink, useCompanyOrigin } from "./Company";
 
-// Firmenseite und Produktseite haben je ihr eigenes Menue; die letzten zwei Links stehen klein darunter
-const COMPANY_LINKS = [
-  { href: "#unternehmen", label: "Unternehmen" },
-  { href: "#produkte", label: "Produkte" },
-  { href: "#team", label: "Team" },
-  { href: "#kontakt", label: "Kontakt" },
-  { href: "/portal/login", label: "Login" },
-  { href: "/impressum", label: "Impressum" },
-  { href: "/datenschutz", label: "Datenschutz" },
-];
-
-const ARCHITECT_LINKS = [
-  { href: "#problem", label: "Problem" },
-  { href: "#ansatz", label: "Ansatz" },
-  { href: "#produkt", label: "Produkt" },
-  { href: "#funktionen", label: "Funktionen" },
-  { href: "#qualitaet", label: "Qualität" },
-  { href: "#kontakt", label: "Kontakt" },
-  { href: "/login", label: "Login" },
+// Firmenseite und Produktseite haben je ihr eigenes Menue: Abschnitte nummeriert, Kontakt und Login als Knoepfe, Rechtliches klein
+type Item = { href: string; label: string };
+const COMPANY: { main: Item[]; actions: Item[] } = {
+  main: [
+    { href: "#unternehmen", label: "Unternehmen" },
+    { href: "#produkte", label: "Produkte" },
+    { href: "#team", label: "Team" },
+  ],
+  actions: [
+    { href: "#kontakt", label: "Kontakt" },
+    { href: "/portal/login", label: "Login" },
+  ],
+};
+const ARCHITECT: { main: Item[]; actions: Item[] } = {
+  main: [
+    { href: "#problem", label: "Problem" },
+    { href: "#ansatz", label: "Ansatz" },
+    { href: "#produkt", label: "Produkt" },
+    { href: "#funktionen", label: "Funktionen" },
+    { href: "#qualitaet", label: "Qualität" },
+  ],
+  actions: [
+    { href: "#kontakt", label: "Kontakt" },
+    { href: "/login", label: "Login" },
+  ],
+};
+const LEGAL: Item[] = [
   { href: "/impressum", label: "Impressum" },
   { href: "/datenschutz", label: "Datenschutz" },
 ];
@@ -85,12 +93,30 @@ export default function Navbar({ architect = false }: { architect?: boolean }) {
           <span />
         </button>
       </header>
-      <nav className={`${styles.menu}${open ? ` ${styles.show}` : ""}`}>
-        {(architect ? ARCHITECT_LINKS : COMPANY_LINKS).map((l) => (
-          <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>
-            {l.label}
-          </a>
-        ))}
+      <nav className={`${styles.menu}${open ? ` ${styles.show}` : ""}`} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+        <div className={styles.inner}>
+          <div className={styles.main}>
+            {(architect ? ARCHITECT : COMPANY).main.map((l) => (
+              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+          <div className={styles.side}>
+            {(architect ? ARCHITECT : COMPANY).actions.map((l, i) => (
+              <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)} className={i === 0 ? styles.cta : styles.ghost}>
+                {l.label}
+              </a>
+            ))}
+            <div className={styles.legal}>
+              {LEGAL.map((l) => (
+                <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       </nav>
     </>
   );

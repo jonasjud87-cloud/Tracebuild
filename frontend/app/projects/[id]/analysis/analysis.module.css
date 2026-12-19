@@ -1,19 +1,50 @@
-.toneOk {
-  background: #ffffff;
-  border: 1px solid rgba(23, 24, 21, 0.08);
-  border-left: 4px solid #00a651;
+/* Statusfarbe: Kennzahlen als getoente Flaechen mit Anteilsbalken, Zeilen mit Statusrahmen */
+.toneOk { --t: 0, 166, 81; --tint: #d3f5e2; }
+.toneFail { --t: 217, 0, 0; --tint: #ffdcd9; }
+.toneWarn { --t: 255, 149, 0; --tint: #ffe7bf; }
+.stat.toneOk, .stat.toneFail, .stat.toneWarn {
+  background: var(--tint);
+  border: 0;
+}
+.check.toneOk, .check.toneFail, .check.toneWarn,
+.subItem.toneOk, .subItem.toneFail, .subItem.toneWarn {
+  background: linear-gradient(rgba(var(--t), 0.07), rgba(var(--t), 0.07)), #ffffff;
+  border: 1.5px solid rgba(var(--t), 0.4);
+}
+.stat.toneOk .dot, .stat.toneFail .dot, .stat.toneWarn .dot {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 4px rgba(var(--t), 0.2);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 4px rgba(var(--t), 0.2);
+}
+/* Anteil an allen Pruefpunkten */
+.meter {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+}
+.meter i {
+  display: block;
+  width: var(--share, 0%);
+  min-width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: rgb(var(--t));
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.toneFail {
-  background: #ffffff;
-  border: 1px solid rgba(23, 24, 21, 0.08);
-  border-left: 4px solid #d90000;
-}
-
-.toneWarn {
-  background: #ffffff;
-  border: 1px solid rgba(23, 24, 21, 0.08);
-  border-left: 4px solid #ff9500;
+.dot {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 4px rgba(var(--t), 0.18);
 }
 
 .dot {
@@ -37,10 +68,10 @@ span.chipXs {
 .eyebrow {
   margin: 0 0 4px;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #46464a;
 }
 
 .ink {
@@ -283,16 +314,16 @@ span.chipXs {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 8px;
   width: 100%;
-  padding: 12px 44px 12px 14px;
+  padding: 16px 48px 16px 18px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 22px;
   font: inherit;
   text-align: left;
   color: var(--ink);
   background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(23, 24, 21, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(23, 24, 21, 0.1), 0 6px 18px rgba(23, 24, 21, 0.05);
   cursor: pointer;
   transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -317,14 +348,20 @@ span.chipXs {
 }
 
 .versionDate {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
+  line-height: 1.2;
 }
+
+/* Zaehler in der Versionskarte als kleine Marken */
+.versionBtn .counts { gap: 6px; margin-top: 2px; }
+.versionBtn .count { padding: 3px 10px 3px 8px; border-radius: 999px; background: #f4efe6; font-variant-numeric: tabular-nums; }
+.versionBtn.versionActive .count { background: #fff; }
 
 .menuTrigger {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 10px;
+  right: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1029,8 +1066,337 @@ div.inlineRun {
   box-shadow: 0 14px 34px rgba(23, 24, 21, 0.22);
 }
 
-.stat.statActive.toneOk,
-.stat.statActive.toneFail,
-.stat.statActive.toneWarn {
+
+
+
+/* Offene Punkte: Standardtabelle */
+.otCard {
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: var(--radius, 28px);
   background: #ffffff;
+  border: 1px solid rgba(23, 24, 21, 0.1);
+  box-shadow: 0 10px 30px rgba(23, 24, 21, 0.1);
+}
+
+.otHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 20px;
+  background: #171815;
+  color: #f4efe6;
+}
+
+.otCollapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f4efe6;
+  cursor: pointer;
+}
+
+.otPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.otPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 8px 0 14px;
+  border: 1.5px solid rgba(244, 239, 230, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4efe6;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.otPill:hover {
+  border-color: #f4efe6;
+}
+
+.otPillActive {
+  background: #f4efe6;
+  border-color: #f4efe6;
+  color: #171815;
+}
+
+.otNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ccc3b3;
+  color: #171815;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.otPillActive .otNum {
+  background: #171815;
+  color: #ffffff;
+}
+
+.otGroup,
+.otRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: #171815;
+  cursor: pointer;
+}
+
+.otGroup {
+  padding: 10px 14px 10px 20px;
+  background: #ccc3b3;
+  transition: background-color 0.2s ease;
+}
+
+.otGroup:hover {
+  background: #bfb5a3;
+}
+
+.otGroupName {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.otGroupNote {
+  font-size: 14px;
+  color: #46464a;
+}
+
+.otGroupMeta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: #46464a;
+  font-variant-numeric: tabular-nums;
+}
+
+.otRow {
+  padding: 10px 14px 10px 20px;
+  background: #ffffff;
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+  transition: background-color 0.2s ease;
+}
+
+.otGroup + .otRow {
+  border-top: 0;
+}
+
+.otRow:hover {
+  background: #f4efe6;
+}
+
+.otNorm {
+  flex: 0 1 220px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5f5f64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.otNote {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #171815;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.otChev {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.otNote + .otChev,
+.otGroupMeta + .otChev {
+  margin-left: 0;
+}
+
+
+/* Prüfpunkte-Liste der Plan-Ansicht: Standardtabelle */
+.otTitle {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f4efe6;
+}
+
+.ckItem + .ckItem {
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+}
+
+.ckHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 20px;
+  border: 0;
+  background: #ffffff;
+  font: inherit;
+  text-align: left;
+  color: #171815;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ckHead:hover {
+  background: #f4efe6;
+}
+
+.ckBody {
+  padding: 2px 20px 16px 20px;
+}
+
+.ckBody .checkNote {
+  color: #171815;
+  font-weight: 500;
+}
+
+.otCard > .listEmpty {
+  margin: 0;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+
+/* Versionsliste: Standardtabelle */
+.vCard {
+  border-radius: var(--radius, 28px);
+  background: #ffffff;
+  border: 1px solid rgba(23, 24, 21, 0.1);
+  box-shadow: 0 10px 30px rgba(23, 24, 21, 0.1);
+}
+
+.vCard .otHead {
+  border-radius: var(--radius, 28px) var(--radius, 28px) 0 0;
+  flex-wrap: nowrap;
+}
+
+.vCard .versionList {
+  gap: 0;
+}
+
+.vCard .versionList > * {
+  animation: none;
+}
+
+.vCard .versionWrap + .versionWrap {
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+}
+
+.vCard .versionBtn {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 52px 12px 20px;
+  border-radius: 0;
+  box-shadow: none;
+  background: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.vCard .versionWrap:last-child .versionBtn {
+  border-radius: 0 0 var(--radius, 28px) var(--radius, 28px);
+}
+
+.vCard .versionBtn:hover {
+  transform: none;
+  box-shadow: none;
+  background: #f4efe6;
+}
+
+.vCard .versionBtn.versionActive,
+.vCard .versionBtn.versionActive:hover {
+  background: #ccc3b3;
+  box-shadow: none;
+}
+
+.vCard .versionNr {
+  color: #171815;
+  letter-spacing: 0.05em;
+}
+
+.vCard .versionDate {
+  font-size: 15px;
+  font-weight: 500;
+  color: #46464a;
+}
+
+.vCard .versionBtn .counts {
+  margin-top: 0;
+  margin-left: auto;
+  gap: 10px;
+}
+
+.vCard .versionBtn .count,
+.vCard .versionBtn.versionActive .count {
+  gap: 6px;
+  padding: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: #171815;
+}
+
+.vCard .versionBtn .count :global(.tbs) {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+}
+
+.vCard .versionBtn .count :global(.tbs svg) {
+  width: 12px;
+  height: 12px;
+}
+
+.vCard .menuTrigger {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.vCard .menu {
+  top: calc(50% + 20px);
 }

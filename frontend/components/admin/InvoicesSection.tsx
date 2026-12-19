@@ -209,7 +209,7 @@ export default function InvoicesSection({ onToast }: Props) {
           <div className="overflow-x-auto tba-scroll-x">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[rgba(23,24,21,0.08)] text-left text-[13px] font-semibold uppercase tracking-widest text-[#46464a]">
+                <tr className="bg-[#171815] text-left text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">
                   <th scope="col" className="px-4 py-3">Beleg-Nr.</th>
                   <th scope="col" className="px-4 py-3">Organisation</th>
                   <th scope="col" className="px-4 py-3 text-right">Analysen</th>
@@ -221,10 +221,10 @@ export default function InvoicesSection({ onToast }: Props) {
               <tbody>
                 {groups.map(g => (
                   <Fragment key={g.month}>
-                    <tr className="bg-[#f4efe6] border-y border-[rgba(23,24,21,0.08)]">
+                    <tr className="bg-[#ccc3b3]">
                       <th scope="colgroup" colSpan={3} className="px-4 py-2.5 text-left text-sm font-semibold text-[#171815]">
                         {monthLabel(g.month)}
-                        <span className="ml-3 font-normal text-[#5f5f64] tabular-nums">{chf(g.total)}</span>
+                        <span className="ml-3 font-normal text-[#46464a] tabular-nums">{chf(g.total)}</span>
                       </th>
                       <td colSpan={3} className="px-4 py-2 text-right">
                         <div className="inline-flex gap-2">

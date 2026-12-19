@@ -1,6 +1,7 @@
 "use client";
 
 import type { SystemService } from "./types";
+import StatusPill from "@/components/ui/StatusPill";
 
 interface Props {
   services: SystemService[];
@@ -35,9 +36,10 @@ function RefreshBtn({ loading, onRefresh }: { loading?: boolean; onRefresh?: () 
 export default function SystemStatus({ services, checkedAt, loading, onRefresh }: Props) {
   if (services.length === 0) {
     return (
-      <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
-        <div className="px-5 py-4 border-b border-[rgba(23,24,21,.1)] flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[var(--tba-text,#171815)]">Systemstatus</h3>
+      <div className="tba-glass tba-glass--flat rounded-2xl overflow-hidden border border-[rgba(23,24,21,0.10)]"
+      style={{ background: "#ffffff", boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}>
+        <div className="px-5 py-3 bg-[#ccc3b3] flex items-center justify-between">
+          <h3 className="text-[15px] font-bold text-[#171815]">Systemstatus</h3>
           <RefreshBtn loading={loading} onRefresh={onRefresh} />
         </div>
         <div className="p-5 space-y-2">
@@ -59,49 +61,60 @@ export default function SystemStatus({ services, checkedAt, loading, onRefresh }
     : hasDegraded
       ? "bg-[#ff9500] text-[#171815]"
       : "bg-[#00a651] text-[#171815]";
-  const bannerDot = hasOffline ? "bg-[#d90000]" : hasDegraded ? "bg-[#ff9500]" : "bg-[#00a651]";
-
   return (
-    <div className="tba-glass tba-glass--flat rounded-[var(--radius)] overflow-hidden">
-      <div className="px-5 py-4 border-b border-[rgba(23,24,21,.1)] flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-[var(--tba-text,#171815)]">Systemstatus</h3>
-        <div className="flex items-center gap-3">
-          <span className={`inline-flex items-center gap-1.5 text-[13px] font-semibold px-2 py-0.5 rounded-full ${bannerCls}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${bannerDot}`} />
-            {bannerLabel}
-          </span>
-          <RefreshBtn loading={loading} onRefresh={onRefresh} />
-        </div>
-      </div>
-
-      <div className="divide-y divide-[rgba(23,24,21,.08)]">
-        {services.map(service => {
-          const cfg = statusCfg[service.status];
-          return (
-            <div key={service.key} className="flex items-center gap-3 px-5 py-3 hover:bg-[#f4efe6] transition-colors">
-              <span className={`w-2 h-2 rounded-full flex-shrink-0 ${cfg.dot}`} />
-              <div className="flex-1 min-w-0">
-                <p className="text-sm text-[var(--tba-text,#171815)] font-medium truncate">{service.name}</p>
-                {service.status !== "online" && service.note && (
-                  <p className="text-[13px] text-[#5f5f64] truncate mt-0.5">{service.note}</p>
-                )}
+    <div className="tba-glass tba-glass--flat rounded-2xl overflow-hidden border border-[rgba(23,24,21,0.10)]"
+      style={{ background: "#ffffff", boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}>
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="bg-[#171815]">
+            <th scope="col" className="px-5 py-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">Dienst</th>
+            <th scope="col" className="px-5 py-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6] text-right">Antwortzeit</th>
+            <th scope="col" className="px-5 py-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6] text-right">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="bg-[#ccc3b3]">
+            <th scope="colgroup" colSpan={3} className="px-5 py-2.5 text-left">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-[15px] font-bold text-[#171815]">Systemstatus</span>
+                <span className="flex items-center gap-3">
+                  <span className={`inline-flex items-center text-[13px] font-semibold px-3 py-0.5 rounded-full ${bannerCls}`}>{bannerLabel}</span>
+                  <span className="text-[#171815]"><RefreshBtn loading={loading} onRefresh={onRefresh} /></span>
+                </span>
               </div>
-              <div className="flex items-center gap-2 flex-shrink-0">
-                {service.latencyMs !== undefined && (
-                  <span className="text-[13px] tabular-nums text-[#5f5f64]">
-                    {service.latencyMs >= 1000
+            </th>
+          </tr>
+          {services.map(service => {
+            const cfg = statusCfg[service.status];
+            return (
+              <tr key={service.key} className="border-b border-[rgba(23,24,21,0.11)] transition-colors hover:bg-[#f4efe6]">
+                <th scope="row" className="px-5 py-3 text-left font-medium text-[#171815]">
+                  <span className="block truncate">{service.name}</span>
+                  {service.status !== "online" && service.note && (
+                    <span className="block truncate text-[13px] font-normal text-[#5f5f64] mt-0.5">{service.note}</span>
+                  )}
+                </th>
+                <td className="px-5 py-3 text-right text-[13px] tabular-nums text-[#5f5f64] whitespace-nowrap">
+                  {service.latencyMs !== undefined
+                    ? service.latencyMs >= 1000
                       ? `${(service.latencyMs / 1000).toFixed(1)}s`
-                      : `${service.latencyMs}ms`}
-                  </span>
-                )}
-                <span className={`text-[13px] font-medium ${cfg.text}`}>{cfg.label}</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+                      : `${service.latencyMs}ms`
+                    : "–"}
+                </td>
+                <td className="px-5 py-3 text-right whitespace-nowrap">
+                  {service.status === "unknown" ? (
+                    <span className={`text-[13px] font-semibold ${cfg.text}`}>{cfg.label}</span>
+                  ) : (
+                    <StatusPill tone={service.status === "online" ? "ok" : service.status === "degraded" ? "warn" : "error"} label={cfg.label} />
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
 
-      <div className="px-5 py-3 border-t border-[rgba(23,24,21,.1)] bg-[rgba(23,24,21,.05)]">
+      <div className="px-5 py-3">
         <p className="text-[13px] text-[#5f5f64]">
           {loading
             ? "Wird geprüft…"

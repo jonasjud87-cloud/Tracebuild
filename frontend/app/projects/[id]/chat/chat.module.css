@@ -527,3 +527,87 @@
 .threadActive:focus-visible {
   outline-color: #ccc3b3;
 }
+
+
+/* Verlauf als Standardtabelle */
+.side {
+  background: #ffffff;
+}
+
+.sideHead {
+  padding: 13px 20px;
+  background: #171815;
+  border-bottom: 0;
+}
+
+.sideHead h2 {
+  color: #f4efe6;
+}
+
+.threadList {
+  padding: 0;
+  gap: 0;
+}
+
+.layout .thread {
+  min-height: 56px;
+  padding: 10px 20px;
+  border-radius: 0;
+  border-top: 1px solid rgba(23, 24, 21, 0.11);
+}
+
+.threadList > .thread:first-child {
+  border-top: 0;
+}
+
+.layout .thread:hover {
+  background: #f4efe6;
+  transform: none;
+}
+
+.layout .thread.threadActive,
+.layout .thread.threadActive:hover {
+  color: #171815;
+  background: #ccc3b3;
+}
+
+.threadActive .threadDate {
+  color: #46464a;
+}
+
+.threadDate {
+  color: #5f5f64;
+}
+
+.avatarBot {
+  background: #ccc3b3;
+}
+
+@media (max-width: 720px) {
+  .layout .thread {
+    border-top: 0;
+    border-left: 1px solid rgba(23, 24, 21, 0.11);
+  }
+
+  .sideHead {
+    padding: 8px 14px;
+  }
+}
+
+/* Eingabefeld: Text vertikal mittig zum Senden-Button */
+.field {
+  align-items: center;
+}
+
+.textarea {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 11px 0;
+  line-height: 22px;
+}
+
+@media (max-width: 720px) {
+  .textarea {
+    min-height: 44px;
+  }
+}

@@ -23,7 +23,7 @@ interface Props {
   onRetry: () => void;
 }
 
-const TH = "px-4 py-3 text-left text-sm font-semibold uppercase tracking-wider text-[#46464a]";
+const TH = "px-4 py-3 text-left text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]";
 const SHELL = "tba-glass tba-glass--flat overflow-hidden rounded-2xl";
 
 function Skeleton() {
@@ -80,7 +80,7 @@ export default function AnalysesTable(p: Props) {
           <table className="w-full text-sm">
             <caption className="sr-only">Analysen organisationsübergreifend</caption>
             <thead>
-              <tr className="border-b border-[rgba(23,24,21,.08)] bg-[#f4efe6]">
+              <tr className="bg-[#171815]">
                 <th scope="col" className={TH}>Status</th>
                 <th scope="col" className={TH}>Organisation / Projekt</th>
                 <th scope="col" className={TH}>Erstellt</th>

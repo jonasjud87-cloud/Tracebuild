@@ -159,3 +159,44 @@
     white-space: normal;
   }
 }
+
+/* Unternehmensdesign */
+.head { border-bottom: 1px solid rgba(23, 24, 21, 0.11); }
+.projectName { font-weight: 700; }
+.meta dt { color: #5f5f64; }
+.sectionLabel { font-weight: 700; letter-spacing: 0.05em; color: #46464a; }
+.tCard {
+  background: #fff;
+  border: 1px solid rgba(23, 24, 21, 0.10);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(23, 24, 21, 0.10);
+  overflow: hidden;
+}
+.kennTable { border-collapse: collapse; }
+.kennTable thead th {
+  background: #171815;
+  color: #f4efe6;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 12px 20px;
+  border: 0;
+}
+.kennTable tbody td {
+  padding: 14px 20px;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 24, 21, 0.11);
+  background: transparent;
+}
+.kennTable tbody tr:last-child td { border-bottom: 0; }
+.kennTable tbody tr:hover td { background: #f4efe6; }
+.cellLabel { color: #46464a; }
+.cellSource { color: #46464a; }
+.foot { border-top: 1px solid rgba(23, 24, 21, 0.11); }
+.foot p, .calcTitle, .calcNote, .emptySub, .msgText { color: #5f5f64; }
+.msgCard.warnBar { background: #ffe7bf; border-radius: 20px; box-shadow: none; }
+.msgCard.warnBar .msgText { color: #b34700; font-weight: 600; font-size: 14px; }
+.msgCard.errCard { background: #ffdcd9; border-radius: 20px; box-shadow: none; }
+.msgCard.errCard .msgErr { color: #d90000; }

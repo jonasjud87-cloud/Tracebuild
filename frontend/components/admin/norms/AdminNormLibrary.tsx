@@ -154,18 +154,25 @@ export default function AdminNormLibrary({ norms, loading, watchedIds, digests, 
           {norms.length === 0 ? "Noch keine plattformweiten Normen." : "Keine Normen für diese Auswahl."}
         </p>
       ) : (
-        <div className="space-y-4">
+        <div
+          className="overflow-hidden rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white"
+          style={{ boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}
+        >
+          <div className="bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">Norm</div>
           {groups.map((g) => {
             const tone = groupTone(g.label);
             return (
-              <details key={g.key} open={needle ? true : !g.key.startsWith("municipal:")} className={`overflow-hidden rounded-xl border-2 bg-white ${tone.edge}`}>
-                <summary className={`flex cursor-pointer list-none flex-wrap items-center gap-2 px-4 py-2.5 ${tone.bar}`}>
+              <details key={g.key} open={needle ? true : !g.key.startsWith("municipal:")} className="group bg-white">
+                <summary className={`flex cursor-pointer list-none flex-wrap items-center gap-2 px-5 py-3 transition-colors [&::-webkit-details-marker]:hidden ${tone.bar}`}>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="mr-1 transition-transform group-open:rotate-90">
+                    <path d="M4 2.5 7.5 6 4 9.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                   <h3 className="text-[15px] font-bold">{g.label}</h3>
-                  <span className={`text-[13px] ${tone.sub}`}>
+                  <span className={`text-[15px] font-medium ${tone.sub}`}>
                     {g.items.length} {g.items.length === 1 ? "Norm" : "Normen"}
                   </span>
                 </summary>
-                <ul className="px-4">
+                <ul className="px-5">
                   {g.items.map((entry) => {
                     const row = digests.byNorm.get(entry.norm.id);
                     return (

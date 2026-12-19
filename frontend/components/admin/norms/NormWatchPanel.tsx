@@ -408,16 +408,20 @@ export default function NormWatchPanel() {
             {overview.data.sources.length === 0 ? (
               <p className="text-sm text-[var(--tba-text-2,#46464a)]">Noch keine Quellen eingerichtet.</p>
             ) : (
-              <div className="space-y-6" aria-busy={loading}>
+              <div className="overflow-hidden rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white" style={{ boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }} aria-busy={loading}>
+                <div className="flex items-center justify-between bg-[#171815] px-5 py-3 text-[13px] font-semibold uppercase tracking-wider text-[#f4efe6]">
+                  <span>Quelle</span>
+                  <span>Stand, Status, Aktionen</span>
+                </div>
                 {groups.map((g) => {
                   const counts = groupCounts(g.items);
                   const tone = groupTone(g.label);
                   return (
-                    <section key={g.key} aria-label={g.label} className={`overflow-hidden rounded-xl border-2 ${tone.edge}`}>
-                      <header className={`flex flex-wrap items-center gap-2 px-4 py-2.5 ${tone.bar}`}>
+                    <section key={g.key} aria-label={g.label} className="bg-white">
+                      <header className={`flex flex-wrap items-center gap-2 px-5 py-3 ${tone.bar}`}>
                         <h3 className="text-[15px] font-bold">{g.label}</h3>
-                        <span className={`text-[13px] ${tone.sub}`}>
-                          {g.items.length} {g.items.length === 1 ? "Quelle" : "Quellen"}
+                        <span className={`text-[15px] font-medium ${tone.sub}`}>
+                          {g.items.length}
                         </span>
                         {counts.update > 0 && (
                           <span className={`rounded-full px-2 py-0.5 text-[13px] font-medium ${STATUS_META.update_available.pill}`}>
@@ -433,7 +437,7 @@ export default function NormWatchPanel() {
                           </span>
                         )}
                       </header>
-                      <ul className="divide-y divide-[rgba(23,24,21,.08)] bg-white px-4">
+                      <ul className="divide-y divide-[rgba(23,24,21,.11)] bg-white px-5">
                 {g.items.map((s) => (
                   <SourceRow
                     key={s.id}
@@ -472,14 +476,14 @@ export default function NormWatchPanel() {
               </div>
             )}
             {unwatchedCount > 0 && (
-              <details className="mt-5 rounded-xl border border-[rgba(23,24,21,.12)] bg-white/60 p-4">
-                <summary className={`cursor-pointer text-sm font-semibold text-[#171815] ${focusRing}`}>
+              <details className="mt-5 overflow-hidden rounded-2xl border border-[rgba(23,24,21,0.10)] bg-white" style={{ boxShadow: "0 10px 30px rgba(23,24,21,0.10)" }}>
+                <summary className={`cursor-pointer bg-[#ccc3b3] px-5 py-3 text-[15px] font-bold text-[#171815] transition-colors hover:bg-[#bfb5a3] ${focusRing}`}>
                   Manuell hinterlegt, ohne Abgleich ({unwatchedCount})
                 </summary>
-                <p className="mt-2 text-[13px] text-[var(--tba-text-2,#46464a)]">
+                <p className="px-5 pt-4 text-[13px] text-[var(--tba-text-2,#46464a)]">
                   Diese Bundes- und Kantonsnormen wurden von Hand hochgeladen und werden nicht auf neue Fassungen geprüft. Mit «Abgleich einrichten» legen Sie eine Quelle dafür an.
                 </p>
-                <div className="mt-3 space-y-4">
+                <div className="space-y-4 px-5 pb-5 pt-3">
                   {unwatched.map((g) => (
                     <div key={g.key}>
                       <h4 className="text-[13px] font-bold uppercase tracking-wide text-[var(--tba-text-2,#46464a)]">{g.label}</h4>

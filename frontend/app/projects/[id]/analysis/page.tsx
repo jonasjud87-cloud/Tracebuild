@@ -42,6 +42,7 @@ import {
 } from "@/lib/domains/bau";
 
 import ProjectBanner from "@/components/project/ProjectBanner";
+import StatusPill from "@/components/ui/StatusPill";
 import p from "@/app/projects/project.module.css";
 import g from "@/components/project-geo.module.css";
 import a from "./analysis.module.css";
@@ -186,12 +187,9 @@ function CheckCard({ item }: { item: AnalysisItem }) {
   const title = item.norm_title || CATEGORY_LABELS[item.category as Category] || item.category || "Prüfpunkt";
 
   return (
-    <div className={`${a.check} ${cfg.tone}`}>
-      <button type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} className={a.checkHead}>
-        <span className={`${cfg.chip} ${a.chipSm}`}>
-          <span className={a.dot} style={{ background: cfg.dot }} />
-          {cfg.label}
-        </span>
+    <div className={a.ckItem}>
+      <button type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} className={a.ckHead}>
+        <StatusPill tone={item.status === "fail" ? "error" : item.status === "ok" ? "ok" : "warn"} label={cfg.label} />
         <span className={a.checkTitle}>{title}</span>
         {item.change_status && item.change_status !== "unchanged" && (
           <span className={`${p.chip} ${a.chipSm}`}>{DELTA_CHANGE_LABEL[item.change_status as DeltaChange] ?? item.change_status}</span>
@@ -202,8 +200,8 @@ function CheckCard({ item }: { item: AnalysisItem }) {
       </button>
 
       {expanded && (
-        <div className={a.checkBody}>
-          <p className={a.checkNote} style={{ color: cfg.text }}>{item.note}</p>
+        <div className={a.ckBody}>
+          <p className={a.checkNote}>{item.note}</p>
 
           {item.suggestion && (
             <div className={a.suggestion}>
@@ -759,26 +757,27 @@ export default function AnalysisPage({ params }: { params: { id: string } }) {
         )}
 
         {typesWithAnalyses.length > 0 && (
-          <section aria-label="Offene Punkte" className={`${p.glass} ${a.panel}`}>
-            <div className={`${p.sectionHead} ${overviewOpen ? "" : a.headClosed}`}>
+          <section aria-label="Offene Punkte" className={a.otCard}>
+            <div className={a.otHead}>
               <h2 className={a.headH2}>
-                <button type="button" aria-expanded={overviewOpen} onClick={() => setOverviewOpen((o) => !o)} className={a.collapse}>
+                <button type="button" aria-expanded={overviewOpen} onClick={() => setOverviewOpen((o) => !o)} className={a.otCollapse}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ transform: overviewOpen ? "none" : "rotate(-90deg)", transition: "transform .15s" }}>
                     <path d="M19 9l-7 7-7-7" />
                   </svg>
-                  <span className={p.sectionTitle}>Offene Punkte</span>
+                  Offene Punkte
                 </button>
               </h2>
               {overviewOpen && (
-                <div className={p.pillRow}>
+                <div className={a.otPills}>
                   {([
-                    { key: "all" as const,  label: `Alle (${totalFail + totalWarn})` },
-                    { key: "fail" as const, label: `Verstösse (${totalFail})` },
-                    { key: "warn" as const, label: `Warnungen (${totalWarn})` },
-                  ]).map(({ key, label }) => (
-                    <FilterPill key={key} active={overviewFilter === key} onClick={() => setOverviewFilter(key)}>
+                    { key: "all" as const,  label: "Alle", n: totalFail + totalWarn },
+                    { key: "fail" as const, label: "Verstösse", n: totalFail },
+                    { key: "warn" as const, label: "Warnungen", n: totalWarn },
+                  ]).map(({ key, label, n }) => (
+                    <button key={key} type="button" aria-pressed={overviewFilter === key} onClick={() => setOverviewFilter(key)} className={`${a.otPill} ${overviewFilter === key ? a.otPillActive : ""}`}>
                       {label}
-                    </FilterPill>
+                      <span className={a.otNum}>{n}</span>
+                    </button>
                   ))}
                 </div>
               )}
@@ -794,49 +793,37 @@ export default function AnalysisPage({ params }: { params: { id: string } }) {
                   );
                   const fCount = allItems.filter(i => i.status === "fail").length;
                   const wCount = allItems.filter(i => i.status === "warn").length;
-                  const overallStatus = fCount > 0 ? "kritisch" : wCount > 0 ? "warnung" : "konform";
-                  const badgeChip = { kritisch: p.chipErr, warnung: p.chipWarn, konform: p.chipOk }[overallStatus];
-                  const badgeLabel = { kritisch: "Kritisch", warnung: "Warnung", konform: "Konform" }[overallStatus];
+                  const overallTone = fCount > 0 ? "error" : wCount > 0 ? "warn" : "ok";
+                  const badgeLabel = fCount > 0 ? "Kritisch" : wCount > 0 ? "Warnung" : "Konform";
 
                   return (
-                    <div key={type} className={a.group}>
-                      <button type="button" onClick={() => openPlanType(type)} className={p.row}>
-                        <span className={p.iconTile} aria-hidden="true">{PlanIcon}</span>
-                        <span className={p.rowMain}>
-                          <span className={p.rowTitle}>{type}</span>
-                          {visibleItems.length === 0 && (
-                            <span className={p.rowSub}>
-                              {overviewFilter === "fail" ? "Keine Verstösse" : overviewFilter === "warn" ? "Keine Warnungen" : "Alle Prüfpunkte konform"}
-                            </span>
-                          )}
-                        </span>
-                        <span className={p.rowMeta}>
+                    <div key={type}>
+                      <button type="button" onClick={() => openPlanType(type)} className={a.otGroup}>
+                        <span className={a.otGroupName}>{type}</span>
+                        {visibleItems.length === 0 && (
+                          <span className={a.otGroupNote}>
+                            {overviewFilter === "fail" ? "Keine Verstösse" : overviewFilter === "warn" ? "Keine Warnungen" : "Alle Prüfpunkte konform"}
+                          </span>
+                        )}
+                        <span className={a.otGroupMeta}>
                           <span>V{count}</span>
                           <span>{shortDate(latest.created_at)}</span>
-                          <span className={badgeChip}>{badgeLabel}</span>
+                          <StatusPill tone={overallTone} label={badgeLabel} />
                         </span>
-                        <span className={p.rowChevron} aria-hidden="true">{ChevronRight}</span>
+                        <span className={a.otChev} aria-hidden="true">{ChevronRight}</span>
                       </button>
-                      {visibleItems.length > 0 && (
-                        <div className={a.subList}>
-                          {visibleItems.map((item) => {
-                            const cfg = S[item.status as keyof typeof S] ?? S.warn;
-                            return (
-                              <div key={item.id} className={`${a.subItem} ${cfg.tone}`}>
-                                <span className={`${cfg.chip} ${a.chipSm}`}>
-                                  <span className={a.dot} style={{ background: cfg.dot }} />
-                                  {cfg.label}
-                                </span>
-                                {item.norm_title && <span className={a.subNorm}>{item.norm_title}</span>}
-                                <p className={a.subNote} style={{ color: cfg.text }}>{item.note}</p>
-                                <button type="button" aria-label={`${type} öffnen`} onClick={() => openPlanType(type)} className={a.iconBtn}>
-                                  {ChevronRight}
-                                </button>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
+                      {visibleItems.map((item) => {
+                        const tone = item.status === "fail" ? "error" : item.status === "ok" ? "ok" : "warn";
+                        const label = item.status === "fail" ? "Verstoss" : item.status === "ok" ? "Konform" : "Unklar";
+                        return (
+                          <button key={item.id} type="button" onClick={() => openPlanType(type)} className={a.otRow} aria-label={`${type} öffnen`}>
+                            <StatusPill tone={tone} label={label} />
+                            <span className={a.otNorm}>{item.norm_title ?? ""}</span>
+                            <span className={a.otNote}>{item.note}</span>
+                            <span className={a.otChev} aria-hidden="true">{ChevronRight}</span>
+                          </button>
+                        );
+                      })}
                     </div>
                   );
                 })}
@@ -883,21 +870,9 @@ export default function AnalysisPage({ params }: { params: { id: string } }) {
                         </span>
                         {(failCount > 0 || warnCount > 0) && (
                           <span className={a.counts}>
-                            {failCount > 0 && (
-                              <span className={a.count} style={{ color: "var(--err-text)" }}>
-                                <span className={a.dot} style={{ background: "var(--err)" }} />{failCount}<span className={p.srOnly}> Verstösse</span>
-                              </span>
-                            )}
-                            {warnCount > 0 && (
-                              <span className={a.count} style={{ color: "var(--warn-text)" }}>
-                                <span className={a.dot} style={{ background: "var(--warn)" }} />{warnCount}<span className={p.srOnly}> Warnungen</span>
-                              </span>
-                            )}
-                            {okCount > 0 && (
-                              <span className={a.count} style={{ color: "var(--ok-text)" }}>
-                                <span className={a.dot} style={{ background: "var(--ok)" }} />{okCount}<span className={p.srOnly}> konform</span>
-                              </span>
-                            )}
+                            {failCount > 0 && <span className={a.count}><StatusPill tone="error" label="Verstösse" mode="compact" />{failCount}</span>}
+                            {warnCount > 0 && <span className={a.count}><StatusPill tone="warn" label="Warnungen" mode="compact" />{warnCount}</span>}
+                            {okCount > 0 && <span className={a.count}><StatusPill tone="ok" label="Konform" mode="compact" />{okCount}</span>}
                           </span>
                         )}
                       </>
@@ -946,7 +921,11 @@ export default function AnalysisPage({ params }: { params: { id: string } }) {
         <div className={a.side}>
           {typeAnalyses.length > 0 && (
             <>
-              <p className={a.eyebrow}>Versionen · {typeAnalyses.length}</p>
+              <div className={a.vCard}>
+              <div className={a.otHead}>
+                <span className={a.otTitle}>Versionen</span>
+                <span className={a.otNum}>{typeAnalyses.length}</span>
+              </div>
               <div className={a.versionList}>
                 {typeAnalyses.map((v, idx) => {
                   const isActive = selectedAnalysis?.id === v.id;
@@ -979,9 +958,9 @@ export default function AnalysisPage({ params }: { params: { id: string } }) {
                         )}
                         {v.status === "done" && aItems.length > 0 && (
                           <span className={a.counts}>
-                            {f > 0 && <span className={a.count} style={{ color: "var(--err-text)" }}><span className={a.dot} style={{ background: "var(--err)" }} />{f}<span className={p.srOnly}> Verstösse</span></span>}
-                            {w > 0 && <span className={a.count} style={{ color: "var(--warn-text)" }}><span className={a.dot} style={{ background: "var(--warn)" }} />{w}<span className={p.srOnly}> Warnungen</span></span>}
-                            {o > 0 && <span className={a.count} style={{ color: "var(--ok-text)" }}><span className={a.dot} style={{ background: "var(--ok)" }} />{o}<span className={p.srOnly}> konform</span></span>}
+                            {f > 0 && <span className={a.count}><StatusPill tone="error" label="Verstösse" mode="compact" />{f}</span>}
+                            {w > 0 && <span className={a.count}><StatusPill tone="warn" label="Warnungen" mode="compact" />{w}</span>}
+                            {o > 0 && <span className={a.count}><StatusPill tone="ok" label="Konform" mode="compact" />{o}</span>}
                           </span>
                         )}
                       </button>
@@ -1017,6 +996,7 @@ export default function AnalysisPage({ params }: { params: { id: string } }) {
                     </div>
                   );
                 })}
+              </div>
               </div>
             </>
           )}
@@ -1281,7 +1261,7 @@ export default function AnalysisPage({ params }: { params: { id: string } }) {
                   )}
                   <div className={a.resHead}>
                     <div>
-                      <p className={a.eyebrow}>{selectedPlanType} · V{vNr}</p>
+                      <p className={a.eyebrow}>{selectedPlanType} V{vNr}</p>
                       <h2 className={a.resTitle}>
                         {new Date(selectedAnalysis.created_at).toLocaleDateString("de-CH", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })}
                       </h2>
@@ -1447,20 +1427,23 @@ export default function AnalysisPage({ params }: { params: { id: string } }) {
                         })}
                       </div>
 
-                      <div className={p.pillRow}>
-                        {([
-                          { key: "all" as const,  label: `Alle (${items.length})` },
-                          { key: "fail" as const, label: `Verstösse (${counts!.fail})` },
-                          { key: "warn" as const, label: `Warnungen (${counts!.warn})` },
-                          { key: "ok" as const,   label: `Konform (${counts!.ok})` },
-                        ]).map(({ key, label }) => (
-                          <FilterPill key={key} active={detailFilter === key} onClick={() => setDetailFilter(key)}>
-                            {label}
-                          </FilterPill>
-                        ))}
-                      </div>
-
-                      <div className={a.list}>
+                      <div className={a.otCard}>
+                        <div className={a.otHead}>
+                          <span className={a.otTitle}>Prüfpunkte</span>
+                          <div className={a.otPills}>
+                            {([
+                              { key: "all" as const,  label: "Alle", n: items.length },
+                              { key: "fail" as const, label: "Verstösse", n: counts!.fail },
+                              { key: "warn" as const, label: "Warnungen", n: counts!.warn },
+                              { key: "ok" as const,   label: "Konform", n: counts!.ok },
+                            ]).map(({ key, label, n }) => (
+                              <button key={key} type="button" aria-pressed={detailFilter === key} onClick={() => setDetailFilter(key)} className={`${a.otPill} ${detailFilter === key ? a.otPillActive : ""}`}>
+                                {label}
+                                <span className={a.otNum}>{n}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
                         {filteredItems.length === 0 ? (
                           <p className={a.listEmpty}>
                             Keine Prüfpunkte in dieser Kategorie.

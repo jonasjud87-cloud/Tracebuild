@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { OverviewLatestAnalysis } from "@/lib/admin-overview/types";
 import { Card, focusRing } from "./CardFrame";
 import { formatCreated } from "./format";
+import StatusPill from "@/components/ui/StatusPill";
 
 type GlyphKind = "check" | "spin" | "x" | "stop" | "dash";
 
@@ -78,7 +79,7 @@ export default function LatestAnalysesTable({ rows, className = "" }: { rows: Ov
         <div role="region" aria-label="Letzte Analysen" tabIndex={0} className={`-mx-5 overflow-x-auto tba-scroll-x px-2 ${focusRing}`}>
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[rgba(23,24,21,.1)] bg-[#f4efe6] text-[13px] uppercase tracking-wide text-[var(--tba-text-2,#46464a)]">
+              <tr className="bg-[#171815] text-[13px] uppercase tracking-wider text-[#f4efe6]">
                 <th scope="col" className="px-3 py-2.5 font-semibold">Projekt</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">Organisation</th>
                 <th scope="col" className="px-3 py-2.5 font-semibold">Status</th>
@@ -94,10 +95,12 @@ export default function LatestAnalysesTable({ rows, className = "" }: { rows: Ov
                     <th scope="row" className="max-w-[150px] truncate px-3 py-3 text-left font-medium text-[var(--tba-text,#171815)]" title={r.projectName}>{r.projectName}</th>
                     <td className="max-w-[140px] truncate px-3 py-3 text-[var(--tba-text-2,#46464a)]" title={r.orgName}>{r.orgName}</td>
                     <td className="px-3 py-3">
-                      <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[13px] font-semibold ${s.cls}`}>
+                      {r.status === "done" || r.status === "error" ? <StatusPill tone={r.status === "done" ? "ok" : "error"} label={s.label} /> : (
+<span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[13px] font-semibold ${s.cls}`}>
                         <Glyph kind={s.icon} />
                         {s.label}
                       </span>
+)}
                     </td>
                     <td className="hidden min-[1400px]:table-cell whitespace-nowrap px-3 py-3 text-[var(--tba-text-2,#46464a)]">{formatCreated(r.createdAt)}</td>
                     <td className="whitespace-nowrap px-3 py-3"><Result findings={r.findings} /></td>

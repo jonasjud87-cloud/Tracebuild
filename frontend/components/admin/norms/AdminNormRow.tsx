@@ -50,7 +50,7 @@ export default function AdminNormRow({ norm, watched = false, showOwner = false,
   }, [expanded, normText, norm.id]);
 
   return (
-    <li className="border-b border-[rgba(23,24,21,0.08)] last:border-0">
+    <li className="border-b border-[rgba(23,24,21,0.11)] last:border-0">
       <div className="flex items-start gap-3 px-1 py-3.5">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium text-[#171815]">{norm.title || norm.source_url || "Ohne Titel"}</p>

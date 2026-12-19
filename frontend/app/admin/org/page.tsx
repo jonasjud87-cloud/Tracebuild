@@ -574,13 +574,16 @@ export default function OrgAdminPage() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+              className={`inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
                 tab === t
                   ? "bg-[linear-gradient(135deg,#ccc3b3,#ccc3b3)] text-[#171815]"
                   : "text-[#46464a] hover:text-[#171815]"
               }`}
             >
-              {t === "projects" ? `Projekte (${projects.length})` : `Mitglieder (${users.length})`}
+              {t === "projects" ? "Projekte" : "Mitglieder"}
+              <span className="ml-2 inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-[#171815] px-1.5 text-xs font-bold tabular-nums text-white">
+                {t === "projects" ? projects.length : users.length}
+              </span>
             </button>
           ))}
         </div>
@@ -607,12 +610,12 @@ export default function OrgAdminPage() {
                 <div className="overflow-x-auto tba-scroll-x">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Projekt</th>
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden sm:table-cell">Ort</th>
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden md:table-cell">Pläne</th>
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden md:table-cell">Mitglieder</th>
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden lg:table-cell">Erstellt</th>
+                    <tr className="bg-[#171815]">
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3">Projekt</th>
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3 hidden sm:table-cell">Ort</th>
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3 hidden md:table-cell">Pläne</th>
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3 hidden md:table-cell">Mitglieder</th>
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3 hidden lg:table-cell">Erstellt</th>
                       <th className="px-4 py-3" />
                     </tr>
                   </thead>
@@ -711,11 +714,11 @@ export default function OrgAdminPage() {
                 <div className="overflow-x-auto tba-scroll-x">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-[rgba(23,24,21,0.08)] bg-[#f4efe6]">
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Name</th>
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">E-Mail</th>
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3">Rolle</th>
-                      <th className="text-left text-[13px] font-semibold text-[#46464a] uppercase tracking-widest px-4 py-3 hidden sm:table-cell">Beigetreten</th>
+                    <tr className="bg-[#171815]">
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3">Name</th>
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3">E-Mail</th>
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3">Rolle</th>
+                      <th className="text-left text-[13px] font-semibold text-[#f4efe6] uppercase tracking-wider px-4 py-3 hidden sm:table-cell">Beigetreten</th>
                       <th className="px-4 py-3" />
                     </tr>
                   </thead>

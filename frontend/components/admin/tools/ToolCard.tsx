@@ -5,6 +5,7 @@ import type { CardResult, CardState, DataSource, Metric, ProviderInfo } from "@/
 import { CardError, CardSkeleton } from "../overview/CardFrame";
 import { fetchEnvelope, useResource } from "../overview/resource";
 import ProviderLogo from "./ProviderLogo";
+import StatusPill from "@/components/ui/StatusPill";
 
 export const CARD_URL = "/api/v1/admin/tool-monitoring";
 
@@ -36,6 +37,7 @@ function isCard(d: unknown): d is CardResult {
 
 function StatePill({ state }: { state: CardState }) {
   const cfg = STATE_CFG[state];
+  if (state === "ok" || state === "warn" || state === "error") return <StatusPill tone={state} label={cfg.label} />;
   return <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold ${cfg.pill}`}>{cfg.label}</span>;
 }
 
@@ -197,10 +199,10 @@ export default function ToolCard({ info, refreshNonce, onBusy, onState }: {
   const usd = data ? data.costs.reduce((sum, c) => sum + c.usd, 0) : 0;
 
   return (
-    <section className="border-b border-[rgba(23,24,21,.09)] last:border-b-0">
+    <section className="border-b border-[rgba(23,24,21,.11)] last:border-b-0">
       <h2>
         <button type="button" aria-expanded={open} onClick={() => setToggled(!open)}
-          className="grid w-full grid-cols-[12px_minmax(0,1fr)_auto_14px] items-center gap-x-4 px-5 py-4 text-left transition-colors hover:bg-[#f4efe6] min-[900px]:grid-cols-[12px_220px_minmax(0,1fr)_130px_120px_140px_14px]">
+          className="grid w-full grid-cols-[12px_minmax(0,1fr)_auto_14px] items-center gap-x-4 px-5 py-4 text-left transition-colors hover:bg-[#f7f4ee] min-[900px]:grid-cols-[12px_220px_minmax(0,1fr)_130px_120px_140px_14px]">
           <span className={`h-3 w-3 rounded-full ${state ? STATE_CFG[state].bar : "animate-pulse bg-[#ccc3b3]"}`} aria-hidden="true" />
           <span className="flex min-w-0 items-center gap-3">
             <ProviderLogo provider={info.key} />

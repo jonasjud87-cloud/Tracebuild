@@ -1,4 +1,5 @@
 import { statusMeta, type StatusTone } from "./utils";
+import StatusPill from "@/components/ui/StatusPill";
 
 function Glyph({ tone }: { tone: StatusTone }) {
   const common = { width: 11, height: 11, viewBox: "0 0 12 12", fill: "none", "aria-hidden": true } as const;
@@ -44,6 +45,9 @@ function Glyph({ tone }: { tone: StatusTone }) {
 
 export default function StatusBadge({ status, orphaned }: { status: string; orphaned: boolean }) {
   const meta = statusMeta(status, orphaned);
+  if (meta.tone === "done" || meta.tone === "orphaned" || meta.tone === "error") {
+    return <StatusPill tone={meta.tone === "done" ? "ok" : meta.tone === "orphaned" ? "warn" : "error"} label={meta.label} />;
+  }
   return (
     <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[13px] font-semibold ${meta.badge}`}>
       <Glyph tone={meta.tone} />

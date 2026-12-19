@@ -5,26 +5,27 @@ import type { OerebDocumentItem } from "@/lib/geoadmin/contract";
 import { api } from "@/lib/api";
 import { AI_READ_LABEL } from "@/lib/oereb/ai-read-label";
 import { REVIEW_LABEL, USER_REJECTED_LABEL, documentMetaParts, documentNotices, documentSummaryLine, formatDate, rejectedForViewer, safeExternalUrl, summarizeDocuments, visibleDocuments } from "./geoportal-logic";
+import StatusPill, { type StatusTone } from "@/components/ui/StatusPill";
 import { useOerebSync } from "./useOerebDocumentSync";
 import { useOrgRole } from "./useOrgRole";
 import p from "@/app/projects/project.module.css";
 import n from "@/app/projects/[id]/norms/norms.module.css";
 
-const STATUS: Record<OerebDocumentItem["status"], { label: string; chip: string }> = {
-  imported:         { label: "importiert",           chip: p.chipOk },
+const STATUS: Record<OerebDocumentItem["status"], { label: string; chip: string; tone?: StatusTone }> = {
+  imported:         { label: "importiert",           chip: p.chipOk, tone: "ok" },
   pending:          { label: "offen",                chip: p.chipInfo },
   rejected:         { label: "herausgefiltert",      chip: p.chip },
-  failed:           { label: "Fehler",               chip: p.chipErr },
+  failed:           { label: "Fehler",               chip: p.chipErr, tone: "error" },
   duplicate_manual: { label: "bereits von Hand erfasst", chip: p.chip },
   removed:          { label: "vom Admin entfernt",   chip: p.chip },
   review:           { label: REVIEW_LABEL,           chip: p.chipInfo },
 };
 
-function statusFor(item: OerebDocumentItem, platformAdmin: boolean) {
+function statusFor(item: OerebDocumentItem, platformAdmin: boolean): { label: string; chip: string; tone?: StatusTone } {
   if (item.status === "rejected" && item.reject_reason === "scan_or_short") {
-    return { label: "Scan", chip: p.chipWarn };
+    return { label: "Scan", chip: p.chipWarn, tone: "warn" };
   }
-  if (item.status === "rejected" && !platformAdmin) return { label: USER_REJECTED_LABEL, chip: p.chipWarn };
+  if (item.status === "rejected" && !platformAdmin) return { label: USER_REJECTED_LABEL, chip: p.chipWarn, tone: "warn" };
   return STATUS[item.status] ?? STATUS.rejected;
 }
 
@@ -218,8 +219,8 @@ export default function OerebDocumentsPanel() {
   const { documents, documentsError, running, progress } = state;
 
   const shell = (body: React.ReactNode, summary?: string) => (
-    <section id="reglemente" aria-label="Reglemente aus dem ÖREB-Kataster" className={`${p.glassFlat} ${p.card}`} style={{ scrollMarginTop: 110 }}>
-      <h2 className={n.panelTitle}>Reglemente aus dem ÖREB-Kataster</h2>
+    <section id="reglemente" aria-label="Reglemente aus dem ÖREB-Kataster" className={n.tCard} style={{ scrollMarginTop: 110 }}>
+      <h2 className={n.blackHead}>Reglemente aus dem ÖREB-Kataster</h2>
       {summary && <p className={n.panelSummary}>{summary}</p>}
       {body}
     </section>
@@ -242,7 +243,9 @@ export default function OerebDocumentsPanel() {
 
   return shell(
     <>
-      <DocumentNoticeBlocks items={items} platformAdmin={platformAdmin} />
+      <div className={n.panelBody}>
+        <DocumentNoticeBlocks items={items} platformAdmin={platformAdmin} />
+      </div>
       <button
         type="button"
         aria-expanded={open}
@@ -262,7 +265,7 @@ export default function OerebDocumentsPanel() {
             return (
               <li key={item.id} className={n.docItem}>
                 <div className={n.themeLine}>
-                  <span className={status.chip}>{status.label}</span>
+                  {status.tone ? <StatusPill tone={status.tone} label={status.label} mode="wide" /> : <span className={status.chip}>{status.label}</span>}
                   {item.text_source === "ai_read" && <span className={p.chipWarn}>{AI_READ_LABEL}</span>}
                   <a href={safeExternalUrl(item.url) ?? undefined} target="_blank" rel="noreferrer" className={n.plainLink} style={{ fontSize: 15 }}>
                     {item.title} <span aria-hidden="true">↗</span>

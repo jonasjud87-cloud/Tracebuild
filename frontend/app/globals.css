@@ -131,3 +131,81 @@ select option:focus {
     scroll-behavior: auto !important;
   }
 }
+
+/* Statuspille: gross mit Schrift, bei wenig Platz nur Kreis mit Symbol */
+.tbs { display:inline-flex; align-items:center; justify-content:center; gap:6px; height:28px; padding:0 12px 0 9px; border-radius:999px; font-size:13px; font-weight:700; line-height:1; white-space:nowrap; flex:none; }
+.tbs svg { width:14px; height:14px; flex:none; }
+.tbs--ok { background:#00a651; color:#171815; }
+.tbs--warn { background:#ff9500; color:#171815; }
+.tbs--error { background:#d90000; color:#ffffff; }
+.tbs--compact { width:28px; padding:0; }
+.tbs--compact .tbs-l { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+@media (max-width: 1100px) {
+  .tbs--auto { width:28px; padding:0; }
+  .tbs--auto .tbs-l { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+}
+
+/* Auswahlmenüs im Unternehmensdesign (Chrome/Edge 135+, sonst Standardmenü) */
+@supports (appearance: base-select) {
+  select:not([multiple]):not([size]),
+  select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select !important;
+  }
+
+  select:not([multiple]):not([size])::picker-icon {
+    content: "";
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    margin-left: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: 45deg;
+    translate: 0 -2px;
+    transition: rotate 0.2s ease;
+  }
+
+  select:not([multiple]):not([size]):open::picker-icon {
+    rotate: 225deg;
+    translate: 0 2px;
+  }
+
+  select:not([multiple]):not([size])::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid rgba(23, 24, 21, 0.1);
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(23, 24, 21, 0.14);
+    font-family: inherit;
+  }
+
+  select:not([multiple]):not([size]) option {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #171815;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  select:not([multiple]):not([size]) option:hover,
+  select:not([multiple]):not([size]) option:focus {
+    background: #f4efe6;
+  }
+
+  select:not([multiple]):not([size]) option:checked {
+    background: #ccc3b3;
+    font-weight: 700;
+  }
+
+  select:not([multiple]):not([size]) option::checkmark {
+    display: none;
+  }
+
+  select:not([multiple]):not([size]) option:disabled {
+    color: #8c8b8e;
+    cursor: default;
+  }
+}
