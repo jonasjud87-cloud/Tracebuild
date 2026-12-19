@@ -61,6 +61,8 @@ export const ACTION_LABELS: Record<string, string> = {
   block: "Benutzer gesperrt",
   unblock: "Benutzer entsperrt",
   password_reset: "Passwort-Reset ausgelöst",
+  automation_run: "Automation ausgeführt",
+  automation_resume: "Automation fortgesetzt",
 };
 
 export function actionLabel(action: string, meta: Record<string, unknown> | null | undefined): string {
